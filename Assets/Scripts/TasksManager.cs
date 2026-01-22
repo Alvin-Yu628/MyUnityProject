@@ -1,0 +1,141 @@
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
+using UnityEngine;
+using UnityEngine.Events;
+
+public class TasksManager : MonoBehaviour
+{
+    [SerializeField]
+    private Tasks tasks;
+    private Dictionary<string, PlayerTask> currentTask = new Dictionary<string, PlayerTask>();
+    private int waitTime = 10;
+
+    public UnityEvent<string, PlayerTask> onTaskAssigned;
+    public UnityEvent<string, PlayerTask> onTaskCompleted;
+    public UnityEvent<string, PlayerTask> onTaskFailed;
+
+    public UnityEvent<string> playerCompleted;
+    public UnityEvent<string> playerFailed;
+
+    private Task? _loopTask = null;
+    private CancellationTokenSource _tokenSource;
+
+    private int currentPlayers = 2;
+
+    void OnEnable()
+    {
+        _tokenSource = new CancellationTokenSource();
+    }
+
+    void Awake()
+    {
+        if (tasks == null) tasks = GetComponent<Tasks>();
+        if (onTaskAssigned == null) onTaskAssigned = new UnityEvent<string, PlayerTask>();
+        if (onTaskCompleted == null) onTaskCompleted = new UnityEvent<string, PlayerTask>();
+        if (onTaskFailed == null) onTaskFailed = new UnityEvent<string, PlayerTask>();
+    }
+
+    async void Start()
+    {
+        onTaskAssigned.AddListener(async (playerId, task) =>
+        {
+            if (currentTask.ContainsKey(playerId))
+            {
+                var cTask = currentTask[playerId];
+                await Task.Delay(cTask.timeToComplete * 1000);
+                bool completed = cTask.isCompleted;
+
+                if (!completed) onTaskFailed.Invoke(playerId, task);
+                Debug.Log(completed ? playerId + " has completed the task: " + task.description : playerId + " has not completed the task: " + task.description);
+            }
+        });
+
+        playerCompleted.AddListener((playerId) =>
+        {
+            if (currentTask.ContainsKey(playerId))
+            {
+                currentTask[playerId].isCompleted = true;
+                onTaskCompleted.Invoke(playerId, currentTask[playerId]);
+                currentTask.Remove(playerId);
+            }
+        });
+
+        playerFailed.AddListener((playerId) =>
+        {
+            if (currentTask.ContainsKey(playerId))
+            {
+                onTaskFailed.Invoke(playerId, currentTask[playerId]);
+            }
+        });
+
+        while (true)
+        {
+            for (int i = waitTime; i > 0; i--)
+            {
+                Debug.Log("Next task assignment in: " + i + " seconds");
+                await Task.Delay(1000);
+            }
+
+            for (int i = 1; i < currentPlayers; i++)
+            {
+                if (currentTask.ContainsKey("Player" + i))
+                {
+                    var now = Time.time;
+                    var current = currentTask["Player" + i];
+                    if (now - current.taskSetAt > current.timeToComplete)
+                    {
+                        onTaskFailed.Invoke("Player" + i, currentTask["Player" + i]);
+                        currentTask.Remove("Player" + i);
+                    }
+                }
+
+                PlayerTask selectedTask = tasks.GetRandomTask();
+                selectedTask.isCompleted = false;
+                selectedTask.taskSetAt = Time.time;
+
+                if (currentTask.ContainsKey("Player" + i))
+                {
+                    currentTask["Player" + i] = selectedTask;
+                } else
+                {
+                    currentTask.Add("Player" + i, selectedTask);
+                }
+
+                onTaskAssigned.Invoke("Player" + i, selectedTask);
+                Debug.Log("Player" + i + " is assigned to do " + selectedTask.description);
+            }
+
+            //if (ct.IsCancellationRequested)
+            //{
+            //    return;
+            //}
+        }
+
+        //CancellationToken ct = _tokenSource.Token;
+        //_loopTask = Task.Run(async () =>
+        //{
+
+        //    ct.ThrowIfCancellationRequested();
+
+
+        //}, _tokenSource.Token);
+    }
+
+    //void OnDisable()
+    //{
+    //    try
+    //    {
+    //        _tokenSource.Cancel();
+    //    }
+    //    catch (System.Exception e)
+    //    {
+    //        Debug.Log("Exception on cancellation: " + e.Message);
+    //    } finally
+    //    {
+    //        _tokenSource.Dispose();
+    //        _tokenSource = null;
+    //    }
+    //}
+}

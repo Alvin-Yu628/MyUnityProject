@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44eb88cb473ecf242a50f34fce395df6, type: 3}
+  m_Name: Tasks
+  m_EditorClassIdentifier: 
+  tasks:
+  - title: Make Coffee
+    description: Make coffee for your boss quickly. Make sure that the coffee is
+      not cold.
+    type: 1
+    timeToComplete: 10
+    isCompleted: 0
+    taskSetAt: 9.286376
+  - title: Bring papers
+    description: Bring the papers to the boss from the paper.
+    type: 3
+    timeToComplete: 10
+    isCompleted: 0
+    taskSetAt: 19.298656
