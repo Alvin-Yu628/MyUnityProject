@@ -33,8 +33,20 @@ public class Movement : MonoBehaviour
     {
         //Vector2 moveintput = move.action.ReadValue<Vector2>();
         Vector3 moving = new Vector3(inputVector.x , 0, inputVector.y);
+        moving.Normalize();
 
         body.AddForce(moving * Time.deltaTime * speed, ForceMode.Impulse);
+        
+        if (moving != Vector3.zero)
+        {
+            body.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
+            moving.z = -moving.z;
+            Quaternion lookAt = Quaternion.LookRotation(moving, Vector3.up);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, Quaternion.Inverse(lookAt), Time.deltaTime * 400f);
+        } else
+        {
+            body.constraints = RigidbodyConstraints.FreezeRotation;
+        }
     }
 
 }

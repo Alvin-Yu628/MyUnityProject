@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -8,36 +9,76 @@ public class UIHandler : MonoBehaviour
     private PointS points;
 
     [SerializeField]
-    private TextMeshProUGUI[] texts;
+    private GameObject[] texts;
 
     [SerializeField]
     private PlayerInputManager inputManager;
 
-    public void updateText(string textName, int textContent)
+    public void toggleActive(string parentName, string textName, bool isActive)
     {
-        Debug.Log(textName);
-        Debug.Log(textContent);
         for (int i = 0; i < texts.Length; i++)
         {
-            var text = texts[i];
-
-            if (text.name == textName)
+            if (texts[i].name == parentName)
             {
-                text.gameObject.SetActive(true);
-                text.text = textName+": "+textContent.ToString();
+                Transform tmp = texts[i].transform.Find(textName);
+                if (tmp != null)
+                {
+                    tmp.gameObject.SetActive(isActive);
+                    break;
+                }
             }
         }
     }
 
-    public void updatePlayer()
+    public void updateText(string parentName, string textName, string textContent)
+    {
+       for (int i = 0; i < texts.Length; i++)
+        {
+            if (texts[i].name == parentName)
+            {
+                Transform tmp = texts[i].transform.Find(textName);
+
+                if (tmp != null)
+                {
+                    TMP_Text tmp_t = tmp.GetComponent<TMP_Text>();  
+                    tmp_t.text = textContent;
+                    break;
+                }
+            }
+        }
+    }
+
+    public void updatePoints(string playerName, int pointAmount)
+    {
+        updateText(playerName, "Points", $"{pointAmount} pts");
+        toggleActive("Player" + inputManager.playerCount, "Points", true);
+    }
+
+    private void Start()
+    {
+        points.updatePoints.AddListener(updatePoints);
+
+        PlayerInputManager.instance.JoinPlayer(0, -1, null);
+    }
+    void OnPlayerJoined (PlayerInput plr)
     {
         Debug.Log("player joined");
         Debug.Log(inputManager.playerCount);
-        updateText("Player" + inputManager.playerCount, 0);
+        int playerCount = inputManager.playerCount;
+
+        toggleActive("Player" + playerCount, "PlayerStatus", false);
+        updateText("Player" + playerCount, "PlayerName", "Player " + playerCount);
+
+        toggleActive("Player" + playerCount, "PlayerName", true);
+        toggleActive("Player" + playerCount, "HP", true);
+
+        toggleActive("Player" + playerCount, "heart1", true);
+        toggleActive("Player" + playerCount, "heart2", true);
+        toggleActive("Player" + playerCount, "heart3", true);
+
+        updateText("Player" + playerCount, "Points", "0 pts");
+        toggleActive("Player" + playerCount, "Points", true);
     }
 
-    void Start()
-    {
-        points.updatePoints.AddListener(updateText);
-    }
+
 }

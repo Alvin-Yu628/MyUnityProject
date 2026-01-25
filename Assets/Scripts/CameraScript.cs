@@ -13,8 +13,9 @@ public class CameraScript : MonoBehaviour
     [SerializeField]
     private Playermangement playermangement;
 
-    public float cameraHeightOffset = 100f;
-    public float followSpeed = 50f;
+    public float cameraHeightOffset = 5f;
+    public float followSpeed = 5f;
+    public float verticalOffset = 20f;
 
     private Vector3 m_position;
 
@@ -52,7 +53,7 @@ public class CameraScript : MonoBehaviour
     {
         getDesired();
         Vector3 targetPosition = m_position + Vector3.up * cameraHeightOffset;
-        m_camera.transform.position = Vector3.Lerp(m_camera.transform.position, targetPosition, Time.deltaTime * followSpeed);
+        m_camera.transform.position = Vector3.Lerp(m_camera.transform.position, targetPosition + Vector3.back * verticalOffset, Time.deltaTime * followSpeed);
         m_camera.transform.LookAt(m_position);
     }
 }
