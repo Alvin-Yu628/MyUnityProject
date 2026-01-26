@@ -150,6 +150,7 @@ MonoBehaviour:
   printmachine: {fileID: 0}
   coffeetaskdone: 0
   printingtaskdone: 0
+  tasksManager: {fileID: 0}
 --- !u!114 &6162638448531924481
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -162,6 +163,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffbcb0f19636fd148b7a9cd8a6360a18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pushspeed: 20
 --- !u!54 &6866143545914138790
 Rigidbody:
   m_ObjectHideFlags: 0
