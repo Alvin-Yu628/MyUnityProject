@@ -71,6 +71,11 @@ public class SubTasks : MonoBehaviour
 
     public void OnInteract()
     {
+        if (coffeemachine == null)
+        {
+            coffeemachine = GameObject.Find("Coffee Machine");
+        }
+
         if (coffee_task && coffeemachine.activeSelf)
         {
             Debug.Log("value true");

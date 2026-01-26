@@ -1,31 +1,32 @@
 using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Events;
 
 public class Playermangement : MonoBehaviour
 {
     public Transform[] Spawnpoints;
     private int playercount;
     public Transform[] playerChars;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-    public void OnPlayerJoined(PlayerInput player)
+    public UnityEvent<PlayerInput> onPlayerJoin;
+    public UnityEvent onPlayerLeave;
+
+    void OnPlayerJoined(PlayerInput player)
     {
         player.transform.position = Spawnpoints[playercount].transform.position;
         playerChars.Append(player.transform);
-        if (playercount == 0 )
+        onPlayerJoin.Invoke(player);
+        if (playercount == 0)
         {
             player.GetComponent<Movement>();
         }
         playercount++;
+    }
+
+    void OnPlayerLeave(PlayerInput player)
+    {
+        onPlayerLeave.Invoke();
+        playercount--;
     }
 }

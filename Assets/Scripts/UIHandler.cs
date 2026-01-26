@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class UIHandler : MonoBehaviour
 {
@@ -13,6 +14,28 @@ public class UIHandler : MonoBehaviour
 
     [SerializeField]
     private PlayerInputManager inputManager;
+
+    [SerializeField]
+    private TasksManager tasksManager;
+
+    [Header("Task Sprites")]
+    [SerializeField]
+    public Sprite coffee_sprite;
+    [SerializeField]
+    public Sprite paper_sprite;
+
+    [Space(5)]
+    [Header("HP Sprites")]
+    [SerializeField]
+    public Sprite heart_sprite;
+    [SerializeField]
+    public Sprite heart_broken;
+
+    [SerializeField]
+    private GameObject[] images;
+
+    [SerializeField]
+    private TextMeshProUGUI timerLabel;
 
     public void toggleActive(string parentName, string textName, bool isActive)
     {
@@ -32,7 +55,7 @@ public class UIHandler : MonoBehaviour
 
     public void updateText(string parentName, string textName, string textContent)
     {
-       for (int i = 0; i < texts.Length; i++)
+        for (int i = 0; i < texts.Length; i++)
         {
             if (texts[i].name == parentName)
             {
@@ -40,7 +63,7 @@ public class UIHandler : MonoBehaviour
 
                 if (tmp != null)
                 {
-                    TMP_Text tmp_t = tmp.GetComponent<TMP_Text>();  
+                    TMP_Text tmp_t = tmp.GetComponent<TMP_Text>();
                     tmp_t.text = textContent;
                     break;
                 }
@@ -54,11 +77,55 @@ public class UIHandler : MonoBehaviour
         toggleActive("Player" + inputManager.playerCount, "Points", true);
     }
 
-    private void Start()
+    private void setHPImage(string playerName, int health)
+    {
+
+    }
+
+    public void applyTaskToPlr(string playerName, PlayerTask task)
+    {
+        int playerIndex;
+        string playerStr = playerName.Replace("Player", "");
+        bool success = int.TryParse(playerStr, out playerIndex);
+
+        for (int i = 0; i < images.Length; i++)
+        {
+            if (images[i].transform.parent.name == playerName)
+            {
+                Image image = images[i].GetComponent<Image>();
+                switch (task.type)
+                {
+                    case 1:
+                        image.sprite = coffee_sprite;
+                        break;
+                    case 3:
+                        image.sprite = paper_sprite;
+                        break;
+                    default:
+                        Console.WriteLine("Unknown task index.");
+                        break;
+                }
+
+                if (image.sprite == null) image.gameObject.SetActive(false); else image.gameObject.SetActive(true);
+            }
+        }
+
+    }
+
+    void updateTimer(int timer)
+    {
+        timerLabel.text = timer.ToString();
+    }
+
+    void Start()
     {
         points.updatePoints.AddListener(updatePoints);
 
-        PlayerInputManager.instance.JoinPlayer(0, -1, null);
+        //if (tasksManager != null)
+        //{
+        tasksManager.publishTimer.AddListener(updateTimer);
+        tasksManager.onTaskAssigned.AddListener(applyTaskToPlr);
+        //}
     }
     void OnPlayerJoined (PlayerInput plr)
     {

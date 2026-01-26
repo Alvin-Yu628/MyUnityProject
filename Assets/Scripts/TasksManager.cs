@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 
 public class TasksManager : MonoBehaviour
 {
@@ -16,13 +17,18 @@ public class TasksManager : MonoBehaviour
     public UnityEvent<string, PlayerTask> onTaskCompleted;
     public UnityEvent<string, PlayerTask> onTaskFailed;
 
+    public UnityEvent<int> publishTimer;
+
     public UnityEvent<string> playerCompleted;
     public UnityEvent<string> playerFailed;
 
     private Task? _loopTask = null;
     private CancellationTokenSource _tokenSource;
 
-    private int currentPlayers = 2;
+    [SerializeField]
+    private Playermangement plrManagement;
+
+    private int currentPlayers = 0;
 
     void OnEnable()
     {
@@ -35,10 +41,21 @@ public class TasksManager : MonoBehaviour
         if (onTaskAssigned == null) onTaskAssigned = new UnityEvent<string, PlayerTask>();
         if (onTaskCompleted == null) onTaskCompleted = new UnityEvent<string, PlayerTask>();
         if (onTaskFailed == null) onTaskFailed = new UnityEvent<string, PlayerTask>();
+        
+        if (publishTimer == null) publishTimer = new UnityEvent<int>();
+    }
+
+    void onPlrJoin(PlayerInput plr)
+    {
+        currentPlayers++;
+        Debug.Log(plr.name);
+        Debug.Log("PlayerCount:"+currentPlayers);
     }
 
     async void Start()
     {
+        plrManagement.onPlayerJoin.AddListener(onPlrJoin);
+
         onTaskAssigned.AddListener(async (playerId, task) =>
         {
             if (currentTask.ContainsKey(playerId))
@@ -70,15 +87,18 @@ public class TasksManager : MonoBehaviour
             }
         });
 
+        PlayerInputManager.instance.JoinPlayer(0, -1, null);
+
         while (true)
         {
             for (int i = waitTime; i > 0; i--)
             {
                 Debug.Log("Next task assignment in: " + i + " seconds");
+                publishTimer.Invoke(i);
                 await Task.Delay(1000);
             }
 
-            for (int i = 1; i < currentPlayers; i++)
+            for (int i = 1; i <= currentPlayers; i++)
             {
                 if (currentTask.ContainsKey("Player" + i))
                 {
