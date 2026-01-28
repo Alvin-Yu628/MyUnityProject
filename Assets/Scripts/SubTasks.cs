@@ -1,7 +1,7 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEditor;
+using System.Collections.Generic;
 
 public class SubTasks : MonoBehaviour
 {
@@ -22,8 +22,8 @@ public class SubTasks : MonoBehaviour
 
     [SerializeField]
     private TasksManager tasksManager;
-    private PlayerTask currentTask;
-
+    private PlayerTask[] currentTask;
+    Dictionary<string, PlayerTask> currentTasks = new Dictionary<string, PlayerTask>();
     /*
      * enum TaskType
     {
@@ -35,7 +35,6 @@ public class SubTasks : MonoBehaviour
 
     Controls controls;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         coffeemachine = GameObject.Find("Coffee Machine");
@@ -51,7 +50,7 @@ public class SubTasks : MonoBehaviour
     {
         tasksManager.onTaskAssigned.AddListener((playerId, task) =>
         {
-            currentTask = task;
+            currentTasks[playerId] = task;
         });
     }
 
@@ -69,6 +68,17 @@ public class SubTasks : MonoBehaviour
         controls.Disable();
     }
 
+    private bool? checksumPlayer(string playerName, int taskType)
+    {
+        var task = currentTasks.ContainsKey(playerName);
+        if (task)
+        { 
+            return currentTasks[playerName].type == taskType;
+        }
+
+        return null;
+    }
+
     public void OnInteract()
     {
         if (coffeemachine == null)
@@ -76,7 +86,7 @@ public class SubTasks : MonoBehaviour
             coffeemachine = GameObject.Find("Coffee Machine");
         }
 
-        if (coffee_task && coffeemachine.activeSelf)
+        if (coffee_task && coffeemachine.activeSelf && !printingdone)
         {
             Debug.Log("value true");
             coffeemachine.SetActive(false);
@@ -84,7 +94,7 @@ public class SubTasks : MonoBehaviour
             coffee_task=false;
             coffeemade=true;
         }
-        if (print_task && printmachine.activeSelf)
+        if (print_task && printmachine.activeSelf && !coffeemade)
         {
             Debug.Log("value true");
             printmachine.SetActive(false);
@@ -103,42 +113,37 @@ public class SubTasks : MonoBehaviour
         {
             print_task = true;
         }
-        
+
         if (other.gameObject.CompareTag("Boss") && coffeemade)
         {
-            coffeetaskdone=true;
+            coffeemade = false;
+            coffeetaskdone = true;
             coffee.SetActive(false);
             coffeemachine.SetActive(true);
 
-            if (currentTask != null)
+            var playerName = gameObject.name;
+            if (checksumPlayer(playerName, 1) == true)
             {
-                var logic = (currentTask.type == 1 ? currentTask : null);
-                if (logic != null)
-                {
-                    tasksManager.playerCompleted.Invoke("Player" + (playerInput.playerIndex + 1).ToString());
-                }
-                else
-                {
-                    tasksManager.playerFailed.Invoke("Player" + (playerInput.playerIndex + 1).ToString());
-                }
+                tasksManager.playerCompleted.Invoke(playerName);
+            } else
+            {
+                tasksManager.playerFailed.Invoke(playerName);
             }
         }
         if (other.gameObject.CompareTag("Boss") && printingdone)
         {
-            printingtaskdone=true;
+            printingdone = false;
+            printingtaskdone = true;
             paper.SetActive(false);
             printmachine.SetActive(true);
 
-            if (currentTask != null)
+            var playerName = gameObject.name;
+            if (checksumPlayer(playerName, 3) == true)
             {
-                var logic = (currentTask.type == 3 ? currentTask : null);
-                if (logic != null)
-                {
-                    tasksManager.playerCompleted.Invoke("Player" + (playerInput.playerIndex + 1).ToString());
-                } else
-                {
-                    tasksManager.playerFailed.Invoke("Player" + (playerInput.playerIndex + 1).ToString());
-                }
+                tasksManager.playerCompleted.Invoke(playerName);
+            } else
+            {
+                tasksManager.playerFailed.Invoke(playerName);
             }
         }
     }

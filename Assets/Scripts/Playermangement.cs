@@ -15,6 +15,7 @@ public class Playermangement : MonoBehaviour
     void OnPlayerJoined(PlayerInput player)
     {
         player.transform.position = Spawnpoints[playercount].transform.position;
+        player.gameObject.name = "Player" + (playercount+1);
         playerChars.Append(player.transform);
         onPlayerJoin.Invoke(player);
         if (playercount == 0)

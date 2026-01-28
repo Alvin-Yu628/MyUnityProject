@@ -23,6 +23,8 @@ public class UIHandler : MonoBehaviour
     public Sprite coffee_sprite;
     [SerializeField]
     public Sprite paper_sprite;
+    [SerializeField]
+    public Sprite check_sprite;
 
     [Space(5)]
     [Header("HP Sprites")]
@@ -79,7 +81,33 @@ public class UIHandler : MonoBehaviour
 
     private void setHPImage(string playerName, int health)
     {
+       for (int i = 0; i < texts.Length; i++)
+       {
+            if (texts[i].name == playerName)
+            {
 
+                Transform tmp_h1 = texts[i].transform.Find("heart1");
+                Transform tmp_h2 = texts[i].transform.Find("heart2");
+                Transform tmp_h3 = texts[i].transform.Find("heart3");
+
+                if (tmp_h1 != null)
+                {
+                    Image img1 = tmp_h1.GetComponent<Image>();
+                    img1.sprite = (health >= 1) ? heart_sprite : heart_broken;
+                }
+                if (tmp_h2 != null)
+                {
+                    Image img2 = tmp_h2.GetComponent<Image>();
+                    img2.sprite = (health >= 2) ? heart_sprite : heart_broken;
+                }
+                if (tmp_h3 != null)
+                {
+                    Image img3 = tmp_h3.GetComponent<Image>();
+                    img3.sprite = (health >= 3) ? heart_sprite : heart_broken;
+                }
+                break;
+            }
+        }
     }
 
     public void applyTaskToPlr(string playerName, PlayerTask task)
@@ -103,8 +131,28 @@ public class UIHandler : MonoBehaviour
                         break;
                     default:
                         Console.WriteLine("Unknown task index.");
+                        image.sprite = null;
                         break;
                 }
+
+                if (image.sprite == null) image.gameObject.SetActive(false); else image.gameObject.SetActive(true);
+            }
+        }
+
+    }
+
+    public void completeTask(string playerName, PlayerTask task)
+    {
+        int playerIndex;
+        string playerStr = playerName.Replace("Player", "");
+        bool success = int.TryParse(playerStr, out playerIndex);
+
+        for (int i = 0; i < images.Length; i++)
+        {
+            if (images[i].transform.parent.name == playerName)
+            {
+                Image image = images[i].GetComponent<Image>();
+                image.sprite = check_sprite;
 
                 if (image.sprite == null) image.gameObject.SetActive(false); else image.gameObject.SetActive(true);
             }
@@ -119,12 +167,14 @@ public class UIHandler : MonoBehaviour
 
     void Start()
     {
+        points.updateHealth.AddListener(setHPImage);
         points.updatePoints.AddListener(updatePoints);
 
         //if (tasksManager != null)
         //{
         tasksManager.publishTimer.AddListener(updateTimer);
         tasksManager.onTaskAssigned.AddListener(applyTaskToPlr);
+        tasksManager.onTaskCompleted.AddListener(completeTask);
         //}
     }
     void OnPlayerJoined (PlayerInput plr)

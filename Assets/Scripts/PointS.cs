@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -8,12 +9,14 @@ public class PointS : MonoBehaviour
 
     public UnityEvent<string, int> announceWinner;
     public UnityEvent<string, int> updatePoints;
+    public UnityEvent<string, int> updateHealth;
 
     [Header("References")]
     [SerializeField]
     private TasksManager tasksManager;
 
     Dictionary<string, int> playerPoints = new Dictionary<string, int>();
+    Dictionary<string, int> playerHealth = new Dictionary<string, int>();
 
     SortedDictionary<int, string> getRank()
     {
@@ -42,6 +45,11 @@ public class PointS : MonoBehaviour
         if (updatePoints == null)
         {
             updatePoints = new UnityEvent<string, int>();
+        }
+
+        if (updateHealth == null)
+        {
+            updateHealth = new UnityEvent<string, int>();
         }
     }
 
@@ -73,10 +81,15 @@ public class PointS : MonoBehaviour
                 Debug.Log(playerPoints.ContainsKey(playerId));
                 if (playerPoints.ContainsKey(playerId))
                 {
-                    if (playerPoints[playerId] > 0)
+                    if (playerHealth.ContainsKey(playerId))
                     {
-                        playerPoints[playerId] -= 1;
+                        playerHealth[playerId] -= 1;
                     }
+                    else
+                    {
+                        playerHealth[playerId] = 2;
+                    }
+                    updateHealth.Invoke(playerId, playerHealth[playerId]);
                     //else
                     //{
                     //    playerPoints[playerId] = 0;
@@ -91,13 +104,11 @@ public class PointS : MonoBehaviour
                     //    }
                     //}
                 }
-                else
-                {
-                    playerPoints[playerId] = -1;
-                    Debug.Log($"Player {playerId} has now {playerPoints[playerId]} points.");
-                }
-
-                updatePoints.Invoke(playerId, playerPoints[playerId]);
+                //else
+                //{
+                //    playerPoints[playerId] = -1;
+                //    Debug.Log($"Player {playerId} has now {playerPoints[playerId]} points.");
+                //}
             });
         }
     }

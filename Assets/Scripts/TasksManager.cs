@@ -73,6 +73,7 @@ public class TasksManager : MonoBehaviour
         {
             if (currentTask.ContainsKey(playerId))
             {
+                var cTask = currentTask[playerId];
                 currentTask[playerId].isCompleted = true;
                 onTaskCompleted.Invoke(playerId, currentTask[playerId]);
                 currentTask.Remove(playerId);
