@@ -9,7 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Useful/MainMenu.unity
     guid: f65d52c4a47340144bef1d08ec64ad41
   - enabled: 1
-    path: Assets/Scenes/No clue/Mini Demo.unity
+    path: Assets/Scenes/Mini Demo.unity
     guid: 1aa62178fb4415743a96f2de1c39a847
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
