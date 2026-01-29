@@ -81,6 +81,7 @@ public class UIHandler : MonoBehaviour
 
     private void setHPImage(string playerName, int health)
     {
+        Debug.Log(health);
        for (int i = 0; i < texts.Length; i++)
        {
             if (texts[i].name == playerName)
