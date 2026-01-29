@@ -78,32 +78,34 @@ public class PointS : MonoBehaviour
         {
             tasksManager.onTaskFailed.AddListener((playerId, task) =>
             {
-                Debug.Log(playerPoints.ContainsKey(playerId));
-                if (playerPoints.ContainsKey(playerId))
+
+                if (playerHealth.ContainsKey(playerId))
                 {
-                    if (playerHealth.ContainsKey(playerId))
-                    {
-                        playerHealth[playerId] -= 1;
-                    }
-                    else
-                    {
-                        playerHealth[playerId] = 2;
-                    }
-                    updateHealth.Invoke(playerId, playerHealth[playerId]);
-                    //else
-                    //{
-                    //    playerPoints[playerId] = 0;
-
-                    //    var temp = playerPoints;
-                    //    temp.Remove(playerId); //concluding the game by announcing winner
-
-                    //    if (temp.Count == 1)
-                    //    {
-                    //        var first = temp.First();
-                    //        announceWinner.Invoke(first.Key, first.Value);
-                    //    }
-                    //}
+                    playerHealth[playerId] -= 1;
                 }
+                else
+                {
+                    playerHealth[playerId] = 2;
+                }
+                updateHealth.Invoke(playerId, playerHealth[playerId]);
+
+                //Debug.Log(playerPoints.ContainsKey(playerId));
+                //if (playerPoints.ContainsKey(playerId))
+                //{
+                //else
+                //{
+                //    playerPoints[playerId] = 0;
+
+                //    var temp = playerPoints;
+                //    temp.Remove(playerId); //concluding the game by announcing winner
+
+                //    if (temp.Count == 1)
+                //    {
+                //        var first = temp.First();
+                //        announceWinner.Invoke(first.Key, first.Value);
+                //    }
+                //}
+                //}
                 //else
                 //{
                 //    playerPoints[playerId] = -1;

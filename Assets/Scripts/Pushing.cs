@@ -12,17 +12,12 @@ public class Pushing : MonoBehaviour
     private float pushtime = 10;
     private bool pushtrue = true;
     private IEnumerator timer;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
         timer = Pushcooldown();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
     private void OnCollisionEnter(Collision other)
     {
         if (other.gameObject.CompareTag("Player"))
@@ -39,12 +34,39 @@ public class Pushing : MonoBehaviour
             Vector3 pushForward = transform.forward;
             player2.AddForce(-pushForward * pushspeed, ForceMode.Impulse);
             playerclose = false;
-            
+            ItemDrop();
             StartCoroutine(timer);
 
         }
-
     }
+
+    private void ItemDrop()
+    {
+        if (player2 != null)
+        {
+            foreach (Transform child in player2.transform)
+            {
+                if (child.parent.name == player2.name)
+                { 
+                    var itemActive = child.gameObject;
+                    if (itemActive != null)
+                    {
+                        if (itemActive.activeSelf)
+                        {
+                            itemActive.SetActive(false);
+                            GameObject clone = Instantiate(itemActive, child.position, child.rotation, GameObject.Find("Floor").transform);
+                            clone.SetActive(true);
+                            Rigidbody itemRB = clone.AddComponent(typeof(Rigidbody)) as Rigidbody;
+                            itemRB.isKinematic = false;
+                            itemRB.mass = 0;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
     //Push cooldown
     IEnumerator Pushcooldown()
     {
