@@ -58,7 +58,7 @@ public class Pushing : MonoBehaviour
                             clone.SetActive(true);
                             Rigidbody itemRB = clone.AddComponent(typeof(Rigidbody)) as Rigidbody;
                             itemRB.isKinematic = false;
-                            itemRB.mass = 0;
+                            itemRB.mass = 0;        
                         }
                     }
                 }
