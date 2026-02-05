@@ -10,14 +10,20 @@ public class SubTasks : MonoBehaviour
     private bool print_task = false;
     // items
     private bool mug = false;
+    private bool Computer_On = false;
+    private bool print_Key = false;
     private bool mug_task = false;
+    private bool B_paper = false;
+    private bool paper_task = false;    
     private bool holding = false;
     // gameobject for tasks
     public GameObject coffee;
     public GameObject Empty_coffee;
     public GameObject paper;
+    public GameObject Computer;
     public GameObject coffeemachine;
     public GameObject printmachine;
+    public GameObject blank_paper;
     public GameObject clone;
     // When task is achieved
     private bool coffeemade = false;
@@ -47,7 +53,7 @@ public class SubTasks : MonoBehaviour
     {
         coffeemachine = GameObject.Find("Coffee Machine");
         printmachine = GameObject.Find("Printer");
-        paper = transform.Find("Paper").gameObject;
+        Computer = GameObject.Find("Computer");
         playerInput = GetComponent<PlayerInput>();
 
         if (tasksManager == null) tasksManager = FindFirstObjectByType<TasksManager>();
@@ -92,13 +98,23 @@ public class SubTasks : MonoBehaviour
         {
             coffeemachine = GameObject.Find("Coffee Machine");
         }
-        if (mug && holding == false)
+        if (mug && holding == false && B_paper == false)
         {
             clone = Instantiate(Empty_coffee, P_mug.position,P_mug.rotation, player);
             holding = true;
             mug_task = true;
         }
-
+        if (B_paper && print_Key && holding == false && mug == false)
+        {
+            clone = Instantiate(blank_paper, P_mug.position, P_mug.rotation, player);
+            holding = true;
+            paper_task = true;
+        }
+        if (Computer_On)
+        {
+            print_Key = true;
+            Computer.SetActive(false);
+        }
         if (coffee_task && coffeemachine.activeSelf && !printingdone && mug_task)
         {
             Debug.Log(clone);
@@ -109,11 +125,12 @@ public class SubTasks : MonoBehaviour
             coffee_task =false;
             coffeemade=true;
         }
-        if (print_task && printmachine.activeSelf && !coffeemade)
+        if (print_task && print_Key && printmachine.activeSelf && !coffeemade && paper_task)
         {
             Debug.Log("value true");
             printmachine.SetActive(false);
-            paper.SetActive(true);
+            Destroy(clone);
+            clone = Instantiate(paper, P_mug.position, P_mug.rotation, player);
             print_task = false;
             printingdone=true;
         }
@@ -131,6 +148,14 @@ public class SubTasks : MonoBehaviour
         if (other.gameObject.CompareTag("Coffee Empty"))
         {
             mug = true;
+        }
+        if (other.gameObject.CompareTag("Paper"))
+        {
+            B_paper = true;
+        }
+        if (other.gameObject.CompareTag("Computer"))
+        {
+            Computer_On = true;
         }
 
         if (other.gameObject.CompareTag("Boss") && coffeemade)
@@ -154,8 +179,10 @@ public class SubTasks : MonoBehaviour
         {
             printingdone = false;
             printingtaskdone = true;
-            paper.SetActive(false);
+            Destroy(clone);
+            holding = false;
             printmachine.SetActive(true);
+            Computer.SetActive(true);
 
             var playerName = gameObject.name;
             if (checksumPlayer(playerName, 3) == true)
@@ -172,5 +199,7 @@ public class SubTasks : MonoBehaviour
         coffee_task = false;
         print_task = false;
         mug = false;
+        B_paper = false;
+        Computer_On = false;
     }
 }

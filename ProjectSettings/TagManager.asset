@@ -8,6 +8,8 @@ TagManager:
   - Printer
   - Boss
   - Coffee Empty
+  - Paper
+  - Computer
   layers:
   - Default
   - TransparentFX
