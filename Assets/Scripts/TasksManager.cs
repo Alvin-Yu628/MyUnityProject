@@ -22,7 +22,7 @@ public class TasksManager : MonoBehaviour
     public UnityEvent<string> playerCompleted;
     public UnityEvent<string> playerFailed;
 
-    private Task? _loopTask = null;
+    //private Task? _loopTask = null;
     private CancellationTokenSource _tokenSource;
 
     [SerializeField]

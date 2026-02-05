@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 public class SubTasks : MonoBehaviour
 {
-    // tasks
+    //tasks
     private bool coffee_task = false;
     private bool print_task = false;
     // items
@@ -16,6 +16,7 @@ public class SubTasks : MonoBehaviour
     private bool B_paper = false;
     private bool paper_task = false;    
     private bool holding = false;
+    private bool computer_task = false;
     // gameobject for tasks
     public GameObject coffee;
     public GameObject Empty_coffee;
@@ -92,6 +93,8 @@ public class SubTasks : MonoBehaviour
         return null;
     }
 
+    //public void PatternMatching()
+
     public void OnInteract()
     {
         if (coffeemachine == null)
@@ -110,11 +113,18 @@ public class SubTasks : MonoBehaviour
             holding = true;
             paper_task = true;
         }
-        if (Computer_On)
+        if (Computer_On && print_task) //check print task
         {
             print_Key = true;
+            Computer_On = false;
             Computer.SetActive(false);
+        } else if (Computer_On && computer_task) //otherwise, it is going to be computer task
+        {
+            // pattern matching here
+
+
         }
+
         if (coffee_task && coffeemachine.activeSelf && !printingdone && mug_task)
         {
             Debug.Log(clone);
@@ -122,8 +132,8 @@ public class SubTasks : MonoBehaviour
             coffeemachine.SetActive(false);
             Destroy(clone);
             clone = Instantiate(coffee, P_mug.position, P_mug.rotation, player);
-            coffee_task =false;
-            coffeemade=true;
+            coffee_task = false;
+            coffeemade = true;
         }
         if (print_task && print_Key && printmachine.activeSelf && !coffeemade && paper_task)
         {

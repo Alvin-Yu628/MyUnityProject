@@ -23,7 +23,7 @@ public class Tasks : ScriptableObject
     public enum TaskType
     {
         MakeCoffee = 1,
-        DoTasks = 2,
+        Computer = 2,
         BringPaper = 3
     }
 
