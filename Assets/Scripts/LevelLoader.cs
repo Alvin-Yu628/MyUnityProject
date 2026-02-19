@@ -10,6 +10,11 @@ public class LevelLoader : MonoBehaviour
         LoadingSceneManager.Instance.SwitchToScene(1);
     }
 
+    public void PlayTutorial()
+    {
+        LoadingSceneManager.Instance.SwitchToScene(2);
+    }
+
 
     public void QuitGame()
     {
