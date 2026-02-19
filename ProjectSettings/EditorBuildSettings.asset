@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Mini Demo.unity
     guid: 1aa62178fb4415743a96f2de1c39a847
+  - enabled: 1
+    path: Assets/Scenes/Useful/Tutorial.unity
+    guid: 2c80c24cd975df649b473d85f6651588
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
