@@ -58,7 +58,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9171405620071667573, guid: ed21cf888981ad143a5faba9af819b6e, type: 3}
       propertyPath: m_TagString
-      value: Coffee Empty
+      value: Coffee
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
