@@ -57,7 +57,7 @@ public class SubTasks : MonoBehaviour
         Computer = GameObject.Find("Computer");
         playerInput = GetComponent<PlayerInput>();
 
-        if (tasksManager == null) tasksManager = FindFirstObjectByType<TasksManager>();
+        if (tasksManager == null) tasksManager = GameObject.Find("GameManager").GetComponent<TasksManager>();
     }
 
     void Start()

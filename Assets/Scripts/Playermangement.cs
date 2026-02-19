@@ -5,23 +5,35 @@ using UnityEngine.Events;
 
 public class Playermangement : MonoBehaviour
 {
+
+    public UnityEvent togglePause;
     public Transform[] Spawnpoints;
     private int playercount;
     public Transform[] playerChars;
 
-    public UnityEvent<PlayerInput> onPlayerJoin;
+    public UnityEvent<PlayerInput> playerJoin;
     public UnityEvent onPlayerLeave;
+
+    [SerializeField] private GameObject pauseMenuUI;
+
+    void Start()
+    {
+        if (togglePause == null) togglePause = new UnityEvent();
+        if (playerJoin == null) playerJoin = new UnityEvent<PlayerInput>();
+        playerJoin.AddListener(PauseRequest);
+    }
 
     void OnPlayerJoined(PlayerInput player)
     {
         player.transform.position = Spawnpoints[playercount].transform.position;
         player.gameObject.name = "Player" + (playercount+1);
         playerChars.Append(player.transform);
-        onPlayerJoin.Invoke(player);
-        if (playercount == 0)
-        {
-            player.GetComponent<Movement>();
-        }
+
+        playerJoin.Invoke(player);
+        //if (playercount == 0)
+        //{
+        //    player.GetComponent<Movement>();
+        //}
         playercount++;
     }
 
@@ -29,5 +41,15 @@ public class Playermangement : MonoBehaviour
     {
         onPlayerLeave.Invoke();
         playercount--;
+    }
+
+    public void PauseRequest(PlayerInput player)
+    {
+        var move = player.GetComponent<Movement>();
+        Debug.Log(move);
+        move.onTogglePse.AddListener(() =>
+        {
+            togglePause.Invoke();
+        });
     }
 }

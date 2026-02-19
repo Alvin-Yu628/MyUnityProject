@@ -1,10 +1,14 @@
 using JetBrains.Annotations;
+using System;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using static UnityEngine.InputSystem.InputAction;
 
 public class Movement : MonoBehaviour
 {
+    public UnityEvent onTogglePse;
+
     public Rigidbody body;
     public InputActionReference move;
     private PlayerInput Input;
@@ -12,10 +16,10 @@ public class Movement : MonoBehaviour
     private float speed = 10f;
     private Vector2 inputVector;
     [SerializeField] private int playerIndex = 0;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Awake()
+
+    void Start()
     {
-        //Input = GetComponent<PlayerInput>();
+        if (onTogglePse == null) onTogglePse = new UnityEvent();
     }
     public int GetPlayerIndex()
     {
@@ -28,7 +32,7 @@ public class Movement : MonoBehaviour
         inputVector = input.Get<Vector2>();
     } 
 
-    // Update is called once per frame
+
     void Update()
     {
         //Vector2 moveintput = move.action.ReadValue<Vector2>();
@@ -49,4 +53,8 @@ public class Movement : MonoBehaviour
         }
     }
 
+    public void OnTogglePause()
+    {
+        onTogglePse.Invoke();
+    }
 }

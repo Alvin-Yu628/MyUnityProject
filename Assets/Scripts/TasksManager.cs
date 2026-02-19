@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -8,6 +9,7 @@ using UnityEngine.InputSystem;
 
 public class TasksManager : MonoBehaviour
 {
+
     [SerializeField]
     private Tasks tasks;
     private Dictionary<string, PlayerTask> currentTask = new Dictionary<string, PlayerTask>();
@@ -27,6 +29,11 @@ public class TasksManager : MonoBehaviour
 
     [SerializeField]
     private Playermangement plrManagement;
+    [SerializeField]
+    private PauseMenu pauseMenu;
+    private Coroutine mainLoopC;
+
+    private bool isPaused = false;
 
     private int currentPlayers = 0;
 
@@ -43,6 +50,12 @@ public class TasksManager : MonoBehaviour
         if (onTaskFailed == null) onTaskFailed = new UnityEvent<string, PlayerTask>();
         
         if (publishTimer == null) publishTimer = new UnityEvent<int>();
+
+        if (pauseMenu == null) pauseMenu = GetComponent<PauseMenu>();
+        pauseMenu.AnnouncePause.AddListener((paused) =>
+        {
+            isPaused = paused;
+        });
     }
 
     void onPlrJoin(PlayerInput plr)
@@ -52,9 +65,105 @@ public class TasksManager : MonoBehaviour
         Debug.Log("PlayerCount:"+currentPlayers);
     }
 
-    async void Start()
+    IEnumerator TimerLoop()
     {
-        plrManagement.onPlayerJoin.AddListener(onPlrJoin);
+        for (int i = waitTime; i > 0; i--)
+        {
+            yield return new WaitUntil(() => !isPaused);
+            Debug.Log("Next task assignment in: " + i + " seconds");
+            publishTimer.Invoke(i);
+
+            float elapsed = 0f;
+            while (elapsed < 1f)
+            {
+                if (!isPaused)
+                {
+                    elapsed += Time.deltaTime;
+                }
+
+                yield return null;
+            }
+        }
+    }
+
+    IEnumerator TaskTimeout(string playerId, PlayerTask task)
+    {
+        float remaining = task.timeToComplete;
+
+        while (remaining > 0f)
+        {
+            if (!isPaused)
+            {
+                remaining -= Time.deltaTime;
+            }
+
+            yield return null;
+        }
+
+        if (currentTask.ContainsKey(playerId))
+        {
+            var cTask = currentTask[playerId];
+            
+            if (!cTask.isCompleted && ReferenceEquals(cTask, task))
+            {
+                onTaskFailed.Invoke(playerId, task);
+                currentTask.Remove(playerId);
+                Debug.Log(playerId + " has not completed the task: " + task.description);
+            }
+        }
+    }
+
+    IEnumerator MainLoop()
+    {
+        while (true)
+        {
+
+            yield return StartCoroutine(TimerLoop());
+
+            for (int i = 1; i <= currentPlayers; i++)
+            {
+                if (currentTask.ContainsKey("Player" + i))
+                {
+                    var now = Time.time;
+                    var current = currentTask["Player" + i];
+                    if (now - current.taskSetAt > current.timeToComplete)
+                    {
+                        onTaskFailed.Invoke("Player" + i, currentTask["Player" + i]);
+                        currentTask.Remove("Player" + i);
+                    }
+                }
+
+                PlayerTask selectedTask = tasks.GetRandomTask();
+                selectedTask.isCompleted = false;
+                selectedTask.taskSetAt = Time.time;
+
+                if (currentTask.ContainsKey("Player" + i))
+                {
+                    currentTask["Player" + i] = selectedTask;
+                }
+                else
+                {
+                    currentTask.Add("Player" + i, selectedTask);
+                }
+
+                onTaskAssigned.Invoke("Player" + i, selectedTask);
+                Debug.Log("Player" + i + " is assigned to do " + selectedTask.description);
+
+                StartCoroutine(TaskTimeout("Player" + i,selectedTask));
+            }
+
+          
+
+            //if (ct.IsCancellationRequested)
+            //{
+            //    return;
+            //}
+        }
+    }
+
+    void Start()
+    {
+        plrManagement.playerJoin.AddListener(onPlrJoin);
 
         onTaskAssigned.AddListener(async (playerId, task) =>
         {
@@ -90,49 +199,7 @@ public class TasksManager : MonoBehaviour
 
         PlayerInputManager.instance.JoinPlayer(0, -1, null);
 
-        while (true)
-        {
-            for (int i = waitTime; i > 0; i--)
-            {
-                Debug.Log("Next task assignment in: " + i + " seconds");
-                publishTimer.Invoke(i);
-                await Task.Delay(1000);
-            }
-
-            for (int i = 1; i <= currentPlayers; i++)
-            {
-                if (currentTask.ContainsKey("Player" + i))
-                {
-                    var now = Time.time;
-                    var current = currentTask["Player" + i];
-                    if (now - current.taskSetAt > current.timeToComplete)
-                    {
-                        onTaskFailed.Invoke("Player" + i, currentTask["Player" + i]);
-                        currentTask.Remove("Player" + i);
-                    }
-                }
-
-                PlayerTask selectedTask = tasks.GetRandomTask();
-                selectedTask.isCompleted = false;
-                selectedTask.taskSetAt = Time.time;
-
-                if (currentTask.ContainsKey("Player" + i))
-                {
-                    currentTask["Player" + i] = selectedTask;
-                } else
-                {
-                    currentTask.Add("Player" + i, selectedTask);
-                }
-
-                onTaskAssigned.Invoke("Player" + i, selectedTask);
-                Debug.Log("Player" + i + " is assigned to do " + selectedTask.description);
-            }
-
-            //if (ct.IsCancellationRequested)
-            //{
-            //    return;
-            //}
-        }
+       mainLoopC = StartCoroutine(MainLoop());
 
         //CancellationToken ct = _tokenSource.Token;
         //_loopTask = Task.Run(async () =>
