@@ -39,6 +39,14 @@ public class UIHandler : MonoBehaviour
     [SerializeField]
     private TextMeshProUGUI timerLabel;
 
+    [SerializeField]
+    private GameObject panel;
+    [SerializeField]
+    private TextMeshProUGUI winnerLabel;
+
+    [SerializeField]
+    private PauseMenu pauseMenu;
+
     public void toggleActive(string parentName, string textName, bool isActive)
     {
         for (int i = 0; i < texts.Length; i++)
@@ -161,6 +169,14 @@ public class UIHandler : MonoBehaviour
 
     }
 
+    public void announceWin(string result)
+    {
+        Debug.Log(result);
+        winnerLabel.text = result;
+        panel.SetActive(true);
+        pauseMenu.AnnouncePause.Invoke(true);
+    }
+
     void updateTimer(int timer)
     {
         timerLabel.text = timer.ToString();
@@ -170,6 +186,7 @@ public class UIHandler : MonoBehaviour
     {
         points.updateHealth.AddListener(setHPImage);
         points.updatePoints.AddListener(updatePoints);
+        points.announceGameEnd.AddListener(announceWin);
 
         //if (tasksManager != null)
         //{

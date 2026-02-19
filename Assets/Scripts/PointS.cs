@@ -7,7 +7,7 @@ using UnityEngine.Events;
 public class PointS : MonoBehaviour
 {
 
-    public UnityEvent<string, int> announceWinner;
+    public UnityEvent<string> announceGameEnd;
     public UnityEvent<string, int> updatePoints;
     public UnityEvent<string, int> updateHealth;
 
@@ -37,9 +37,9 @@ public class PointS : MonoBehaviour
             tasksManager = GetComponent<TasksManager>();
         }
 
-        if (announceWinner == null)
+        if (announceGameEnd == null)
         {
-            announceWinner = new UnityEvent<string, int>();
+            announceGameEnd = new UnityEvent<string>();
         }
 
         if (updatePoints == null)
@@ -82,35 +82,36 @@ public class PointS : MonoBehaviour
                 if (playerHealth.ContainsKey(playerId))
                 {
                     playerHealth[playerId] -= 1;
+
+                    if (playerHealth[playerId] <= 0)
+                    {
+                        if (playerHealth.Count > 1)
+                        {
+                            playerPoints[playerId] = 0;
+
+                            var temp = playerPoints;
+                            temp.Remove(playerId); //concluding the game by announcing winner
+
+                            if (temp.Count == 1)
+                            {
+                                var first = temp.First();
+                                announceGameEnd.Invoke(first.Key + " has won by " + first.Value+"!");
+                            }
+                        }
+                        else
+                        {
+                            playerPoints[playerId] = 0;
+                            var first = playerPoints[playerId];
+                            announceGameEnd.Invoke(playerId + " has won by " + first+"!");
+                        }
+                    }
+                   
                 }
                 else
                 {
                     playerHealth[playerId] = 2;
                 }
                 updateHealth.Invoke(playerId, playerHealth[playerId]);
-
-                //Debug.Log(playerPoints.ContainsKey(playerId));
-                //if (playerPoints.ContainsKey(playerId))
-                //{
-                //else
-                //{
-                //    playerPoints[playerId] = 0;
-
-                //    var temp = playerPoints;
-                //    temp.Remove(playerId); //concluding the game by announcing winner
-
-                //    if (temp.Count == 1)
-                //    {
-                //        var first = temp.First();
-                //        announceWinner.Invoke(first.Key, first.Value);
-                //    }
-                //}
-                //}
-                //else
-                //{
-                //    playerPoints[playerId] = -1;
-                //    Debug.Log($"Player {playerId} has now {playerPoints[playerId]} points.");
-                //}
             });
         }
     }
