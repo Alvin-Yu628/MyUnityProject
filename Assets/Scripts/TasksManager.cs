@@ -34,7 +34,6 @@ public class TasksManager : MonoBehaviour
     private Coroutine mainLoopC;
 
     private bool isPaused = false;
-
     private int currentPlayers = 0;
 
     void OnEnable()
@@ -122,16 +121,16 @@ public class TasksManager : MonoBehaviour
 
             for (int i = 1; i <= currentPlayers; i++)
             {
-                if (currentTask.ContainsKey("Player" + i))
-                {
-                    var now = Time.time;
-                    var current = currentTask["Player" + i];
-                    if (now - current.taskSetAt > current.timeToComplete)
-                    {
-                        onTaskFailed.Invoke("Player" + i, currentTask["Player" + i]);
-                        currentTask.Remove("Player" + i);
-                    }
-                }
+                //if (currentTask.ContainsKey("Player" + i))
+                //{
+                //    var now = Time.time;
+                //    var current = currentTask["Player" + i];
+                //    if (now - current.taskSetAt > current.timeToComplete)
+                //    {
+                //        onTaskFailed.Invoke("Player" + i, currentTask["Player" + i]);
+                //        currentTask.Remove("Player" + i);
+                //    }
+                //}
 
                 PlayerTask selectedTask = tasks.GetRandomTask();
                 selectedTask.isCompleted = false;
@@ -165,18 +164,18 @@ public class TasksManager : MonoBehaviour
     {
         plrManagement.playerJoin.AddListener(onPlrJoin);
 
-        onTaskAssigned.AddListener(async (playerId, task) =>
-        {
-            if (currentTask.ContainsKey(playerId))
-            {
-                var cTask = currentTask[playerId];
-                await Task.Delay(cTask.timeToComplete * 1000);
-                bool completed = cTask.isCompleted;
+        //onTaskAssigned.AddListener(async (playerId, task) =>
+        //{
+        //    if (currentTask.ContainsKey(playerId))
+        //    {
+        //        var cTask = currentTask[playerId];
+        //        await Task.Delay(cTask.timeToComplete * 1000);
+        //        bool completed = cTask.isCompleted;
 
-                if (!completed) onTaskFailed.Invoke(playerId, task);
-                Debug.Log(completed ? playerId + " has completed the task: " + task.description : playerId + " has not completed the task: " + task.description);
-            }
-        });
+        //        if (!completed) onTaskFailed.Invoke(playerId, task);
+        //        Debug.Log(completed ? playerId + " has completed the task: " + task.description : playerId + " has not completed the task: " + task.description);
+        //    }
+        //});
 
         playerCompleted.AddListener((playerId) =>
         {

@@ -104,6 +104,7 @@ public class SubTasks : MonoBehaviour
         if (mug && holding == false && B_paper == false)
         {
             clone = Instantiate(Empty_coffee, P_mug.position,P_mug.rotation, player);
+            clone.transform.Rotate(-90,0,0);
             holding = true;
             mug_task = true;
         }
@@ -113,7 +114,7 @@ public class SubTasks : MonoBehaviour
             holding = true;
             paper_task = true;
         }
-        if (Computer_On && print_task) //check print task
+        if (Computer_On) //check print task
         {
             print_Key = true;
             Computer_On = false;
@@ -132,6 +133,7 @@ public class SubTasks : MonoBehaviour
             coffeemachine.SetActive(false);
             Destroy(clone);
             clone = Instantiate(coffee, P_mug.position, P_mug.rotation, player);
+            clone.transform.Rotate(-90, 0, 0);
             coffee_task = false;
             coffeemade = true;
         }

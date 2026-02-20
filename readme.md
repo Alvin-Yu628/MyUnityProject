@@ -4,6 +4,7 @@
   <li>Low-Poly Office Set #1 [140+ models] [VNB], by VNB Productions https://assetstore.unity.com/packages/3d/props/low-poly-office-set-1-140-models-vnb-327126</li>
   <li>OFfice Supplies Low Poly, Sten Ulfsson https://assetstore.unity.com/packages/3d/props/office-supplies-low-poly-105519</li>
   <li>House Interior - Free, by nappin https://assetstore.unity.com/packages/3d/props/interior/house-interior-free-258782</li>
+  <li>Yughues Free Fabric Materials, by Nobiax / Yughues http://assetstore.unity.com/packages/2d/textures-materials/fabric/yughues-free-fabric-materials-13002</li>
 </ul>
 
 

@@ -27,6 +27,7 @@ public class PauseMenu : MonoBehaviour
             Time.timeScale = 1f;
             panel.SetActive(false);
             isPaused = false;
+            AnnouncePause.Invoke(isPaused);
         }
     }
 
@@ -34,7 +35,9 @@ public class PauseMenu : MonoBehaviour
     {
         if (isPaused)
         {
-            ResumeGame();
+            Time.timeScale = 1f;
+            panel.SetActive(false);
+            isPaused = false;
         }
         else
         {
