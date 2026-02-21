@@ -22,6 +22,8 @@ public class UIHandler : MonoBehaviour
     [SerializeField]
     public Sprite coffee_sprite;
     [SerializeField]
+    public Sprite email_sprite;
+    [SerializeField]
     public Sprite paper_sprite;
     [SerializeField]
     public Sprite check_sprite;
@@ -132,10 +134,13 @@ public class UIHandler : MonoBehaviour
                 Image image = images[i].GetComponent<Image>();
                 switch (task.type)
                 {
-                    case 1:
+                    case TaskType.MakeCoffee:
                         image.sprite = coffee_sprite;
                         break;
-                    case 3:
+                    case TaskType.WriteEmail:
+                        image.sprite = email_sprite;    
+                        break;
+                    case TaskType.BringPaper:
                         image.sprite = paper_sprite;
                         break;
                     default:

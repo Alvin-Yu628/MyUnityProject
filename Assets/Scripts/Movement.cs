@@ -1,17 +1,20 @@
 using JetBrains.Annotations;
 using System;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 using static UnityEngine.InputSystem.InputAction;
 
 public class Movement : MonoBehaviour
 {
     public UnityEvent onTogglePse;
+    public UnityEvent<string, GamepadButton> onkeyPressed;
 
     public Rigidbody body;
     public InputActionReference move;
-    private PlayerInput Input;
+    [SerializeField] private PlayerInput Input;
     //private PlayerInput Input;
     private float speed = 10f;
     private Vector2 inputVector;
@@ -20,7 +23,15 @@ public class Movement : MonoBehaviour
     void Start()
     {
         if (onTogglePse == null) onTogglePse = new UnityEvent();
+        if (Input == null) Input = GetComponent<PlayerInput>();
+        if (onkeyPressed == null) onkeyPressed = new UnityEvent<string, GamepadButton>();
     }
+
+    public void SetPlayerIndex(int plrIndex)
+    {
+        playerIndex = plrIndex;
+    }
+
     public int GetPlayerIndex()
     {
         Debug.Log(playerIndex);
@@ -56,5 +67,28 @@ public class Movement : MonoBehaviour
     public void OnTogglePause()
     {
         onTogglePse.Invoke();
+    }
+
+    public void OnComputerInteraction(InputValue value)
+    {
+        Debug.Log("i'm being pressed");
+        InputControl control = value.Get<float>() > 0 ? Gamepad.current.allControls.FirstOrDefault(c => c.IsPressed()) : null;
+
+        if (control == null || Gamepad.current == null) return;
+        foreach (GamepadButton button in Enum.GetValues(typeof(GamepadButton)))
+        {
+            if (Gamepad.current[button] == control)
+            {
+                onkeyPressed.Invoke("Player" + playerIndex, button);
+            }
+        }
+
+        //if (control != null)
+        //{
+        //    var aliases = control.aliases.FirstOrDefault();
+        //    Debug.Log(aliases);
+        //    Debug.Log($"Player {playerIndex} is clicking {control.displayName}, known as the {aliases}");
+            
+        //}
     }
 }

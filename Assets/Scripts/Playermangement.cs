@@ -2,11 +2,14 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Events;
+using UnityEngine.InputSystem.LowLevel;
 
 public class Playermangement : MonoBehaviour
 {
 
     public UnityEvent togglePause;
+    public UnityEvent<string, GamepadButton> inputPressed;
+
     public Transform[] Spawnpoints;
     private int playercount;
     public Transform[] playerChars;
@@ -20,6 +23,8 @@ public class Playermangement : MonoBehaviour
     {
         if (togglePause == null) togglePause = new UnityEvent();
         if (playerJoin == null) playerJoin = new UnityEvent<PlayerInput>();
+        if (inputPressed == null) inputPressed = new UnityEvent<string, GamepadButton>();
+
         playerJoin.AddListener(PauseRequest);
     }
 
@@ -27,6 +32,7 @@ public class Playermangement : MonoBehaviour
     {
         player.transform.position = Spawnpoints[playercount].transform.position;
         player.gameObject.name = "Player" + (playercount+1);
+        
         playerChars.Append(player.transform);
 
         playerJoin.Invoke(player);
@@ -47,9 +53,15 @@ public class Playermangement : MonoBehaviour
     {
         var move = player.GetComponent<Movement>();
         Debug.Log(move);
+        move.SetPlayerIndex(playercount + 1);
         move.onTogglePse.AddListener(() =>
         {
             togglePause.Invoke();
+        });
+
+        move.onkeyPressed.AddListener((playerName, keyPressed) =>
+        {
+            inputPressed.Invoke(playerName, keyPressed);
         });
     }
 }

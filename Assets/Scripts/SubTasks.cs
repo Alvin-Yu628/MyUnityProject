@@ -1,10 +1,17 @@
-using Unity.VisualScripting;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.Events;
+using System.Linq;
+using Unity.VisualScripting;
 
 public class SubTasks : MonoBehaviour
 {
+    //events
+    public UnityEvent<GamepadButton[]> publishBTPattern;
+
     //tasks
     private bool coffee_task = false;
     private bool print_task = false;
@@ -31,13 +38,22 @@ public class SubTasks : MonoBehaviour
     private bool printingdone = false;
     public bool coffeetaskdone = false;
     public bool printingtaskdone = false;
+
     private PlayerInput playerInput;
     // Player Transform
     public Transform player;
     public Transform P_mug;
+
+    [SerializeField]
+    private PatternWorker patternWorker;
+    [SerializeField]
+    private Playermangement plrManagement;
     [SerializeField]
     private TasksManager tasksManager;
     private PlayerTask[] currentTask;
+
+    private GamepadButton[] expectedInput = {};
+    private GamepadButton[] plrEnteredPT = {};
     Dictionary<string, PlayerTask> currentTasks = new Dictionary<string, PlayerTask>();
     /*
      * enum TaskType
@@ -52,12 +68,16 @@ public class SubTasks : MonoBehaviour
 
     void Awake()
     {
+        if (publishBTPattern == null) publishBTPattern = new UnityEvent<GamepadButton[]>();
+
         coffeemachine = GameObject.Find("Coffee Machine");
         printmachine = GameObject.Find("Printer");
         Computer = GameObject.Find("Computer");
         playerInput = GetComponent<PlayerInput>();
 
         if (tasksManager == null) tasksManager = GameObject.Find("GameManager").GetComponent<TasksManager>();
+        if (plrManagement == null) plrManagement = GameObject.Find("Player input manager").GetComponent<Playermangement>();
+        if (patternWorker == null) patternWorker = GameObject.Find("GameManager").GetComponent<PatternWorker>();
     }
 
     void Start()
@@ -65,6 +85,31 @@ public class SubTasks : MonoBehaviour
         tasksManager.onTaskAssigned.AddListener((playerId, task) =>
         {
             currentTasks[playerId] = task;
+        });
+
+        publishBTPattern.AddListener((buttonPatterns) =>
+        {
+            expectedInput = buttonPatterns;
+        });
+
+        plrManagement.inputPressed.AddListener((playerName, inputControl) =>
+        {
+            if (gameObject.name == playerName)
+            {
+                if (currentTasks.ContainsKey(playerName)) {
+                    if (currentTasks[playerName].type == TaskType.WriteEmail)
+                    {
+                        if (expectedInput.Length != 0)
+                        {
+                            if (expectedInput[plrEnteredPT.Length] == inputControl)
+                            {
+                                plrEnteredPT.Append(inputControl);
+                            }
+                        }
+                        else Debug.Log("array is empty");
+                    }
+                }
+            }
         });
     }
 
@@ -82,7 +127,7 @@ public class SubTasks : MonoBehaviour
         controls.Disable();
     }
 
-    private bool? checksumPlayer(string playerName, int taskType)
+    private bool? checksumPlayer(string playerName, TaskType taskType)
     {
         var task = currentTasks.ContainsKey(playerName);
         if (task)
@@ -92,11 +137,41 @@ public class SubTasks : MonoBehaviour
 
         return null;
     }
+    
+    private bool? logicEnable()
+    {
+        foreach (var task in currentTasks.Values)
+        {
+            if (task.type == TaskType.WriteEmail)
+            {
+                computer_task = true;
+            }
+        }
+
+        return computer_task;
+    }
+
+    IEnumerator focusInput()
+    {
+        var patterns = patternWorker.generateKeyPatterns(10);
+        foreach(var button in patterns)
+        {
+            Debug.Log(button.DisplayName());
+        }
+        publishBTPattern.Invoke(patterns);
+        yield return new WaitUntil(() => expectedInput.Length == plrEnteredPT.Length);
+        Debug.Log("completed");
+        expectedInput = System.Array.Empty<GamepadButton>();
+        plrEnteredPT = System.Array.Empty<GamepadButton>();
+
+    }
 
     //public void PatternMatching()
 
     public void OnInteract()
     {
+        logicEnable();
+
         if (coffeemachine == null)
         {
             coffeemachine = GameObject.Find("Coffee Machine");
@@ -116,14 +191,15 @@ public class SubTasks : MonoBehaviour
         }
         if (Computer_On) //check print task
         {
+            if (computer_task) //first check if it is going to be computer task
+            {
+                //pattern matching here
+                StartCoroutine(focusInput());
+                return;
+            }
             print_Key = true;
             Computer_On = false;
             Computer.SetActive(false);
-        } else if (Computer_On && computer_task) //otherwise, it is going to be computer task
-        {
-            // pattern matching here
-
-
         }
 
         if (coffee_task && coffeemachine.activeSelf && !printingdone && mug_task)
@@ -179,7 +255,7 @@ public class SubTasks : MonoBehaviour
             coffeemachine.SetActive(true);
 
             var playerName = gameObject.name;
-            if (checksumPlayer(playerName, 1) == true)
+            if (checksumPlayer(playerName, TaskType.MakeCoffee) == true)
             {
                 tasksManager.playerCompleted.Invoke(playerName);
             } else
@@ -197,7 +273,7 @@ public class SubTasks : MonoBehaviour
             Computer.SetActive(true);
 
             var playerName = gameObject.name;
-            if (checksumPlayer(playerName, 3) == true)
+            if (checksumPlayer(playerName, TaskType.BringPaper) == true)
             {
                 tasksManager.playerCompleted.Invoke(playerName);
             } else

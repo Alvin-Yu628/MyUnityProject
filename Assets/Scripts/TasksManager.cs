@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -13,7 +14,10 @@ public class TasksManager : MonoBehaviour
     [SerializeField]
     private Tasks tasks;
     private Dictionary<string, PlayerTask> currentTask = new Dictionary<string, PlayerTask>();
-    private int waitTime = 10;
+
+    private int totalRounds = 0;
+    private int startcooldown = 10;
+    private int waitTime = 20;
 
     public UnityEvent<string, PlayerTask> onTaskAssigned;
     public UnityEvent<string, PlayerTask> onTaskCompleted;
@@ -36,6 +40,7 @@ public class TasksManager : MonoBehaviour
     private bool isPaused = false;
     private int currentPlayers = 0;
 
+    //Unity Default Event Functions
     void OnEnable()
     {
         _tokenSource = new CancellationTokenSource();
@@ -57,11 +62,26 @@ public class TasksManager : MonoBehaviour
         });
     }
 
-    void onPlrJoin(PlayerInput plr)
+    // Enumerators
+    IEnumerator StartTimer()
     {
-        currentPlayers++;
-        Debug.Log(plr.name);
-        Debug.Log("PlayerCount:"+currentPlayers);
+        for (int i = startcooldown; i > 0; i--)
+        {
+            yield return new WaitUntil(() => !isPaused);
+            Debug.Log("Next task assignment in: " + i + " seconds");
+            publishTimer.Invoke(i);
+
+            float elapsed = 0f;
+            while (elapsed < 1f)
+            {
+                if (!isPaused)
+                {
+                    elapsed += Time.deltaTime;
+                }
+
+                yield return null;
+            }
+        }
     }
 
     IEnumerator TimerLoop()
@@ -114,10 +134,11 @@ public class TasksManager : MonoBehaviour
 
     IEnumerator MainLoop()
     {
+        
+
         while (true)
         {
-
-            yield return StartCoroutine(TimerLoop());
+            if (totalRounds <= 0) yield return StartCoroutine(StartTimer()); else yield return StartCoroutine(TimerLoop());
 
             for (int i = 1; i <= currentPlayers; i++)
             {
@@ -131,8 +152,8 @@ public class TasksManager : MonoBehaviour
                 //        currentTask.Remove("Player" + i);
                 //    }
                 //}
-
-                PlayerTask selectedTask = tasks.GetRandomTask();
+                
+                PlayerTask selectedTask = Instantiate(tasks.GetRandomTask());
                 selectedTask.isCompleted = false;
                 selectedTask.taskSetAt = Time.time;
 
@@ -151,6 +172,7 @@ public class TasksManager : MonoBehaviour
                 StartCoroutine(TaskTimeout("Player" + i,selectedTask));
             }
 
+            totalRounds += 1;
           
 
             //if (ct.IsCancellationRequested)
@@ -158,6 +180,14 @@ public class TasksManager : MonoBehaviour
             //    return;
             //}
         }
+    }
+
+    //Event Functions
+    void onPlrJoin(PlayerInput plr)
+    {
+        currentPlayers++;
+        Debug.Log(plr.name);
+        Debug.Log("PlayerCount:" + currentPlayers);
     }
 
     void Start()

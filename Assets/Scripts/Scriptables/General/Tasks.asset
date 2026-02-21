@@ -13,16 +13,6 @@ MonoBehaviour:
   m_Name: Tasks
   m_EditorClassIdentifier: 
   tasks:
-  - title: Make Coffee
-    description: Make coffee for your boss quickly. Make sure that the coffee is
-      not cold.
-    type: 1
-    timeToComplete: 10
-    isCompleted: 0
-    taskSetAt: 9.286376
-  - title: Bring papers
-    description: Bring the papers to the boss from the paper.
-    type: 3
-    timeToComplete: 10
-    isCompleted: 0
-    taskSetAt: 19.298656
+  - {fileID: 11400000, guid: f9eca5075a299174c90f90675356a883, type: 2}
+  - {fileID: 11400000, guid: ce8492335723e7f4a8a23edb05a57255, type: 2}
+  - {fileID: 11400000, guid: 5990f74da27d91d4dab0e8b6dcdf9261, type: 2}
