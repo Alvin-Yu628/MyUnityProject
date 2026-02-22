@@ -1,23 +1,21 @@
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem.LowLevel;
 
 public class PatternWorker : MonoBehaviour
 {
-    public GamepadButton[] buttonPool = {
-        GamepadButton.South,
-        GamepadButton.West,
-        GamepadButton.East,
-        GamepadButton.North,
+    public string[] keyList = {
+        "buttonNorth", "buttonEast", "buttonSouth", "buttonWest"
     };
 
-    public GamepadButton[] generateKeyPatterns(int size)
+    public List<string> generateKeyPatterns(int size)
     {
-        GamepadButton[] keyPatterns = new GamepadButton[size];
+        List<string> keyPatterns = new List<string>();
         for (int i = 0; i < size; i++)
         {
-            GamepadButton randomButton = buttonPool[Random.Range(0, buttonPool.Length)];
-            keyPatterns.Append(randomButton);
+            string randomButton = keyList[Random.Range(0, keyList.Length)];
+            keyPatterns.Add(randomButton);
         }
 
         return keyPatterns;

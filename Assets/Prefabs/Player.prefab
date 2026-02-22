@@ -131,9 +131,6 @@ MonoBehaviour:
   onTogglePse:
     m_PersistentCalls:
       m_Calls: []
-  onkeyPressed:
-    m_PersistentCalls:
-      m_Calls: []
   body: {fileID: 6866143545914138790}
   move: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   Input: {fileID: 7506644436602557779}
@@ -150,6 +147,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a322e1ec5e015204aac4c407e45e13bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  publishBTPattern:
+    m_PersistentCalls:
+      m_Calls: []
   coffee: {fileID: 3165178403141342222, guid: 919c4a2cf69bb4242ae6561005b15a7c, type: 3}
   Empty_coffee: {fileID: 3682082817977140657, guid: c8d152b0ed36aea41874cb1066d3882b, type: 3}
   paper: {fileID: 4598414204939235721, guid: c4881f9b3610ff74e865e9904991f7d6, type: 3}
@@ -162,6 +162,9 @@ MonoBehaviour:
   printingtaskdone: 0
   player: {fileID: 1050984445585361973}
   P_mug: {fileID: 555727345242620678}
+  pushing: {fileID: 0}
+  patternWorker: {fileID: 0}
+  plrManagement: {fileID: 0}
   tasksManager: {fileID: 0}
 --- !u!114 &6162638448531924481
 MonoBehaviour:
@@ -175,7 +178,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffbcb0f19636fd148b7a9cd8a6360a18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  onPickUp:
+    m_PersistentCalls:
+      m_Calls: []
   pushspeed: 20
+  HoldingHand: {fileID: 555727345242620678}
+  pickUpLayer:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!54 &6866143545914138790
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -216,7 +226,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  m_NotificationBehavior: 0
+  m_NotificationBehavior: 2
   m_UIInputModule: {fileID: 0}
   m_DeviceLostEvent:
     m_PersistentCalls:
@@ -278,6 +288,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 6162638448531924481}
+        m_TargetAssemblyTypeName: Pushing, Assembly-CSharp
+        m_MethodName: OnInteract
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 852140f2-7766-474d-8707-702459ba45f3
     m_ActionName: 'Player/Interact[/Keyboard/e,/DualSenseGamepadHID/buttonNorth,/XInputControllerWindows/buttonNorth]'
   - m_PersistentCalls:
@@ -285,7 +307,19 @@ MonoBehaviour:
     m_ActionId: 27c5f898-bc57-4ee1-8800-db469aca5fe3
     m_ActionName: 'Player/Crouch[/DualSenseGamepadHID/buttonEast,/XInputControllerWindows/buttonEast,/Keyboard/c]'
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 6162638448531924481}
+        m_TargetAssemblyTypeName: Pushing, Assembly-CSharp
+        m_MethodName: OnPush
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: f1ba0d36-48eb-4cd5-b651-1c94a6531f70
     m_ActionName: 'Player/Jump[/Keyboard/space,/DualSenseGamepadHID/buttonSouth,/XInputControllerWindows/buttonSouth]'
   - m_PersistentCalls:
@@ -340,6 +374,42 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 9caa3d8a-6b2f-4e8e-8bad-6ede561bd9be
     m_ActionName: UI/TrackedDeviceOrientation
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7765508595828414100}
+        m_TargetAssemblyTypeName: Movement, Assembly-CSharp
+        m_MethodName: OnTogglePause
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 267e564d-b923-4c13-bc1b-fe1cba6727ed
+    m_ActionName: 'Player/TogglePause[/Keyboard/escape,/DualSenseGamepadHID/start]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7014291812873691177}
+        m_TargetAssemblyTypeName: SubTasks, Assembly-CSharp
+        m_MethodName: OnComputerInteraction
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 6b55bae6-728e-4de3-a1d6-0d8934b0210e
+    m_ActionName: 'Player/ComputerInteraction[/DualSenseGamepadHID/buttonEast,/DualSenseGamepadHID/buttonNorth,/DualSenseGamepadHID/buttonWest,/DualSenseGamepadHID/buttonSouth]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: a4e35708-caa2-4b79-bc72-cfae3b854f46
+    m_ActionName: UI/TogglePause
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player

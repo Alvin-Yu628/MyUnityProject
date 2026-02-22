@@ -28,27 +28,23 @@ public class TasksManager : MonoBehaviour
     public UnityEvent<string> playerCompleted;
     public UnityEvent<string> playerFailed;
 
-    //private Task? _loopTask = null;
-    private CancellationTokenSource _tokenSource;
-
     [SerializeField]
     private Playermangement plrManagement;
     [SerializeField]
     private PauseMenu pauseMenu;
+    [SerializeField]
+    private PlayerInputManager playerInputManager;
     private Coroutine mainLoopC;
 
     private bool isPaused = false;
     private int currentPlayers = 0;
 
     //Unity Default Event Functions
-    void OnEnable()
-    {
-        _tokenSource = new CancellationTokenSource();
-    }
 
     void Awake()
     {
         if (tasks == null) tasks = GetComponent<Tasks>();
+
         if (onTaskAssigned == null) onTaskAssigned = new UnityEvent<string, PlayerTask>();
         if (onTaskCompleted == null) onTaskCompleted = new UnityEvent<string, PlayerTask>();
         if (onTaskFailed == null) onTaskFailed = new UnityEvent<string, PlayerTask>();
@@ -173,12 +169,6 @@ public class TasksManager : MonoBehaviour
             }
 
             totalRounds += 1;
-          
-
-            //if (ct.IsCancellationRequested)
-            //{
-            //    return;
-            //}
         }
     }
 
@@ -226,33 +216,8 @@ public class TasksManager : MonoBehaviour
             }
         });
 
-        PlayerInputManager.instance.JoinPlayer(0, -1, null);
+        //playerInputManager.JoinPlayer(0, -1, null);
 
        mainLoopC = StartCoroutine(MainLoop());
-
-        //CancellationToken ct = _tokenSource.Token;
-        //_loopTask = Task.Run(async () =>
-        //{
-
-        //    ct.ThrowIfCancellationRequested();
-
-
-        //}, _tokenSource.Token);
     }
-
-    //void OnDisable()
-    //{
-    //    try
-    //    {
-    //        _tokenSource.Cancel();
-    //    }
-    //    catch (System.Exception e)
-    //    {
-    //        Debug.Log("Exception on cancellation: " + e.Message);
-    //    } finally
-    //    {
-    //        _tokenSource.Dispose();
-    //        _tokenSource = null;
-    //    }
-    //}
 }

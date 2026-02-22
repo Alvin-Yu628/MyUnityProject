@@ -1,16 +1,18 @@
 using JetBrains.Annotations;
 using System;
 using System.Linq;
+using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.DualShock;
 using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.InputSystem.XInput;
 using static UnityEngine.InputSystem.InputAction;
 
 public class Movement : MonoBehaviour
 {
     public UnityEvent onTogglePse;
-    public UnityEvent<string, GamepadButton> onkeyPressed;
 
     public Rigidbody body;
     public InputActionReference move;
@@ -24,7 +26,6 @@ public class Movement : MonoBehaviour
     {
         if (onTogglePse == null) onTogglePse = new UnityEvent();
         if (Input == null) Input = GetComponent<PlayerInput>();
-        if (onkeyPressed == null) onkeyPressed = new UnityEvent<string, GamepadButton>();
     }
 
     public void SetPlayerIndex(int plrIndex)
@@ -38,11 +39,10 @@ public class Movement : MonoBehaviour
         return playerIndex;
     }
 
-    public void OnMove(InputValue input)
+    public void OnMove(InputAction.CallbackContext ctx)
     {
-        inputVector = input.Get<Vector2>();
+        inputVector = ctx.ReadValue<Vector2>();
     } 
-
 
     void Update()
     {
@@ -67,28 +67,5 @@ public class Movement : MonoBehaviour
     public void OnTogglePause()
     {
         onTogglePse.Invoke();
-    }
-
-    public void OnComputerInteraction(InputValue value)
-    {
-        Debug.Log("i'm being pressed");
-        InputControl control = value.Get<float>() > 0 ? Gamepad.current.allControls.FirstOrDefault(c => c.IsPressed()) : null;
-
-        if (control == null || Gamepad.current == null) return;
-        foreach (GamepadButton button in Enum.GetValues(typeof(GamepadButton)))
-        {
-            if (Gamepad.current[button] == control)
-            {
-                onkeyPressed.Invoke("Player" + playerIndex, button);
-            }
-        }
-
-        //if (control != null)
-        //{
-        //    var aliases = control.aliases.FirstOrDefault();
-        //    Debug.Log(aliases);
-        //    Debug.Log($"Player {playerIndex} is clicking {control.displayName}, known as the {aliases}");
-            
-        //}
     }
 }

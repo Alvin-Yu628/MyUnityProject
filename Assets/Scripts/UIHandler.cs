@@ -200,7 +200,7 @@ public class UIHandler : MonoBehaviour
         tasksManager.onTaskCompleted.AddListener(completeTask);
         //}
     }
-    void OnPlayerJoined (PlayerInput plr)
+    public void OnPlayerJoined (PlayerInput plr)
     {
         Debug.Log("player joined");
         Debug.Log(inputManager.playerCount);

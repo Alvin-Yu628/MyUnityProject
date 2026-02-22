@@ -2,15 +2,28 @@ using System;
 using System.Collections;
 using System.Runtime.CompilerServices;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Pushing : MonoBehaviour
 {
+
+    public UnityEvent<string, string> onPickUp = new UnityEvent<string,string>();
     private bool playerclose = false;
     private Rigidbody player2;
     private bool push_pressed = false;
     public float pushspeed = 10;
     private float pushtime = 10;
     private bool pushtrue = true;
+    private Transform object_transform;
+
+    private bool toolCollision = false;
+    private GameObject? dropped_tool = null;
+    private GameObject heldItem;
+
+    [SerializeField] private Transform HoldingHand;
+    private static float pickUpRange = 10.0f;
+    [SerializeField] private LayerMask pickUpLayer;
+
     private IEnumerator timer;
 
     void Start()
@@ -25,9 +38,20 @@ public class Pushing : MonoBehaviour
             playerclose = true;
             player2 = other.rigidbody;
         }
+
+        if (other.gameObject.CompareTag("Coffee"))
+        {
+            toolCollision = true;
+            dropped_tool = other.gameObject;
+        } else
+        {
+            toolCollision = false;
+            dropped_tool = null;
+        }
     }
-    void OnPush()
+    public void OnPush()
     {
+        Debug.Log("Push");
         // Requires two conditions, one player being close and second being cooldown being over
         if (playerclose && pushtrue)
         {
@@ -36,8 +60,15 @@ public class Pushing : MonoBehaviour
             playerclose = false;
             ItemDrop();
             StartCoroutine(timer);
-
         }
+    }
+
+    public void OnInteract()
+    {
+        if (heldItem == null)
+        {
+            TryPickUp();
+        } 
     }
 
     private void ItemDrop()
@@ -56,16 +87,69 @@ public class Pushing : MonoBehaviour
                         if (itemActive.activeSelf)
                         {
                             itemActive.SetActive(false);
-                            GameObject clone = Instantiate(itemActive, child.position, child.rotation, GameObject.Find("Floor").transform);
+
+                            heldItem = null;
+
+                            GameObject clone = Instantiate(itemActive, child.position, child.rotation, null);
                             clone.SetActive(true);
+                            clone.layer = LayerMask.NameToLayer("PickUp");
+                            
                             Rigidbody itemRB = clone.AddComponent(typeof(Rigidbody)) as Rigidbody;
                             itemRB.isKinematic = false;
+                            itemRB.useGravity = true;
                             itemRB.mass = 0;        
                         }
                     }
                 }
             }
         }
+    }
+
+    private void TryPickUp()
+    {
+        Collider[] colliders = Physics.OverlapSphere(transform.position, pickUpRange, pickUpLayer);
+
+        GameObject closeObject = null;
+        float closeDistance = Mathf.Infinity;
+
+        if (colliders.Length > 0)
+        {
+            foreach (var collider in colliders)
+            {
+                var dist = (collider.transform.position - transform.position).sqrMagnitude;
+
+                if (dist < closeDistance)
+                {
+                    closeDistance = dist;
+                    closeObject = collider.gameObject;
+                }
+            }
+        }
+
+        if (closeObject != null)
+        {
+            PickUpItem(closeObject);
+        }
+    }
+
+    void PickUpItem(GameObject obj)
+    {
+       Debug.Log(obj.name);
+       heldItem = obj;
+       var heldRB = heldItem.GetComponent<Rigidbody>();
+
+        Destroy(heldRB);
+
+        heldItem.transform.SetParent(gameObject.transform);
+        heldItem.transform.position = HoldingHand.transform.position;
+        
+        if (heldRB.CompareTag("Coffee")) {
+            heldItem.transform.localRotation = Quaternion.identity;
+            heldItem.transform.Rotate(-90, 0, 0);
+        }
+ 
+        heldItem.layer = LayerMask.NameToLayer("HeldItems");
+        onPickUp.Invoke(gameObject.name, obj.name);
     }
 
 
@@ -75,6 +159,5 @@ public class Pushing : MonoBehaviour
         pushtrue = false;
         yield return new WaitForSeconds(pushtime);
         pushtrue = true;
-
     }
 }   

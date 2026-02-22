@@ -8,7 +8,6 @@ public class Playermangement : MonoBehaviour
 {
 
     public UnityEvent togglePause;
-    public UnityEvent<string, GamepadButton> inputPressed;
 
     public Transform[] Spawnpoints;
     private int playercount;
@@ -23,12 +22,11 @@ public class Playermangement : MonoBehaviour
     {
         if (togglePause == null) togglePause = new UnityEvent();
         if (playerJoin == null) playerJoin = new UnityEvent<PlayerInput>();
-        if (inputPressed == null) inputPressed = new UnityEvent<string, GamepadButton>();
 
         playerJoin.AddListener(PauseRequest);
     }
 
-    void OnPlayerJoined(PlayerInput player)
+    public void OnPlayerJoined(PlayerInput player)
     {
         player.transform.position = Spawnpoints[playercount].transform.position;
         player.gameObject.name = "Player" + (playercount+1);
@@ -43,7 +41,7 @@ public class Playermangement : MonoBehaviour
         playercount++;
     }
 
-    void OnPlayerLeave(PlayerInput player)
+    public void OnPlayerLeave(PlayerInput player)
     {
         onPlayerLeave.Invoke();
         playercount--;
@@ -52,16 +50,10 @@ public class Playermangement : MonoBehaviour
     public void PauseRequest(PlayerInput player)
     {
         var move = player.GetComponent<Movement>();
-        Debug.Log(move);
         move.SetPlayerIndex(playercount + 1);
         move.onTogglePse.AddListener(() =>
         {
             togglePause.Invoke();
-        });
-
-        move.onkeyPressed.AddListener((playerName, keyPressed) =>
-        {
-            inputPressed.Invoke(playerName, keyPressed);
         });
     }
 }

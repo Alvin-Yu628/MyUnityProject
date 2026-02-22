@@ -95,14 +95,14 @@ public class PointS : MonoBehaviour
                             if (temp.Count == 1)
                             {
                                 var first = temp.First();
-                                announceGameEnd.Invoke(first.Key + " has won by " + first.Value+"!");
+                                announceGameEnd.Invoke(first.Key + " has won with " + first.Value + " points!");
                             }
                         }
                         else
                         {
                             playerPoints[playerId] = 0;
                             var first = playerPoints[playerId];
-                            announceGameEnd.Invoke(playerId + " has won by " + first+"!");
+                            announceGameEnd.Invoke(playerId + " has won with " + first + " points!");
                         }
                     }
                    
