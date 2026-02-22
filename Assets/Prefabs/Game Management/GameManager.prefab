@@ -1,0 +1,135 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6065798202558569880
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7002448933709931493}
+  - component: {fileID: 5172111867484521770}
+  - component: {fileID: 3120976897892919732}
+  - component: {fileID: 639936315930595475}
+  - component: {fileID: 112059657449783846}
+  - component: {fileID: 3423494288169435713}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7002448933709931493
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6065798202558569880}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.2249875, y: 10.468557, z: -26.621494}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5172111867484521770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6065798202558569880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 18ceca1ca400ee345810a01a90446ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  announceGameEnd:
+    m_PersistentCalls:
+      m_Calls: []
+  updatePoints:
+    m_PersistentCalls:
+      m_Calls: []
+  updateHealth:
+    m_PersistentCalls:
+      m_Calls: []
+  tasksManager: {fileID: 3120976897892919732}
+--- !u!114 &3120976897892919732
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6065798202558569880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f8e68fdc9ba28c48a92e579f428625a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tasks: {fileID: 11400000, guid: 30330cdc3a9d8d240be49987f4a8abc1, type: 2}
+  onTaskAssigned:
+    m_PersistentCalls:
+      m_Calls: []
+  onTaskCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  onTaskFailed:
+    m_PersistentCalls:
+      m_Calls: []
+  publishTimer:
+    m_PersistentCalls:
+      m_Calls: []
+  playerCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+  playerFailed:
+    m_PersistentCalls:
+      m_Calls: []
+  plrManagement: {fileID: 0}
+  pauseMenu: {fileID: 0}
+--- !u!114 &639936315930595475
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6065798202558569880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a42e9dcc3bc539408e9bcc917b853b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &112059657449783846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6065798202558569880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ac1e965d263994d4c8cf9c5541cc5a61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AnnouncePause:
+    m_PersistentCalls:
+      m_Calls: []
+  playermangement: {fileID: 0}
+  panel: {fileID: 0}
+--- !u!114 &3423494288169435713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6065798202558569880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdf934988827fe54ab83be517326b341, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  buttonPool: 06000000070000000500000004000000
