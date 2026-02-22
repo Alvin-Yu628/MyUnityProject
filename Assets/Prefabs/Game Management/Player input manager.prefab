@@ -1,0 +1,140 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6490905112177654726
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4195503134593344123}
+  - component: {fileID: 4578977132219172044}
+  - component: {fileID: 655677891568189043}
+  - component: {fileID: 7227773788566545494}
+  m_Layer: 0
+  m_Name: Player input manager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4195503134593344123
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6490905112177654726}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.5231712, y: 7.11, z: -3.744}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4578977132219172044
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6490905112177654726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 621567455fd1c4ceb811cc8a00b6a1a5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_NotificationBehavior: 0
+  m_MaxPlayerCount: 2
+  m_AllowJoining: 1
+  m_JoinBehavior: 0
+  m_PlayerJoinedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_PlayerLeftEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_JoinAction:
+    m_UseReference: 0
+    m_Action:
+      m_Name: 
+      m_Type: 0
+      m_ExpectedControlType: 
+      m_Id: e9813c19-c68b-408c-98d2-d3639f20d44a
+      m_Processors: 
+      m_Interactions: 
+      m_SingletonActionBindings: []
+      m_Flags: 0
+    m_Reference: {fileID: 0}
+  m_PlayerPrefab: {fileID: 758595677988907846, guid: 8b30666e4fa6d9a41b235b6f42e93304, type: 3}
+  m_SplitScreen: 0
+  m_MaintainAspectRatioInSplitScreen: 0
+  m_FixedNumberOfSplitScreens: -1
+  m_SplitScreenRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+--- !u!114 &655677891568189043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6490905112177654726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4a4a00cf5c9d4a459f611f60babb99d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  togglePause:
+    m_PersistentCalls:
+      m_Calls: []
+  inputPressed:
+    m_PersistentCalls:
+      m_Calls: []
+  Spawnpoints:
+  - {fileID: 0}
+  - {fileID: 0}
+  playerChars: []
+  playerJoin:
+    m_PersistentCalls:
+      m_Calls: []
+  onPlayerLeave:
+    m_PersistentCalls:
+      m_Calls: []
+  pauseMenuUI: {fileID: 0}
+--- !u!114 &7227773788566545494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6490905112177654726}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9caf4ace043499e49bb88ddbd6c03a64, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  points: {fileID: 0}
+  texts:
+  - {fileID: 0}
+  - {fileID: 0}
+  inputManager: {fileID: 4578977132219172044}
+  tasksManager: {fileID: 0}
+  coffee_sprite: {fileID: 21300000, guid: da2b872132ee5c94e98c0ffe7c373214, type: 3}
+  email_sprite: {fileID: 21300000, guid: ba9c3fe21f808ab4eb555ca4e7403776, type: 3}
+  paper_sprite: {fileID: 21300000, guid: feedd7ff748bd6141beaa979b87ab5d9, type: 3}
+  check_sprite: {fileID: 21300000, guid: 06c7e4f46c767264fac3ec84b68d51e5, type: 3}
+  heart_sprite: {fileID: 21300000, guid: 04efb4b9ace607c4c897c970e59bffb3, type: 3}
+  heart_broken: {fileID: 21300000, guid: 3f9d59eda3582074f909bd92665ce564, type: 3}
+  images:
+  - {fileID: 0}
+  - {fileID: 0}
+  timerLabel: {fileID: 0}
+  panel: {fileID: 0}
+  winnerLabel: {fileID: 0}
+  pauseMenu: {fileID: 0}

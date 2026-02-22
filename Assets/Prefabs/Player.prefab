@@ -150,6 +150,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a322e1ec5e015204aac4c407e45e13bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  publishBTPattern:
+    m_PersistentCalls:
+      m_Calls: []
   coffee: {fileID: 3165178403141342222, guid: 919c4a2cf69bb4242ae6561005b15a7c, type: 3}
   Empty_coffee: {fileID: 3682082817977140657, guid: c8d152b0ed36aea41874cb1066d3882b, type: 3}
   paper: {fileID: 4598414204939235721, guid: c4881f9b3610ff74e865e9904991f7d6, type: 3}
@@ -162,6 +165,8 @@ MonoBehaviour:
   printingtaskdone: 0
   player: {fileID: 1050984445585361973}
   P_mug: {fileID: 555727345242620678}
+  patternWorker: {fileID: 0}
+  plrManagement: {fileID: 0}
   tasksManager: {fileID: 0}
 --- !u!114 &6162638448531924481
 MonoBehaviour:
