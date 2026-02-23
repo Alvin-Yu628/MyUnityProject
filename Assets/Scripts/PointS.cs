@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.InputSystem;
 
 public class PointS : MonoBehaviour
 {
@@ -14,6 +14,9 @@ public class PointS : MonoBehaviour
     [Header("References")]
     [SerializeField]
     private TasksManager tasksManager;
+    [SerializeField]
+    private Playermangement playermangement;
+    private int currentPlayers = 0;
 
     Dictionary<string, int> playerPoints = new Dictionary<string, int>();
     Dictionary<string, int> playerHealth = new Dictionary<string, int>();
@@ -51,10 +54,88 @@ public class PointS : MonoBehaviour
         {
             updateHealth = new UnityEvent<string, int>();
         }
+
+        if (playermangement == null)
+        {
+            playermangement = GameObject.Find("Player input manager").GetComponent<Playermangement>();
+        }
+    }
+
+    public KeyValuePair<string, int>? getPlayerDataIndex(int index)
+    {
+        int i = 0;
+
+        foreach (var plrData in playerPoints)
+        {
+            if (i == index)
+            {
+                return plrData;
+            }
+
+            i++;
+        }
+
+        return null;
+    }
+
+    public void announceWinner()
+    {
+        Debug.Log("called");
+        Debug.Log(playerPoints.Count);
+
+        if (playerPoints.Count > 1) // if player count is bigger than one
+        {
+            var plr_one = getPlayerDataIndex(0); //gets player one's data
+            var plr_two = getPlayerDataIndex(1); // gets player two's data
+
+            Debug.Log(plr_one.HasValue + ", " + plr_two.HasValue);
+            if (plr_one.HasValue && plr_two.HasValue)
+            {
+                if (plr_one.Value.Value == plr_two.Value.Value)
+                {
+                    Debug.Log("lol");
+                    announceGameEnd.Invoke($"No clear winner! Tied at {plr_one.Value.Value} points!");
+                }
+            }
+            return;
+        }
+
+        for (int i = 1; i <= playerPoints.Count; i++)
+        {
+            var playerId = "Player" + i;
+            Debug.Log(playerId);
+            if (playerPoints.Count > 1)
+            {
+                var temp = playerPoints;
+                temp.Remove(playerId); //concluding the game by announcing winner
+
+                if (temp.Count == 1)
+                {
+                    var first = temp.First();
+                    announceGameEnd.Invoke(first.Key + " has won with " + first.Value + " points!");
+                }
+            }
+            else
+            {
+                var first = playerPoints[playerId];
+                announceGameEnd.Invoke(playerId + " has won with " + first + " points!");
+            }
+        }
     }
 
     void Start()
     {
+        if (playermangement.playerJoin != null)
+        {
+            playermangement.playerJoin.AddListener((PlayerInput plr) =>
+            {
+                currentPlayers++;
+                playerPoints["Player"+currentPlayers] = 0;
+                Debug.Log(plr.name);
+                Debug.Log("PlayerCount:" + currentPlayers);
+            });
+        }
+
         if (tasksManager.onTaskCompleted != null)
         {
             tasksManager.onTaskCompleted.AddListener((playerId, task) =>
@@ -85,27 +166,8 @@ public class PointS : MonoBehaviour
 
                     if (playerHealth[playerId] <= 0)
                     {
-                        if (playerHealth.Count > 1)
-                        {
-                            playerPoints[playerId] = 0;
-
-                            var temp = playerPoints;
-                            temp.Remove(playerId); //concluding the game by announcing winner
-
-                            if (temp.Count == 1)
-                            {
-                                var first = temp.First();
-                                announceGameEnd.Invoke(first.Key + " has won with " + first.Value + " points!");
-                            }
-                        }
-                        else
-                        {
-                            playerPoints[playerId] = 0;
-                            var first = playerPoints[playerId];
-                            announceGameEnd.Invoke(playerId + " has won with " + first + " points!");
-                        }
+                        announceWinner();
                     }
-                   
                 }
                 else
                 {

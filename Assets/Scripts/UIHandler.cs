@@ -1,11 +1,15 @@
 using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class UIHandler : MonoBehaviour
 {
+
+    public UnityEvent<bool, string> fireEvent = new UnityEvent<bool, string>();
+
     [SerializeField]
     private PointS points;
 
@@ -45,6 +49,8 @@ public class UIHandler : MonoBehaviour
     private GameObject panel;
     [SerializeField]
     private TextMeshProUGUI winnerLabel;
+    [SerializeField]
+    private UIAnchor uiAnchor;
 
     [SerializeField]
     private PauseMenu pauseMenu;
@@ -176,10 +182,12 @@ public class UIHandler : MonoBehaviour
 
     public void announceWin(string result)
     {
+        Time.timeScale = 0;
         Debug.Log(result);
         winnerLabel.text = result;
         panel.SetActive(true);
         pauseMenu.AnnouncePause.Invoke(true);
+        pauseMenu.onDisable.Invoke();
     }
 
     void updateTimer(int timer)
@@ -189,6 +197,12 @@ public class UIHandler : MonoBehaviour
 
     void Start()
     {
+
+        fireEvent.AddListener((active, text) =>
+        {
+            uiAnchor.setKey.Invoke(active, text);
+        });
+
         points.updateHealth.AddListener(setHPImage);
         points.updatePoints.AddListener(updatePoints);
         points.announceGameEnd.AddListener(announceWin);
@@ -200,7 +214,7 @@ public class UIHandler : MonoBehaviour
         tasksManager.onTaskCompleted.AddListener(completeTask);
         //}
     }
-    public void OnPlayerJoined (PlayerInput plr)
+    public void OnPlayerJoined(PlayerInput plr)
     {
         Debug.Log("player joined");
         Debug.Log(inputManager.playerCount);
