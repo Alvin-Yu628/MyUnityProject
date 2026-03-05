@@ -10,6 +10,8 @@ TagManager:
   - Coffee Empty
   - Paper
   - Computer
+  - BossMan
+  - Window
   layers:
   - Default
   - TransparentFX

@@ -32,7 +32,9 @@ Transform:
   m_LocalPosition: {x: 0.06, y: 0.95, z: 12.42}
   m_LocalScale: {x: 4.54, y: 4.54, z: 4.54}
   m_ConstrainProportionsScale: 1
-  m_Children: []
+  m_Children:
+  - {fileID: 1750361505106135424}
+  - {fileID: 6341827782814062494}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &6198227307253189751
@@ -130,3 +132,65 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.29, y: 1, z: 1.57}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &3352204263966588637
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1750361505106135424}
+  m_Layer: 0
+  m_Name: Window
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1750361505106135424
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3352204263966588637}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -1.1762117}
+  m_LocalScale: {x: 0.22026433, y: 0.22026433, z: 0.22026433}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 564473184297795374}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &5091797769878365592
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6341827782814062494}
+  m_Layer: 0
+  m_Name: Boss
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6341827782814062494
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5091797769878365592}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -0.000000012308228, y: 0.000000013128777, z: 0}
+  m_LocalScale: {x: 0.22026433, y: 0.22026433, z: 0.22026433}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 564473184297795374}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
