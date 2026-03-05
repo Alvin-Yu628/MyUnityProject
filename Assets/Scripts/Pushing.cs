@@ -82,7 +82,7 @@ public class Pushing : MonoBehaviour
                     var itemActive = child.gameObject;
                     if (itemActive != null)
                     {
-                        if (itemActive.name == "Holding Hand") continue;
+                        if (itemActive.name == "Holding Hand" || itemActive.name == "UIAnchor") continue;
 
                         if (itemActive.activeSelf)
                         {

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Unity.VisualScripting;
+using UnityEditor.VersionControl;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -29,6 +30,8 @@ public class TasksManager : MonoBehaviour
     public UnityEvent<string> playerFailed;
 
     [SerializeField]
+    private PointS points;
+    [SerializeField]
     private Playermangement plrManagement;
     [SerializeField]
     private PauseMenu pauseMenu;
@@ -39,11 +42,15 @@ public class TasksManager : MonoBehaviour
     private bool isPaused = false;
     private int currentPlayers = 0;
 
+    private int gameType = 2;
+    private int timer = 300;
+
     //Unity Default Event Functions
 
     void Awake()
     {
         if (tasks == null) tasks = GetComponent<Tasks>();
+        if (points == null) points = GetComponent<PointS>();
 
         if (onTaskAssigned == null) onTaskAssigned = new UnityEvent<string, PlayerTask>();
         if (onTaskCompleted == null) onTaskCompleted = new UnityEvent<string, PlayerTask>();
@@ -80,7 +87,7 @@ public class TasksManager : MonoBehaviour
         }
     }
 
-    IEnumerator TimerLoop()
+    IEnumerator TimerLoop(int waitTime)
     {
         for (int i = waitTime; i > 0; i--)
         {
@@ -130,25 +137,56 @@ public class TasksManager : MonoBehaviour
 
     IEnumerator MainLoop()
     {
-        
-
-        while (true)
+        if (gameType == 1)
         {
-            if (totalRounds <= 0) yield return StartCoroutine(StartTimer()); else yield return StartCoroutine(TimerLoop());
+            yield return new WaitUntil(() => currentPlayers > 0);
+
+            while (true)
+            {
+                if (totalRounds <= 0) yield return StartCoroutine(StartTimer()); else yield return StartCoroutine(TimerLoop(waitTime));
+
+                for (int i = 1; i <= currentPlayers; i++)
+                {
+                    //if (currentTask.ContainsKey("Player" + i))
+                    //{
+                    //    var now = Time.time;
+                    //    var current = currentTask["Player" + i];
+                    //    if (now - current.taskSetAt > current.timeToComplete)
+                    //    {
+                    //        onTaskFailed.Invoke("Player" + i, currentTask["Player" + i]);
+                    //        currentTask.Remove("Player" + i);
+                    //    }
+                    //}
+
+                    PlayerTask selectedTask = Instantiate(tasks.GetRandomTask());
+                    selectedTask.isCompleted = false;
+                    selectedTask.taskSetAt = Time.time;
+
+                    if (currentTask.ContainsKey("Player" + i))
+                    {
+                        currentTask["Player" + i] = selectedTask;
+                    }
+                    else
+                    {
+                        currentTask.Add("Player" + i, selectedTask);
+                    }
+
+                    onTaskAssigned.Invoke("Player" + i, selectedTask);
+                    Debug.Log("Player" + i + " is assigned to do " + selectedTask.description);
+
+                    StartCoroutine(TaskTimeout("Player" + i, selectedTask));
+                }
+
+                totalRounds += 1;
+            }
+        } else if (gameType == 2)
+        {
+            yield return new WaitUntil(() => currentPlayers > 0);
+
+            yield return StartCoroutine(StartTimer());
 
             for (int i = 1; i <= currentPlayers; i++)
             {
-                //if (currentTask.ContainsKey("Player" + i))
-                //{
-                //    var now = Time.time;
-                //    var current = currentTask["Player" + i];
-                //    if (now - current.taskSetAt > current.timeToComplete)
-                //    {
-                //        onTaskFailed.Invoke("Player" + i, currentTask["Player" + i]);
-                //        currentTask.Remove("Player" + i);
-                //    }
-                //}
-                
                 PlayerTask selectedTask = Instantiate(tasks.GetRandomTask());
                 selectedTask.isCompleted = false;
                 selectedTask.taskSetAt = Time.time;
@@ -164,11 +202,28 @@ public class TasksManager : MonoBehaviour
 
                 onTaskAssigned.Invoke("Player" + i, selectedTask);
                 Debug.Log("Player" + i + " is assigned to do " + selectedTask.description);
-
-                StartCoroutine(TaskTimeout("Player" + i,selectedTask));
             }
 
-            totalRounds += 1;
+            yield return StartCoroutine(TimerLoop(timer));
+
+            //for (int x = 1; x <= currentPlayers; x++)
+            //{
+            //    var playerId = "Player" + x;
+
+            //    if (currentTask.ContainsKey(playerId))
+            //    {
+            //        var cTask = currentTask[playerId];
+
+            //        if (cTask && !cTask.isCompleted)
+            //        {
+            //            onTaskFailed.Invoke(playerId, cTask);
+            //            currentTask.Remove(playerId);
+            //            Debug.Log(playerId + " has not completed the task: " + cTask.description);
+            //        }
+            //    }
+            //}
+
+            points.announceWinner();
         }
     }
 
@@ -206,7 +261,26 @@ public class TasksManager : MonoBehaviour
                 onTaskCompleted.Invoke(playerId, currentTask[playerId]);
                 currentTask.Remove(playerId);
             }
-        });
+
+            if (gameType == 2)
+            {
+                PlayerTask selectedTask = Instantiate(tasks.GetRandomTask());
+                selectedTask.isCompleted = false;
+                selectedTask.taskSetAt = Time.time;
+
+                if (currentTask.ContainsKey(playerId))
+                {
+                    currentTask[playerId] = selectedTask;
+                }
+                else
+                {
+                    currentTask.Add(playerId, selectedTask);
+                }
+
+                onTaskAssigned.Invoke(playerId, selectedTask);
+                Debug.Log(playerId + " is assigned to do " + selectedTask.description);
+            }
+        }); 
 
         playerFailed.AddListener((playerId) =>
         {

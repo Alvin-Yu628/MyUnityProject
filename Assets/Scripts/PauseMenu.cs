@@ -6,10 +6,17 @@ using UnityEngine.InputSystem;
 public class PauseMenu : MonoBehaviour
 {
     public UnityEvent<bool> AnnouncePause;
+    public UnityEvent onDisable;
 
     [SerializeField] private Playermangement playermangement;
     [SerializeField] private GameObject panel;
     private bool isPaused = false;
+    private bool isDisabled = false;
+
+    void Awake()
+    {
+        if (onDisable == null) onDisable = new UnityEvent();
+    }
 
     void Start()
     {
@@ -18,11 +25,21 @@ public class PauseMenu : MonoBehaviour
         if (panel == null) panel = GameObject.Find("Panel");
 
         if (AnnouncePause == null) AnnouncePause = new UnityEvent<bool>();
+        
+        onDisable.AddListener(() =>
+        {
+            isDisabled = true;
+
+            if (panel.activeSelf)
+            {
+                panel.SetActive(false);
+            }
+        });
     }
 
     public void ResumeGame()
     {
-        if (isPaused)
+        if (isPaused && !isDisabled)
         {
             Time.timeScale = 1f;
             panel.SetActive(false);
@@ -33,6 +50,8 @@ public class PauseMenu : MonoBehaviour
 
     void TglePause()
     {
+        if (isDisabled) return;
+
         if (isPaused)
         {
             Time.timeScale = 1f;

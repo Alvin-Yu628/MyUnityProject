@@ -3,16 +3,23 @@ using UnityEngine.SceneManagement;
 
 public class LevelLoader : MonoBehaviour
 {
+    public void MainMenu()
+    {
+        SceneManager.LoadScene("MainMenu");
+        Time.timeScale = 1.0f;
+    }
 
     public void PlayGame()
     {
         Debug.Log("Letsa Go");
-        LoadingSceneManager.Instance.SwitchToScene(1);
+        SceneManager.LoadScene("easy level");
+        Time.timeScale = 1.0f;
     }
 
     public void PlayTutorial()
     {
-        LoadingSceneManager.Instance.SwitchToScene(2);
+        SceneManager.LoadScene("Tutorial");
+        Time.timeScale = 1.0f;
     }
 
 

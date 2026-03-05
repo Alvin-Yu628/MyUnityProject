@@ -16,8 +16,6 @@ public class Playermangement : MonoBehaviour
     public UnityEvent<PlayerInput> playerJoin;
     public UnityEvent onPlayerLeave;
 
-    [SerializeField] private GameObject pauseMenuUI;
-
     void Start()
     {
         if (togglePause == null) togglePause = new UnityEvent();

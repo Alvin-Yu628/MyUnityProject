@@ -89,8 +89,10 @@ MonoBehaviour:
   playerFailed:
     m_PersistentCalls:
       m_Calls: []
+  points: {fileID: 0}
   plrManagement: {fileID: 0}
   pauseMenu: {fileID: 0}
+  playerInputManager: {fileID: 0}
 --- !u!114 &639936315930595475
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -132,4 +134,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdf934988827fe54ab83be517326b341, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  buttonPool: 06000000070000000500000004000000
+  keyList:
+  - A
+  - B
+  - X
+  - Y
+  - Cross
+  - Circle
+  - Square
+  - Triangle

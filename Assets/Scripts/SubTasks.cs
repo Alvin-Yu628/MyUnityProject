@@ -53,7 +53,8 @@ public class SubTasks : MonoBehaviour
 
     [SerializeField]
     private Pushing pushing;
-
+    [SerializeField]
+    private UIHandler uiHandler;
     [SerializeField]
     private PatternWorker patternWorker;
     [SerializeField]
@@ -79,7 +80,7 @@ public class SubTasks : MonoBehaviour
     void Awake()
     {
         if (publishBTPattern == null) publishBTPattern = new UnityEvent<string[]>();
-
+        if (uiHandler == null) uiHandler = GameObject.Find("Player input manager").GetComponent<UIHandler>();
         if (coffeemachine == null) coffeemachine = GameObject.Find("Coffee Machine");
         printmachine = GameObject.Find("Printer");
         Computer = GameObject.Find("Computer");
@@ -186,13 +187,16 @@ public class SubTasks : MonoBehaviour
         if (expectedInput.SequenceEqual(plrEnteredPT))  //if player enters the correct key pattern then
         {
             Debug.LogWarning("Correct Input Pattern");
+            tasksManager.playerCompleted.Invoke(gameObject.name);
         }
         else
         {
             Debug.LogWarning("Wrong Input pattern");
+            tasksManager.playerFailed.Invoke(gameObject.name);
         }
-
+        uiHandler.fireEvent.Invoke(false, "");
         Computer_On = true;
+        computer_task = false;
         isWaitingForPattern = false;
         expectedInput.Clear();
         plrEnteredPT.Clear();
@@ -215,8 +219,9 @@ public class SubTasks : MonoBehaviour
 
                     expectedInput = temp;
                 }
-
-                Debug.LogWarning("First Input: " + GetControllerKeyName(expectedInput[plrEnteredPT.Count]));
+                var key = GetControllerKeyName(expectedInput[plrEnteredPT.Count]);
+                uiHandler.fireEvent.Invoke(true, key);
+                Debug.LogWarning("First Input: " + key);
                 plrEnteredPT.Clear();
                 isWaitingForPattern = true;
                 patternStartTime = Time.unscaledTime;
@@ -242,7 +247,9 @@ public class SubTasks : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("Next Input: " + GetControllerKeyName(expectedInput[plrEnteredPT.Count]));
+            var key = GetControllerKeyName(expectedInput[plrEnteredPT.Count]);
+            uiHandler.fireEvent.Invoke(true, key);
+            Debug.LogWarning("Next Input: " + key);
         }
     }
 
