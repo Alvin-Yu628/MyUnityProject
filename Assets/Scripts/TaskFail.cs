@@ -1,28 +1,29 @@
+using System;
 using System.Collections;
-using UnityEngine;
-using UnityEngine.InputSystem;
 using System.Collections.Generic;
-using UnityEngine.InputSystem.LowLevel;
-using UnityEngine.Events;
 using System.Linq;
 using Unity.VisualScripting;
-using System;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
+using UnityEngine.UIElements;
 
 // Script for grabbing the player for when they fail a task and make them wait until they can do a task again
 public class TaskFail : MonoBehaviour
 {
     public Rigidbody rb;
-    public Transform Boss;
-    public Transform window;
-    public Transform player;
-
-    private bool introuble = false;
+    public GameObject Boss;
+    public GameObject window;
+    public bool introuble = false;
 
     private float timer = 5f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
-        rb = player.GetComponent<Rigidbody>();
+        Boss = GameObject.Find("BossMan");
+        window = GameObject.Find("Window");
+        
     }
 
     // Update is called once per frame
@@ -34,23 +35,26 @@ public class TaskFail : MonoBehaviour
             introuble = false;
         }
         Debug.Log(timer);
+        if (timer == 0)
+        {
+            timer = 5;
+            fly();
+
+        }
     }
     public void BossAttacks()
     {
-        player.transform.position = Boss.transform.position;
+        rb.transform.position = Boss.transform.position;
         StartCoroutine(Timing());
-        Vector3 moving = new Vector3(0, 0, -50);
-        player.transform.position = window.transform.position;
-        rb.AddForce(moving * 50, ForceMode.Impulse);
 
     }
-    private void OnTriggerEnter(Collider other)
+    public void fly()
     {
-       if (other.gameObject.CompareTag("Player"))
-       {
-            introuble = true;
-       }
+        rb.transform.position = new Vector3(window.transform.position.x, window.transform.position.y, window.transform.position.z);
+        Vector3 moving = new Vector3(0, 0, -5);
+        rb.AddForce(moving * 50, ForceMode.Impulse);
     }
+
     IEnumerator Timing()
     {
         yield return new WaitForSeconds(timer);
