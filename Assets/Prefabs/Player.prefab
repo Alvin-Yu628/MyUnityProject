@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 6162638448531924481}
   - component: {fileID: 6866143545914138790}
   - component: {fileID: 7506644436602557779}
+  - component: {fileID: 1737073824377057060}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -164,6 +165,7 @@ MonoBehaviour:
   player: {fileID: 1050984445585361973}
   P_mug: {fileID: 555727345242620678}
   pushing: {fileID: 0}
+  uiHandler: {fileID: 0}
   patternWorker: {fileID: 0}
   plrManagement: {fileID: 0}
   tasksManager: {fileID: 0}
@@ -416,6 +418,22 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &1737073824377057060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 758595677988907846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dde710157428b8f499256ed932c1b124, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rb: {fileID: 6866143545914138790}
+  Boss: {fileID: 564473184297795374, guid: f4f6177df5caa7746a0f342b07743a4a, type: 3}
+  window: {fileID: 0}
+  player: {fileID: 0}
 --- !u!1 &2743834870526664118
 GameObject:
   m_ObjectHideFlags: 0

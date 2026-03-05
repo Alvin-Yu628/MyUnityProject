@@ -253,6 +253,32 @@ public class SubTasks : MonoBehaviour
         }
     }
 
+    public Transform getObject(string ObjectName)
+    {
+        Transform findResult = null;
+        for (int i = 0; i < gameObject.transform.childCount; i++)
+        {
+            var transform = gameObject.transform.GetChild(i);
+            if (transform.gameObject.name ==  ObjectName)
+            {
+                findResult = transform;
+            }
+        }
+
+        return findResult;
+    }
+
+    public void findAndDestroy(string stringName)
+    {
+        foreach (Transform t in gameObject.transform)
+        {
+            if (t.gameObject.name.Contains(stringName))
+            {
+                Destroy(t.gameObject);
+            }
+        }
+    }
+
     public void OnInteract()
     {
         logicEnable();
@@ -345,18 +371,20 @@ public class SubTasks : MonoBehaviour
             coffeemade = false;
             coffeetaskdone = true;
 
-            Transform findObject = transform.Find("coffee_clone");
-
-            if (findObject != null)
-            {
-                Destroy(findObject.gameObject);
-            }
+            findAndDestroy("coffee_clone");
 
             holding = false;
-            if (!coffeemachine.activeSelf)
+            if (coffeemachine == null) //if script can't find coffeemachine or if it is null then
             {
-                coffeemachine.SetActive(true);
+                var getObj = getObject("Coffee Machine");
+
+                if (getObj != null)
+                {
+                    coffeemachine = getObj.gameObject;
+                }
             }
+
+            coffeemachine.SetActive(true);
 
             var playerName = gameObject.name;
             if (checksumPlayer(playerName, TaskType.MakeCoffee) == true)
@@ -372,12 +400,7 @@ public class SubTasks : MonoBehaviour
             printingdone = false;
             printingtaskdone = true;
 
-            Transform findObject = transform.Find("paper_clone");
-
-            if (findObject != null)
-            {
-                Destroy(findObject.gameObject);
-            }
+            findAndDestroy("paper_clone");
 
             holding = false;
             printmachine.SetActive(true);

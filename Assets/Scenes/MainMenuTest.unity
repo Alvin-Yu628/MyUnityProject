@@ -614,6 +614,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1474922273}
+        m_TargetAssemblyTypeName: UnityEngine.AudioSource, UnityEngine
+        m_MethodName: PlayOneShot
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: 2214b43c2b4cb70419fe376d3622a4ba, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &338098934
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1322,6 +1334,10 @@ MonoBehaviour:
   maxBrightness: 100
   sensitivity: 25
   smooth: 100
+  colorA: {r: 1, g: 1, b: 1, a: 1}
+  colorB: {r: 0, g: 0, b: 1, a: 1}
+  colorC: {r: 1, g: 0, b: 0, a: 1}
+  colorSpeed: 0.5
 --- !u!1 &706392335
 GameObject:
   m_ObjectHideFlags: 0
@@ -1810,6 +1826,10 @@ MonoBehaviour:
   maxBrightness: 2
   sensitivity: 50
   smooth: 10
+  colorA: {r: 1, g: 1, b: 1, a: 1}
+  colorB: {r: 0, g: 0, b: 1, a: 1}
+  colorC: {r: 1, g: 0, b: 0, a: 1}
+  colorSpeed: 0.5
 --- !u!1 &1474922272
 GameObject:
   m_ObjectHideFlags: 0
