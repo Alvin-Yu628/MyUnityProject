@@ -15,6 +15,7 @@ public class TaskFail : MonoBehaviour
     public Transform Boss;
     public Transform window;
     public Transform player;
+    public AudioSource in_trouble;
 
     private bool introuble = false;
 
@@ -32,6 +33,7 @@ public class TaskFail : MonoBehaviour
         {
             BossAttacks();
             introuble = false;
+            in_trouble.Play();
         }
         Debug.Log(timer);
     }
