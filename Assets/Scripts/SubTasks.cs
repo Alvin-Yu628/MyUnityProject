@@ -161,7 +161,7 @@ public class SubTasks : MonoBehaviour
 
         return computer_task;
     }
-
+    
     private string GetControllerKeyName(string key)
     {
         var gamepad = Gamepad.current;
@@ -210,14 +210,21 @@ public class SubTasks : MonoBehaviour
             {
                 if (expectedInput.Count == 0)
                 {
-                    expectedInput = patternWorker.generateKeyPatterns(5);
-                    var temp = new List<string>();
-                    foreach (var str in expectedInput)
-                    {
-                        temp.Add(GetControllerKeyName(str));
-                    }
+                    var found = plrManagement.inputDevices.ContainsKey(gameObject.name);
 
-                    expectedInput = temp;
+                    if (found)
+                    {
+                        var device = plrManagement.inputDevices[gameObject.name];
+
+                        expectedInput = patternWorker.generateKeyPatterns(5, device);
+                        var temp = new List<string>();
+                        foreach (var str in expectedInput)
+                        {
+                            temp.Add(GetControllerKeyName(str));
+                        }
+
+                        expectedInput = temp;
+                    }
                 }
                 var key = GetControllerKeyName(expectedInput[plrEnteredPT.Count]);
                 uiHandler.fireEvent.Invoke(true, key);

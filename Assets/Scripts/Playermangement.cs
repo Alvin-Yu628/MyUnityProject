@@ -2,7 +2,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Events;
-using UnityEngine.InputSystem.LowLevel;
+using System.Collections.Generic;
 
 public class Playermangement : MonoBehaviour
 {
@@ -12,6 +12,7 @@ public class Playermangement : MonoBehaviour
     public Transform[] Spawnpoints;
     private int playercount;
     public Transform[] playerChars;
+    public Dictionary<string, string> inputDevices = new Dictionary<string, string>();
 
     public UnityEvent<PlayerInput> playerJoin;
     public UnityEvent onPlayerLeave;
@@ -26,8 +27,23 @@ public class Playermangement : MonoBehaviour
 
     public void OnPlayerJoined(PlayerInput player)
     {
+        var playerName = "Player" + (playercount + 1);
+        var device = player.devices[0];
+        string decidedDevice = "";
+
         player.transform.position = Spawnpoints[playercount].transform.position;
-        player.gameObject.name = "Player" + (playercount+1);
+        player.gameObject.name = playerName;
+
+        decidedDevice = device.name;
+
+        Debug.Log(device.displayName);
+
+        if (device.name == "Mouse")
+        {
+            decidedDevice = "Keyboard";
+        }
+
+        inputDevices[playerName] = decidedDevice;
         
         playerChars.Append(player.transform);
 

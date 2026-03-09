@@ -17,31 +17,45 @@ public class TaskFail : MonoBehaviour
     public GameObject window;
     public bool introuble = false;
 
+    [SerializeField] private TasksManager tasksManager;
+
     private float timer = 5f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
         Boss = GameObject.Find("BossMan");
         window = GameObject.Find("Window");
-        
+    }
+
+    void Start()
+    {
+        if (tasksManager == null) tasksManager = GameObject.Find("GameManager").GetComponent<TasksManager>();
+
+        tasksManager.onTaskFailed.AddListener((playerName, playerTask) =>
+        {
+            if (gameObject.name == playerName)
+            {
+                BossAttacks();
+            }
+        }); 
     }
 
     // Update is called once per frame
-    void Update()
-    {
-        if (introuble)
-        {
-            BossAttacks();
-            introuble = false;
-        }
-        Debug.Log(timer);
-        if (timer == 0)
-        {
-            timer = 5;
-            fly();
+    //void Update()
+    //{
+    //    if (introuble)
+    //    {
+    //        BossAttacks();
+    //        introuble = false;
+    //    }
+    //    if (timer == 0)
+    //    {
+    //        timer = 5;
+    //        fly();
 
-        }
-    }
+    //    }
+    //}
+
     public void BossAttacks()
     {
         rb.transform.position = Boss.transform.position;
@@ -58,6 +72,7 @@ public class TaskFail : MonoBehaviour
     IEnumerator Timing()
     {
         yield return new WaitForSeconds(timer);
+        fly();
         timer = 0;
     }
 }

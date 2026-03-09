@@ -9488,6 +9488,14 @@ PrefabInstance:
       propertyPath: onTaskCompleted.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.AudioClip, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 3423494288169435713, guid: bcfaa1c4b5b46ac42b4ef06bd65016ac, type: 3}
+      propertyPath: keyList.Array.size
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3423494288169435713, guid: bcfaa1c4b5b46ac42b4ef06bd65016ac, type: 3}
+      propertyPath: 'keyList.Array.data[8]'
+      value: Triangle
+      objectReference: {fileID: 0}
     - target: {fileID: 5172111867484521770, guid: bcfaa1c4b5b46ac42b4ef06bd65016ac, type: 3}
       propertyPath: playermangement
       value: 
