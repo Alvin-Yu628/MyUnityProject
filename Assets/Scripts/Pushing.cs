@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Events;
@@ -16,18 +17,31 @@ public class Pushing : MonoBehaviour
     private bool pushtrue = true;
     private Transform object_transform;
 
+    public UnityEvent<Vector3> beingPushed = new UnityEvent<Vector3>();
+
     private bool toolCollision = false;
     private GameObject? dropped_tool = null;
     private GameObject heldItem;
+
+    private string[] ignoreList = { "Holding Hand", "UIAnchor", "Cube.001", "Root_M" };
 
     [SerializeField] private Transform HoldingHand;
     private static float pickUpRange = 10.0f;
     [SerializeField] private LayerMask pickUpLayer;
 
+    [SerializeField] private Animator animator;
+
     private IEnumerator timer;
 
     void Start()
     {
+        beingPushed.AddListener((tf) =>
+        {
+            animator.SetTrigger("Fall");
+            transform.rotation = Quaternion.Inverse(Quaternion.LookRotation(tf));
+        });
+
+        if (animator == null) animator = GetComponent<Animator>();
         timer = Pushcooldown();
     }
 
@@ -52,14 +66,26 @@ public class Pushing : MonoBehaviour
     public void OnPush()
     {
         Debug.Log("Push");
+
+
         // Requires two conditions, one player being close and second being cooldown being over
         if (playerclose && pushtrue)
         {
+            animator.SetBool("Idle", false);
+            animator.SetTrigger("Push");
             Vector3 pushForward = transform.forward;
-            player2.AddForce(-pushForward * pushspeed, ForceMode.Impulse);
+            player2.AddForce(pushForward * pushspeed, ForceMode.Impulse);
+            var pshed = player2.GetComponent<Pushing>();
+
+            if (pshed != null)
+            {
+                pshed.beingPushed.Invoke(pushForward);
+            }
+
             playerclose = false;
             ItemDrop();
             StartCoroutine(timer);
+
         }
     }
 
@@ -82,10 +108,12 @@ public class Pushing : MonoBehaviour
                     var itemActive = child.gameObject;
                     if (itemActive != null)
                     {
-                        if (itemActive.name == "Holding Hand" || itemActive.name == "UIAnchor") continue;
+
+                        if (ignoreList.Contains(itemActive.name)) continue;
 
                         if (itemActive.activeSelf)
                         {
+                            Debug.Log(itemActive.name);
                             itemActive.SetActive(false);
 
                             heldItem = null;
@@ -151,7 +179,6 @@ public class Pushing : MonoBehaviour
         heldItem.layer = LayerMask.NameToLayer("HeldItems");
         onPickUp.Invoke(gameObject.name, obj.name);
     }
-
 
     //Push cooldown
     IEnumerator Pushcooldown()

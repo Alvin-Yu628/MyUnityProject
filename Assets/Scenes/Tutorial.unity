@@ -894,7 +894,7 @@ GameObject:
   - component: {fileID: 526321725}
   - component: {fileID: 526321724}
   - component: {fileID: 526321729}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2371,6 +2371,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4578977132219172044, guid: a90472021a3d40842abed7e5f217fb64, type: 3}
+      propertyPath: m_PlayerPrefab
+      value: 
+      objectReference: {fileID: 8604633035169413871, guid: 7e20f9fd6a154194eabec51648506ed2, type: 3}
     - target: {fileID: 6490905112177654726, guid: a90472021a3d40842abed7e5f217fb64, type: 3}
       propertyPath: m_Name
       value: Player input manager

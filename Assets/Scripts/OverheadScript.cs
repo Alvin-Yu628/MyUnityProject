@@ -6,7 +6,7 @@ public class OverheadScript : MonoBehaviour
     public Transform targetAnchor; 
     private RectTransform rectTransform;
 
-    private float offset = 1.5f;
+    private float offset = 3f;
 
     void Start()
     {

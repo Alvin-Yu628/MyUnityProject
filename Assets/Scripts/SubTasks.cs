@@ -423,7 +423,7 @@ public class SubTasks : MonoBehaviour
             }
         }
     }
-    private void OnTriggerExit(Collider other)
+    void OnTriggerExit(Collider other)
     {
         coffee_task = false;
         print_task = false;
