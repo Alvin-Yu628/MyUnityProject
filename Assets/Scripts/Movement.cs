@@ -32,7 +32,7 @@ public class Movement : MonoBehaviour
         if (controller == null) controller = GetComponent<Animator>();
         if (pushing == null) pushing = GetComponent<Pushing>();
 
-        ground = GameObject.Find("Floor").transform;
+        //ground = GameObject.Find("Floor").transform;
 
         pushing.beingPushed.AddListener((v) =>
         {
