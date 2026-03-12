@@ -768,9 +768,11 @@ MonoBehaviour:
   coffeemachine: {fileID: 0}
   printmachine: {fileID: 0}
   blank_paper: {fileID: 2334894639297650243, guid: a3403d002616c75488941bd7801a4608, type: 3}
+  phone: {fileID: 3494548113551059506, guid: 8d76b3a9a54ca0a4cb1649e48c057694, type: 3}
   clone: {fileID: 0}
   coffeetaskdone: 0
   printingtaskdone: 0
+  phonetaskdone: 0
   player: {fileID: 8944743194871816277}
   P_mug: {fileID: 8470182194353499752}
   pushing: {fileID: 0}

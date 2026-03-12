@@ -16,6 +16,7 @@ public class SubTasks : MonoBehaviour
     //tasks
     private bool coffee_task = false;
     private bool print_task = false;
+    private bool phone_task = false;
     // items
     private bool mug = false;
     private bool Computer_On = false;
@@ -25,6 +26,7 @@ public class SubTasks : MonoBehaviour
     private bool paper_task = false;    
     private bool holding = false;
     private bool computer_task = false;
+    private bool calldone = false;
 
     private bool lastPatternCorrect = false;
     // gameobject for tasks
@@ -34,13 +36,16 @@ public class SubTasks : MonoBehaviour
     public GameObject Computer;
     public GameObject coffeemachine;
     public GameObject printmachine;
+    public GameObject phonebox;
     public GameObject blank_paper;
+    public GameObject phone;
     public GameObject clone;
     // When task is achieved
     private bool coffeemade = false;
     private bool printingdone = false;
     public bool coffeetaskdone = false;
     public bool printingtaskdone = false;
+    public bool phonetaskdone = false;
 
     private bool isWaitingForPattern = false;
     private double patternStartTime;
@@ -87,6 +92,7 @@ public class SubTasks : MonoBehaviour
         if (coffeemachine == null) coffeemachine = GameObject.Find("Coffee Machine");
 
         printmachine = GameObject.Find("Printer");
+        phonebox = GameObject.Find("PhoneBoxOne");
 
         GameObject blueDesk = GameObject.Find("Blue Desk");
         Computer = blueDesk.transform.Find("Computer").gameObject;
@@ -354,6 +360,16 @@ public class SubTasks : MonoBehaviour
             Computer.SetActive(false);
             paper_task = true;
         }
+        if (phone_task && holding == false)
+        {
+            clone = Instantiate(phone, P_mug.position, P_mug.rotation, player);
+            holding = true;
+            clone.name = "phone_clone";
+            phonebox.SetActive(false);
+            StartCoroutine(On_Thephonne());
+            phone_task = false;
+        }
+        
 
         if (coffee_task && coffeemachine.activeSelf && !printingdone && mug_task) //coffee task
         {
@@ -405,13 +421,27 @@ public class SubTasks : MonoBehaviour
         {
             Computer_On = true;
         }
+        if (other.gameObject.CompareTag("PhoneBox"))
+        {
+            phone_task = true;
+        }
+        if (other.gameObject.CompareTag("PhoneBox") && calldone && holding) 
+        {
+            calldone = false;
+            phonetaskdone = true;
 
+            findAndDestroy("phone_clone");
+
+            holding = false;
+            phonebox.SetActive(true);
+        }
         if (other.gameObject.CompareTag("Boss") && coffeemade)
         {
             coffeemade = false;
             coffeetaskdone = true;
 
             findAndDestroy("coffee_clone");
+            
 
             holding = false;
             if (coffeemachine == null) //if script can't find coffeemachine or if it is null then
@@ -463,5 +493,12 @@ public class SubTasks : MonoBehaviour
         mug = false;
         B_paper = false;
         Computer_On = false;
+        phone_task = false;
+    }
+    IEnumerator On_Thephonne()
+    {
+        yield return new WaitForSeconds(5);
+        calldone = true;
+
     }
 }
