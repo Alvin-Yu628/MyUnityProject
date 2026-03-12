@@ -13,6 +13,7 @@ TagManager:
   - BossMan
   - Window
   - Tutorial
+  - PhoneBox
   layers:
   - Default
   - TransparentFX

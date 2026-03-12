@@ -66,9 +66,10 @@ public class TaskFail : MonoBehaviour
     }
     public void fly()
     {
-        rb.transform.position = new Vector3(window.transform.position.x, window.transform.position.y, window.transform.position.z);
-        Vector3 moving = new Vector3(0, 0, -5);
-        rb.AddForce(moving * 50, ForceMode.Impulse);
+        Vector3 newVector = new Vector3(window.transform.position.x, window.transform.position.y, window.transform.position.z);
+        rb.transform.position = newVector;
+        Vector3 moving = -window.transform.forward;
+        rb.AddForce(moving * 10, ForceMode.Impulse);
     }
 
     IEnumerator Timing()

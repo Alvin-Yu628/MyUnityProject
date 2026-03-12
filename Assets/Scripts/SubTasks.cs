@@ -7,6 +7,8 @@ using UnityEngine.Events;
 using System.Linq;
 using Unity.VisualScripting;
 using System;
+using UnityEngine.InputSystem.DualShock;
+using UnityEngine.InputSystem.XInput;
 
 public class SubTasks : MonoBehaviour
 {
@@ -16,6 +18,7 @@ public class SubTasks : MonoBehaviour
     //tasks
     private bool coffee_task = false;
     private bool print_task = false;
+    private bool phone_task = false;
     // items
     private bool mug = false;
     private bool Computer_On = false;
@@ -25,6 +28,7 @@ public class SubTasks : MonoBehaviour
     private bool paper_task = false;    
     private bool holding = false;
     private bool computer_task = false;
+    private bool calldone = false;
 
     private bool lastPatternCorrect = false;
     // gameobject for tasks
@@ -34,13 +38,16 @@ public class SubTasks : MonoBehaviour
     public GameObject Computer;
     public GameObject coffeemachine;
     public GameObject printmachine;
+    public GameObject phonebox;
     public GameObject blank_paper;
+    public GameObject phone;
     public GameObject clone;
     // When task is achieved
     private bool coffeemade = false;
     private bool printingdone = false;
     public bool coffeetaskdone = false;
     public bool printingtaskdone = false;
+    public bool phonetaskdone = false;
 
     private bool isWaitingForPattern = false;
     private double patternStartTime;
@@ -50,6 +57,8 @@ public class SubTasks : MonoBehaviour
     // Player Transform
     public Transform player;
     public Transform P_mug;
+
+    [SerializeField] private GameObject PaperStackInRoom;
 
     [SerializeField]
     private Pushing pushing;
@@ -63,8 +72,16 @@ public class SubTasks : MonoBehaviour
     private TasksManager tasksManager;
     private PlayerTask[] currentTask;
 
+    private List<GameObject> papers = new List<GameObject>();
+    
     private GameObject sounds;
     private GameObject buttonClick;
+
+    //paper stack
+    [Header("Paper Stack Meshes")]
+    [SerializeField] private Mesh full;
+    [SerializeField] private Mesh mid;
+    [SerializeField] private Mesh low;
 
     private List<string> expectedInput = new List<string>();
     private List<string> plrEnteredPT = new List<string>();
@@ -74,7 +91,8 @@ public class SubTasks : MonoBehaviour
     {
         MakeCoffee = 1,
         DoTasks = 2,
-        BringPaper = 3
+        BringPaper = 3,
+        AnswerPhone = 4
     }
      */
 
@@ -87,7 +105,9 @@ public class SubTasks : MonoBehaviour
         if (coffeemachine == null) coffeemachine = GameObject.Find("Coffee Machine");
 
         printmachine = GameObject.Find("Printer");
+        phonebox = GameObject.Find("PhoneBoxOne");
 
+        PaperStackInRoom = GameObject.Find("Paper");
         GameObject blueDesk = GameObject.Find("Blue Desk");
         Computer = blueDesk.transform.Find("Computer").gameObject;
         sounds = GameObject.Find("sound");
@@ -98,6 +118,19 @@ public class SubTasks : MonoBehaviour
         if (tasksManager == null) tasksManager = GameObject.Find("GameManager").GetComponent<TasksManager>();
         if (plrManagement == null) plrManagement = GameObject.Find("Player input manager").GetComponent<Playermangement>();
         if (patternWorker == null) patternWorker = GameObject.Find("GameManager").GetComponent<PatternWorker>();
+
+    }
+    
+    void OnEnable()
+    {
+        Debug.Log("Fuck");
+        Debug.Log(PaperStackInRoom.transform.childCount);
+        for (int i = 0; i < PaperStackInRoom.transform.childCount; i++)
+        {
+            var getChild = PaperStackInRoom.transform.GetChild(i).gameObject;
+
+            papers.Add(getChild);
+        }
     }
 
     void Start()
@@ -172,30 +205,24 @@ public class SubTasks : MonoBehaviour
     
     private string GetControllerKeyName(string key)
     {
-        Dictionary<string, string> inputDevice = plrManagement.inputDevices;
-        bool selfExist = inputDevice.ContainsKey(gameObject.name);
+        string ExpectedDevice = playerInput.currentControlScheme;
+        Debug.Log(ExpectedDevice);
 
-        if (selfExist)
+        if (ExpectedDevice != null)
         {
-            string ExpectedDevice = inputDevice[gameObject.name];
-            Debug.Log(ExpectedDevice);
-
-            if (ExpectedDevice != null)
+            if (ExpectedDevice.Contains("Keyboard"))
             {
-                if (ExpectedDevice == "Keyboard")
-                {
-                    var keyboard = Keyboard.current;
-                    if (keyboard == null) return key;
+                var keyboard = Keyboard.current;
+                if (keyboard == null) return key;
 
-                    return keyboard[key].displayName;
-                }
-                else if (ExpectedDevice == "Gamepad")
-                {
-                    var gamepad = Gamepad.current;
-                    if (gamepad == null) return key;
+                return keyboard[key].displayName;
+            }
+            else if (ExpectedDevice.Contains("Gamepad"))
+            {
+                var gamepad = Gamepad.current;
+                if (gamepad == null) return key;
 
-                    return gamepad[key].displayName;
-                }
+                return gamepad[key].displayName;
             }
         }
 
@@ -242,21 +269,16 @@ public class SubTasks : MonoBehaviour
             {
                 if (expectedInput.Count == 0)
                 {
-                    var found = plrManagement.inputDevices.ContainsKey(gameObject.name);
-
-                    if (found)
+                    var device = playerInput.currentControlScheme;
+                    Debug.Log(device);
+                    expectedInput = patternWorker.generateKeyPatterns(5, device);
+                    var temp = new List<string>();
+                    foreach (var str in expectedInput)
                     {
-                        var device = plrManagement.inputDevices[gameObject.name];
-
-                        expectedInput = patternWorker.generateKeyPatterns(5, device);
-                        var temp = new List<string>();
-                        foreach (var str in expectedInput)
-                        {
-                            temp.Add(GetControllerKeyName(str));
-                        }
-
-                        expectedInput = temp;
+                        temp.Add(GetControllerKeyName(str));
                     }
+
+                    expectedInput = temp;
                 }
                 var key = GetControllerKeyName(expectedInput[plrEnteredPT.Count]);
                 uiHandler.fireEvent.Invoke(true, key);
@@ -339,6 +361,30 @@ public class SubTasks : MonoBehaviour
             clone = Instantiate(blank_paper, P_mug.position, P_mug.rotation, player);
             holding = true;
             paper_task = true;
+  
+            for (int i = 0; i < papers.Count; i++)
+            {
+                var obj = papers[i];
+                Debug.Log(obj.name);
+                var filter = obj.GetComponent<MeshFilter>();
+
+                if (filter.sharedMesh == full)
+                {
+                    filter.sharedMesh = mid;
+                    break;
+                }
+                else if (filter.sharedMesh == mid)
+                {
+                    filter.sharedMesh = low;
+                    break;
+                }
+                else if (filter.sharedMesh == low)
+                {
+                    filter.sharedMesh = null;
+                    break;
+                }
+                else continue;
+            }
         }
         if (Computer_On) //check print task
         {
@@ -352,8 +398,17 @@ public class SubTasks : MonoBehaviour
             print_Key = true;
             Computer_On = false;
             Computer.SetActive(false);
-            paper_task = true;
         }
+        if (phone_task && holding == false)
+        {
+            clone = Instantiate(phone, P_mug.position, P_mug.rotation, player);
+            holding = true;
+            clone.name = "phone_clone";
+            phonebox.SetActive(false);
+            StartCoroutine(On_Thephonne());
+            phone_task = false;
+        }
+        
 
         if (coffee_task && coffeemachine.activeSelf && !printingdone && mug_task) //coffee task
         {
@@ -405,13 +460,27 @@ public class SubTasks : MonoBehaviour
         {
             Computer_On = true;
         }
+        if (other.gameObject.CompareTag("PhoneBox"))
+        {
+            phone_task = true;
+        }
+        if (other.gameObject.CompareTag("PhoneBox") && calldone && holding) 
+        {
+            calldone = false;
+            phonetaskdone = true;
 
+            findAndDestroy("phone_clone");
+
+            holding = false;
+            phonebox.SetActive(true);
+        }
         if (other.gameObject.CompareTag("Boss") && coffeemade)
         {
             coffeemade = false;
             coffeetaskdone = true;
 
             findAndDestroy("coffee_clone");
+            
 
             holding = false;
             if (coffeemachine == null) //if script can't find coffeemachine or if it is null then
@@ -463,5 +532,12 @@ public class SubTasks : MonoBehaviour
         mug = false;
         B_paper = false;
         Computer_On = false;
+        phone_task = false;
+    }
+    IEnumerator On_Thephonne()
+    {
+        yield return new WaitForSeconds(5);
+        calldone = true;
+
     }
 }
