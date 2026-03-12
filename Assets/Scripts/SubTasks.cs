@@ -349,7 +349,6 @@ public class SubTasks : MonoBehaviour
             print_Key = true;
             Computer_On = false;
             Computer.SetActive(false);
-            paper_task = true;
         }
         if (phone_task && holding == false)
         {
