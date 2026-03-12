@@ -44,7 +44,6 @@ public class Playermangement : MonoBehaviour
         }
 
         inputDevices[playerName] = decidedDevice;
-        
         playerChars.Append(player.transform);
 
         playerJoin.Invoke(player);

@@ -31,6 +31,8 @@ public class UIHandler : MonoBehaviour
     public Sprite paper_sprite;
     [SerializeField]
     public Sprite check_sprite;
+    [SerializeField]
+    public Sprite phone_sprite;
 
     [Space(5)]
     [Header("HP Sprites")]
@@ -149,6 +151,9 @@ public class UIHandler : MonoBehaviour
                     case TaskType.BringPaper:
                         image.sprite = paper_sprite;
                         break;
+                    case TaskType.AnswerPhone:
+                        image.sprite = phone_sprite;
+                        break;
                     default:
                         Console.WriteLine("Unknown task index.");
                         image.sprite = null;
@@ -216,8 +221,6 @@ public class UIHandler : MonoBehaviour
     }
     public void OnPlayerJoined(PlayerInput plr)
     {
-        Debug.Log("player joined");
-        Debug.Log(inputManager.playerCount);
         int playerCount = inputManager.playerCount;
 
         toggleActive("Player" + playerCount, "PlayerStatus", false);

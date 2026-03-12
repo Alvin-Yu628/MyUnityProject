@@ -57,7 +57,6 @@ public class Tutorial : MonoBehaviour
             SlideChange(objs[index]);
             yield return new WaitForSeconds(3);
             nextStep.Invoke();
-
         }
     }
 

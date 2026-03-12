@@ -159,7 +159,7 @@ Transform:
   m_GameObject: {fileID: 3459834147025251396}
   serializedVersion: 2
   m_LocalRotation: {x: -0.00000011920926, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.897, y: 3.4192355, z: -0.863}
+  m_LocalPosition: {x: -0.897, y: 3.419, z: 0.575}
   m_LocalScale: {x: 0.71652627, y: 1.2091374, z: 0.7165261}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -337,15 +337,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 28f2e4a5ee858ac4eb346ddd1e0b576a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.41567
+      value: -7.1436954
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 28f2e4a5ee858ac4eb346ddd1e0b576a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.47341824
+      value: 0.000099778175
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 28f2e4a5ee858ac4eb346ddd1e0b576a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -11.191763
+      value: -4.954589
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 28f2e4a5ee858ac4eb346ddd1e0b576a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -493,9 +493,6 @@ MonoBehaviour:
   playerIndex: 0
   controller: {fileID: 3081078283481168431}
   pushing: {fileID: 0}
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 0
 --- !u!114 &2608053544950108012
 MonoBehaviour:
   m_ObjectHideFlags: 0

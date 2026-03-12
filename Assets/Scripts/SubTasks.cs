@@ -63,6 +63,9 @@ public class SubTasks : MonoBehaviour
     private TasksManager tasksManager;
     private PlayerTask[] currentTask;
 
+    private GameObject sounds;
+    private GameObject buttonClick;
+
     private List<string> expectedInput = new List<string>();
     private List<string> plrEnteredPT = new List<string>();
     Dictionary<string, PlayerTask> currentTasks = new Dictionary<string, PlayerTask>();
@@ -82,8 +85,13 @@ public class SubTasks : MonoBehaviour
         if (publishBTPattern == null) publishBTPattern = new UnityEvent<string[]>();
         if (uiHandler == null) uiHandler = GameObject.Find("Player input manager").GetComponent<UIHandler>();
         if (coffeemachine == null) coffeemachine = GameObject.Find("Coffee Machine");
+
         printmachine = GameObject.Find("Printer");
-        Computer = GameObject.Find("Computer");
+
+        GameObject blueDesk = GameObject.Find("Blue Desk");
+        Computer = blueDesk.transform.Find("Computer").gameObject;
+        sounds = GameObject.Find("sound");
+        buttonClick = sounds.transform.Find("buttonsound").gameObject;
         playerInput = GetComponent<PlayerInput>();
         pushing = GetComponent<Pushing>();
 
@@ -164,10 +172,34 @@ public class SubTasks : MonoBehaviour
     
     private string GetControllerKeyName(string key)
     {
-        var gamepad = Gamepad.current;
-        if (gamepad == null) return key;
+        Dictionary<string, string> inputDevice = plrManagement.inputDevices;
+        bool selfExist = inputDevice.ContainsKey(gameObject.name);
 
-        return gamepad[key].displayName;
+        if (selfExist)
+        {
+            string ExpectedDevice = inputDevice[gameObject.name];
+            Debug.Log(ExpectedDevice);
+
+            if (ExpectedDevice != null)
+            {
+                if (ExpectedDevice == "Keyboard")
+                {
+                    var keyboard = Keyboard.current;
+                    if (keyboard == null) return key;
+
+                    return keyboard[key].displayName;
+                }
+                else if (ExpectedDevice == "Gamepad")
+                {
+                    var gamepad = Gamepad.current;
+                    if (gamepad == null) return key;
+
+                    return gamepad[key].displayName;
+                }
+            }
+        }
+
+        return null;
     }
 
     private void ValidatePattern()
@@ -257,6 +289,7 @@ public class SubTasks : MonoBehaviour
             var key = GetControllerKeyName(expectedInput[plrEnteredPT.Count]);
             uiHandler.fireEvent.Invoke(true, key);
             Debug.LogWarning("Next Input: " + key);
+            buttonClick.GetComponent<AudioSource>().Play();
         }
     }
 

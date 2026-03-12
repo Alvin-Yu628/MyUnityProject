@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Unity.VisualScripting;
@@ -41,11 +42,16 @@ public class TasksManager : MonoBehaviour
     private PlayerInputManager playerInputManager;
     private Coroutine mainLoopC;
 
+    private bool allowDuplicateTasks = false;
     private bool isPaused = false;
     private int currentPlayers = 0;
 
     private int gameType = 2;
     private int timer = 300;
+    private GameObject findTutorial;
+
+    List<PlayerTask> availableTask = new List<PlayerTask>();
+
 
     //Unity Default Event Functions
 
@@ -59,6 +65,9 @@ public class TasksManager : MonoBehaviour
         if (onTaskFailed == null) onTaskFailed = new UnityEvent<string, PlayerTask>();
 
         if (publishTimer == null) publishTimer = new UnityEvent<int>();
+
+        findTutorial = GameObject.FindWithTag("Tutorial");
+        Debug.Log(findTutorial);
 
         if (pauseMenu == null) pauseMenu = GetComponent<PauseMenu>();
         pauseMenu.AnnouncePause.AddListener((paused) =>
@@ -144,39 +153,84 @@ public class TasksManager : MonoBehaviour
 
     void StartTask()
     {
-        for (int i = 1; i <= currentPlayers; i++)
+        if (findTutorial != null)
         {
-            //if (currentTask.ContainsKey("Player" + i))
-            //{
-            //    var now = Time.time;
-            //    var current = currentTask["Player" + i];
-            //    if (now - current.taskSetAt > current.timeToComplete)
-            //    {
-            //        onTaskFailed.Invoke("Player" + i, currentTask["Player" + i]);
-            //        currentTask.Remove("Player" + i);
-            //    }
-            //}
-
-            PlayerTask selectedTask = Instantiate(tasks.GetRandomTask());
-            selectedTask.isCompleted = false;
-            selectedTask.taskSetAt = Time.time;
-
-            if (currentTask.ContainsKey("Player" + i))
+            Debug.Log("Tutorial Mode Detected");
+            for (int i = 1; i <= currentPlayers; i++)
             {
-                currentTask["Player" + i] = selectedTask;
+                //if (currentTask.ContainsKey("Player" + i))
+                //{
+                //    var now = Time.time;
+                //    var current = currentTask["Player" + i];
+                //    if (now - current.taskSetAt > current.timeToComplete)
+                //    {
+                //        onTaskFailed.Invoke("Player" + i, currentTask["Player" + i]);
+                //        currentTask.Remove("Player" + i);
+                //    }
+                //}
+
+                PlayerTask selectedTask = Instantiate(tasks.GetSpecificTask(TaskType.WriteEmail));
+                selectedTask.isCompleted = false;
+                selectedTask.taskSetAt = Time.time;
+
+                if (currentTask.ContainsKey("Player" + i))
+                {
+                    currentTask["Player" + i] = selectedTask;
+                }
+                else
+                {
+                    currentTask.Add("Player" + i, selectedTask);
+                }
+
+                onTaskAssigned.Invoke("Player" + i, selectedTask);
+                Debug.Log("Player" + i + " is assigned to do " + selectedTask.description);
+
+                StartCoroutine(TaskTimeout("Player" + i, selectedTask));
             }
-            else
+        } else
+        {
+            for (int i = 1; i <= currentPlayers; i++)
             {
-                currentTask.Add("Player" + i, selectedTask);
+                PlayerTask task;
+                do
+                {
+                    task = Instantiate(tasks.GetRandomTask());
+                } while (availableTask.Contains(task));
+
+                availableTask.Add(task);
             }
+  
+            for (int i = 1; i <= currentPlayers; i++)
+            {
+                //if (currentTask.ContainsKey("Player" + i))
+                //{
+                //    var now = Time.time;
+                //    var current = currentTask["Player" + i];
+                //    if (now - current.taskSetAt > current.timeToComplete)
+                //    {
+                //        onTaskFailed.Invoke("Player" + i, currentTask["Player" + i]);
+                //        currentTask.Remove("Player" + i);
+                //    }
+                //}
 
-            onTaskAssigned.Invoke("Player" + i, selectedTask);
-            Debug.Log("Player" + i + " is assigned to do " + selectedTask.description);
+                PlayerTask selectedTask = availableTask[i - 1];
+                selectedTask.isCompleted = false;
+                selectedTask.taskSetAt = Time.time;
 
-            StartCoroutine(TaskTimeout("Player" + i, selectedTask));
+                if (currentTask.ContainsKey("Player" + i))
+                    currentTask["Player" + i] = selectedTask;
+                else
+                    currentTask.Add("Player" + i, selectedTask);
+                
+
+                onTaskAssigned.Invoke("Player" + i, selectedTask);
+                Debug.Log("Player" + i + " is assigned to do " + selectedTask.description);
+
+                StartCoroutine(TaskTimeout("Player" + i, selectedTask));
+            }
         }
 
-        totalRounds += 1;
+            totalRounds += 1;
     }
 
     IEnumerator MainLoop()
@@ -200,9 +254,21 @@ public class TasksManager : MonoBehaviour
 
             yield return StartCoroutine(StartTimer());
 
+            //Testing phase
+            //for (int i = 1; i <= currentPlayers; i++)
+            //{
+            //    PlayerTask task;
+            //    do
+            //    {
+            //        task = Instantiate(tasks.GetRandomTask());
+            //    } while (availableTask.Contains(task));
+
+            //    availableTask.Add(task);
+            //}
+
             for (int i = 1; i <= currentPlayers; i++)
             {
-                PlayerTask selectedTask = Instantiate(tasks.GetRandomTask());
+                PlayerTask selectedTask = Instantiate(tasks.GetSpecificTask(TaskType.WriteEmail));
                 selectedTask.isCompleted = false;
                 selectedTask.taskSetAt = Time.time;
 

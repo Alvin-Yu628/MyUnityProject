@@ -12,6 +12,7 @@ TagManager:
   - Computer
   - BossMan
   - Window
+  - Tutorial
   layers:
   - Default
   - TransparentFX

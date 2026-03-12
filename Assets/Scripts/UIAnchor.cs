@@ -10,6 +10,8 @@ public class UIAnchor : MonoBehaviour
     private TextMeshProUGUI textMesh;
     private float offset = 1.5f;
 
+    [SerializeField] private Sprite[] keyIcons;
+
     void Start()
     {
         rectTransform = GetComponent<RectTransform>();
@@ -44,6 +46,6 @@ public class UIAnchor : MonoBehaviour
 
     public void setText(string text)
     {
-        textMesh.text = text;
+        textMesh.text = $"<sprite name={text}>";
     }
 }

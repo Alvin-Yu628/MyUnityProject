@@ -1,4 +1,4 @@
-using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -13,31 +13,44 @@ public class CameraScript : MonoBehaviour
     [SerializeField]
     private Playermangement playermangement;
 
+    [Header("Camera Settings")]
     public float cameraHeightOffset = 5f;
-    public float followSpeed = 5f;
+    public float followSpeed = 15f;
     public float verticalOffset = 20f;
 
-    private Vector3 m_position;
+    [Header("FOV Settings")]
+    public float minFOV = 40f;
+    public float maxFOV = 60f;
+    public float maxSpread = 10f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private List<Transform> tsList = new List<Transform>();
+
+    private Vector3 m_position;
+    private float maxDistance = 0f;
 
     void getDesired()
     {
-        if (m_playerInputManager.playerCount != 0)
+        //Debug.Log(m_playerInputManager.playerCount);
+       
+
+        if (tsList.Count != 0)
         {
             Vector3 totalPosition = Vector3.zero;
+            
 
-            var chars = playermangement.playerChars;
-
-            foreach (Transform player in chars)
+            foreach (Transform ts in tsList)
             {
-                Console.WriteLine(player.name);
-                totalPosition += player.position;
+                Vector3 pos = ts.position;
+                totalPosition += pos;
             }
 
             m_position = totalPosition / m_playerInputManager.playerCount;
-            Console.WriteLine(totalPosition);
 
+            foreach (Transform t in tsList)
+            {
+                float dist = Vector3.Distance(t.position, m_position);
+                if (dist > maxDistance) maxDistance = dist;
+            }
         }
     }
 
@@ -48,12 +61,21 @@ public class CameraScript : MonoBehaviour
         if (m_playerInputManager == null) m_playerInputManager = GameObject.Find("Player input manager").GetComponent<PlayerInputManager>();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void OnPlayerJoined(PlayerInput player)
+    {
+        tsList.Add(player.transform);
+    }
+
+    void FixedUpdate()
     {
         getDesired();
         Vector3 targetPosition = m_position + Vector3.up * cameraHeightOffset;
+
+        float normalized = Mathf.Clamp01(maxDistance / maxSpread);
+        float targetFOV = Mathf.Lerp(minFOV, maxFOV, normalized);
+
         m_camera.transform.position = Vector3.Lerp(m_camera.transform.position, targetPosition + Vector3.back * verticalOffset, Time.deltaTime * followSpeed);
-        m_camera.transform.LookAt(m_position);
+        m_camera.fieldOfView = Mathf.Lerp(m_camera.fieldOfView, targetFOV, Time.deltaTime * followSpeed);
+        //m_camera.transform.LookAt(m_position);
     }
 }

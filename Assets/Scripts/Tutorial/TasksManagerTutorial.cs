@@ -157,7 +157,7 @@ public class TasksManagerTutorial : MonoBehaviour
             //    }
             //}
 
-            PlayerTask selectedTask = Instantiate(tasks.GetRandomTask());
+            PlayerTask selectedTask = Instantiate(tasks.GetSpecificTask(TaskType.AnswerPhone));
             selectedTask.isCompleted = false;
             selectedTask.taskSetAt = Time.time;
 

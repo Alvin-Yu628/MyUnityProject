@@ -25,6 +25,8 @@ public class TaskFail : MonoBehaviour
     {
         Boss = GameObject.Find("BossMan");
         window = GameObject.Find("Window");
+
+        if (rb == null) rb = GetComponent<Rigidbody>();
     }
 
     void Start()
