@@ -58,6 +58,8 @@ public class SubTasks : MonoBehaviour
     public Transform player;
     public Transform P_mug;
 
+    [SerializeField] private GameObject PaperStackInRoom;
+
     [SerializeField]
     private Pushing pushing;
     [SerializeField]
@@ -70,8 +72,16 @@ public class SubTasks : MonoBehaviour
     private TasksManager tasksManager;
     private PlayerTask[] currentTask;
 
+    private List<GameObject> papers = new List<GameObject>();
+    
     private GameObject sounds;
     private GameObject buttonClick;
+
+    //paper stack
+    [Header("Paper Stack Meshes")]
+    [SerializeField] private Mesh full;
+    [SerializeField] private Mesh mid;
+    [SerializeField] private Mesh low;
 
     private List<string> expectedInput = new List<string>();
     private List<string> plrEnteredPT = new List<string>();
@@ -81,7 +91,8 @@ public class SubTasks : MonoBehaviour
     {
         MakeCoffee = 1,
         DoTasks = 2,
-        BringPaper = 3
+        BringPaper = 3,
+        AnswerPhone = 4
     }
      */
 
@@ -96,6 +107,7 @@ public class SubTasks : MonoBehaviour
         printmachine = GameObject.Find("Printer");
         phonebox = GameObject.Find("PhoneBoxOne");
 
+        PaperStackInRoom = GameObject.Find("Paper");
         GameObject blueDesk = GameObject.Find("Blue Desk");
         Computer = blueDesk.transform.Find("Computer").gameObject;
         sounds = GameObject.Find("sound");
@@ -106,6 +118,19 @@ public class SubTasks : MonoBehaviour
         if (tasksManager == null) tasksManager = GameObject.Find("GameManager").GetComponent<TasksManager>();
         if (plrManagement == null) plrManagement = GameObject.Find("Player input manager").GetComponent<Playermangement>();
         if (patternWorker == null) patternWorker = GameObject.Find("GameManager").GetComponent<PatternWorker>();
+
+    }
+    
+    void OnEnable()
+    {
+        Debug.Log("Fuck");
+        Debug.Log(PaperStackInRoom.transform.childCount);
+        for (int i = 0; i < PaperStackInRoom.transform.childCount; i++)
+        {
+            var getChild = PaperStackInRoom.transform.GetChild(i).gameObject;
+
+            papers.Add(getChild);
+        }
     }
 
     void Start()
@@ -336,6 +361,30 @@ public class SubTasks : MonoBehaviour
             clone = Instantiate(blank_paper, P_mug.position, P_mug.rotation, player);
             holding = true;
             paper_task = true;
+  
+            for (int i = 0; i < papers.Count; i++)
+            {
+                var obj = papers[i];
+                Debug.Log(obj.name);
+                var filter = obj.GetComponent<MeshFilter>();
+
+                if (filter.sharedMesh == full)
+                {
+                    filter.sharedMesh = mid;
+                    break;
+                }
+                else if (filter.sharedMesh == mid)
+                {
+                    filter.sharedMesh = low;
+                    break;
+                }
+                else if (filter.sharedMesh == low)
+                {
+                    filter.sharedMesh = null;
+                    break;
+                }
+                else continue;
+            }
         }
         if (Computer_On) //check print task
         {

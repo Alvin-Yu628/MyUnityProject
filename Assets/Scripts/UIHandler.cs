@@ -210,8 +210,6 @@ public class UIHandler : MonoBehaviour
 
         fireEvent.AddListener((active, text) =>
         {
-            Debug.Log("Here " + text);
-
             if (text.ContainsAny(xboxKeys))
             {
                 text = "x" + text.ToLower()[0];
