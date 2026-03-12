@@ -1,8 +1,10 @@
 using System;
 using TMPro;
+using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.DualShock;
 using UnityEngine.UI;
 
 public class UIHandler : MonoBehaviour
@@ -56,6 +58,9 @@ public class UIHandler : MonoBehaviour
 
     [SerializeField]
     private PauseMenu pauseMenu;
+    
+    private string[] psKeys = {"Circle", "Triangle", "Square", "Cross"};
+    private string[] xboxKeys = { "B", "A", "Y", "X" };
 
     public void toggleActive(string parentName, string textName, bool isActive)
     {
@@ -205,7 +210,27 @@ public class UIHandler : MonoBehaviour
 
         fireEvent.AddListener((active, text) =>
         {
-            uiAnchor.setKey.Invoke(active, text);
+            Debug.Log("Here " + text);
+
+            if (text.ContainsAny(xboxKeys))
+            {
+                text = "x" + text.ToLower()[0];
+            } else if (text.ContainsAny(psKeys))
+            {
+
+                if (text == "Circle")
+                {
+                    text = "po";
+                } else if (text == "Cross")
+                {
+                    text = "px";
+                } else
+                {
+                    text = "p" + text.ToLower()[0];
+                }
+            }
+
+                uiAnchor.setKey.Invoke(active, text);
         });
 
         points.updateHealth.AddListener(setHPImage);
