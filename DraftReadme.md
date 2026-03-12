@@ -1,0 +1,31 @@
+
+## Table of contents
+
+1. [Project Description](#project-description)
+
+2. [Third Party Assets](#third-party-assests)
+
+## Project description
+This is the GAM190 Final Project co-op game.
+Description:
+The objective of the game is to earn more points than the opponent within the set timeframe by completing random task that appear on the top of the screen. 
+The player with highest point count wins the game by the end of the time. If the player fails the given task (performs wrong task or doesn’t complete in time) loses life, 3 lives lost and the player losses the game regardless the point count.
+<picture>
+<source media="(prefers-color-scheme: light)" srcset="https://github.falmouth.ac.uk/GA-Undergrad-Student-Work-25-26/GAM190-1-FinalProject-Group1/blob/main/Assets/Sprites/heart.png">
+</picture>
+
+
+
+
+
+2. [Third Party Assets](#third-party-assests)
+<ul>
+  <li>Office Pack - Free, by nappin https://assetstore.unity.com/packages/3d/props/interior/office-pack-free-258600</li>
+  <li>Low-Poly Office Set #1 [140+ models] [VNB], by VNB Productions https://assetstore.unity.com/packages/3d/props/low-poly-office-set-1-140-models-vnb-327126</li>
+  <li>OFfice Supplies Low Poly, Sten Ulfsson https://assetstore.unity.com/packages/3d/props/office-supplies-low-poly-105519</li>
+  <li>House Interior - Free, by nappin https://assetstore.unity.com/packages/3d/props/interior/house-interior-free-258782</li>
+  <li>Yughues Free Fabric Materials, by Nobiax / Yughues http://assetstore.unity.com/packages/2d/textures-materials/fabric/yughues-free-fabric-materials-13002</li>
+  <li>  
+  </li>
+</ul>
+

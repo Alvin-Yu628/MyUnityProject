@@ -137,6 +137,8 @@ MonoBehaviour:
   move: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   Input: {fileID: 7506644436602557779}
   playerIndex: 0
+  controller: {fileID: 0}
+  pushing: {fileID: 0}
 --- !u!114 &7014291812873691177
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -159,9 +161,11 @@ MonoBehaviour:
   coffeemachine: {fileID: 0}
   printmachine: {fileID: 0}
   blank_paper: {fileID: 2334894639297650243, guid: a3403d002616c75488941bd7801a4608, type: 3}
+  phone: {fileID: 3494548113551059506, guid: 8d76b3a9a54ca0a4cb1649e48c057694, type: 3}
   clone: {fileID: 0}
   coffeetaskdone: 0
   printingtaskdone: 0
+  phonetaskdone: 0
   player: {fileID: 1050984445585361973}
   P_mug: {fileID: 555727345242620678}
   pushing: {fileID: 0}
@@ -185,10 +189,14 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   pushspeed: 20
+  beingPushed:
+    m_PersistentCalls:
+      m_Calls: []
   HoldingHand: {fileID: 555727345242620678}
   pickUpLayer:
     serializedVersion: 2
     m_Bits: 64
+  animator: {fileID: 0}
 --- !u!54 &6866143545914138790
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -433,7 +441,8 @@ MonoBehaviour:
   rb: {fileID: 6866143545914138790}
   Boss: {fileID: 564473184297795374, guid: f4f6177df5caa7746a0f342b07743a4a, type: 3}
   window: {fileID: 0}
-  player: {fileID: 0}
+  introuble: 0
+  tasksManager: {fileID: 0}
 --- !u!1 &2743834870526664118
 GameObject:
   m_ObjectHideFlags: 0
