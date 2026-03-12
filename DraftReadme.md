@@ -19,8 +19,8 @@ The player with highest point count wins the game by the end of the time. If the
 
 
 
+## Third Party Assets
 
-2. [Third Party Assets](#third-party-assests)
 <ul>
   <li>Office Pack - Free, by nappin https://assetstore.unity.com/packages/3d/props/interior/office-pack-free-258600</li>
   <li>Low-Poly Office Set #1 [140+ models] [VNB], by VNB Productions https://assetstore.unity.com/packages/3d/props/low-poly-office-set-1-140-models-vnb-327126</li>
