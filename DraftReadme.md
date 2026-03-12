@@ -34,6 +34,6 @@ The player with highest point count wins the game by the end of the time. If the
   </li>
 </ul>
 
-## Term of use 
+## Terms of use 
 MIT LICENSE
 
