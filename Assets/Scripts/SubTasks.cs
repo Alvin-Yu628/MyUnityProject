@@ -7,6 +7,8 @@ using UnityEngine.Events;
 using System.Linq;
 using Unity.VisualScripting;
 using System;
+using UnityEngine.InputSystem.DualShock;
+using UnityEngine.InputSystem.XInput;
 
 public class SubTasks : MonoBehaviour
 {
@@ -178,30 +180,24 @@ public class SubTasks : MonoBehaviour
     
     private string GetControllerKeyName(string key)
     {
-        Dictionary<string, string> inputDevice = plrManagement.inputDevices;
-        bool selfExist = inputDevice.ContainsKey(gameObject.name);
+        string ExpectedDevice = playerInput.currentControlScheme;
+        Debug.Log(ExpectedDevice);
 
-        if (selfExist)
+        if (ExpectedDevice != null)
         {
-            string ExpectedDevice = inputDevice[gameObject.name];
-            Debug.Log(ExpectedDevice);
-
-            if (ExpectedDevice != null)
+            if (ExpectedDevice.Contains("Keyboard"))
             {
-                if (ExpectedDevice == "Keyboard")
-                {
-                    var keyboard = Keyboard.current;
-                    if (keyboard == null) return key;
+                var keyboard = Keyboard.current;
+                if (keyboard == null) return key;
 
-                    return keyboard[key].displayName;
-                }
-                else if (ExpectedDevice == "Gamepad")
-                {
-                    var gamepad = Gamepad.current;
-                    if (gamepad == null) return key;
+                return keyboard[key].displayName;
+            }
+            else if (ExpectedDevice.Contains("Gamepad"))
+            {
+                var gamepad = Gamepad.current;
+                if (gamepad == null) return key;
 
-                    return gamepad[key].displayName;
-                }
+                return gamepad[key].displayName;
             }
         }
 
@@ -248,21 +244,16 @@ public class SubTasks : MonoBehaviour
             {
                 if (expectedInput.Count == 0)
                 {
-                    var found = plrManagement.inputDevices.ContainsKey(gameObject.name);
-
-                    if (found)
+                    var device = playerInput.currentControlScheme;
+                    Debug.Log(device);
+                    expectedInput = patternWorker.generateKeyPatterns(5, device);
+                    var temp = new List<string>();
+                    foreach (var str in expectedInput)
                     {
-                        var device = plrManagement.inputDevices[gameObject.name];
-
-                        expectedInput = patternWorker.generateKeyPatterns(5, device);
-                        var temp = new List<string>();
-                        foreach (var str in expectedInput)
-                        {
-                            temp.Add(GetControllerKeyName(str));
-                        }
-
-                        expectedInput = temp;
+                        temp.Add(GetControllerKeyName(str));
                     }
+
+                    expectedInput = temp;
                 }
                 var key = GetControllerKeyName(expectedInput[plrEnteredPT.Count]);
                 uiHandler.fireEvent.Invoke(true, key);

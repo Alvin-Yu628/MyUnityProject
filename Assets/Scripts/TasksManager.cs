@@ -42,6 +42,7 @@ public class TasksManager : MonoBehaviour
     private PlayerInputManager playerInputManager;
     private Coroutine mainLoopC;
 
+    private bool isBusy = false;
     private bool allowDuplicateTasks = false;
     private bool isPaused = false;
     private int currentPlayers = 0;
@@ -233,6 +234,39 @@ public class TasksManager : MonoBehaviour
             totalRounds += 1;
     }
 
+    void StartTask2()
+    {
+        for (int i = 1; i <= currentPlayers; i++)
+        {
+            PlayerTask task;
+            do
+            {
+                task = Instantiate(tasks.GetRandomTask());
+            } while (availableTask.Contains(task));
+
+            availableTask.Add(task);
+        }
+
+        for (int i = 1; i <= currentPlayers; i++)
+        {
+            PlayerTask selectedTask = availableTask[i - 1];
+            selectedTask.isCompleted = false;
+            selectedTask.taskSetAt = Time.time;
+
+            if (currentTask.ContainsKey("Player" + i))
+            {
+                currentTask["Player" + i] = selectedTask;
+            }
+            else
+            {
+                currentTask.Add("Player" + i, selectedTask);
+            }
+
+            onTaskAssigned.Invoke("Player" + i, selectedTask);
+            Debug.Log("Player" + i + " is assigned to do " + selectedTask.description);
+        }
+    }
+
     IEnumerator MainLoop()
     {
         if (gameType == 1)
@@ -255,37 +289,10 @@ public class TasksManager : MonoBehaviour
             yield return StartCoroutine(StartTimer());
 
             //Testing phase
-            //for (int i = 1; i <= currentPlayers; i++)
-            //{
-            //    PlayerTask task;
-            //    do
-            //    {
-            //        task = Instantiate(tasks.GetRandomTask());
-            //    } while (availableTask.Contains(task));
-
-            //    availableTask.Add(task);
-            //}
-
-            for (int i = 1; i <= currentPlayers; i++)
-            {
-                PlayerTask selectedTask = Instantiate(tasks.GetSpecificTask(TaskType.WriteEmail));
-                selectedTask.isCompleted = false;
-                selectedTask.taskSetAt = Time.time;
-
-                if (currentTask.ContainsKey("Player" + i))
-                {
-                    currentTask["Player" + i] = selectedTask;
-                }
-                else
-                {
-                    currentTask.Add("Player" + i, selectedTask);
-                }
-
-                onTaskAssigned.Invoke("Player" + i, selectedTask);
-                Debug.Log("Player" + i + " is assigned to do " + selectedTask.description);
-            }
-
+            StartTask2();
+            isBusy = true;
             yield return StartCoroutine(TimerLoop(timer));
+            isBusy = false;
 
             //for (int x = 1; x <= currentPlayers; x++)
             //{
@@ -314,6 +321,11 @@ public class TasksManager : MonoBehaviour
         currentPlayers++;
         Debug.Log(plr.name);
         Debug.Log("PlayerCount:" + currentPlayers);
+
+        if (currentPlayers >= 1 && isBusy)
+        {
+            StartTask2();
+        }
     }
 
     void Start()
