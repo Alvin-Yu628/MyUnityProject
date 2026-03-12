@@ -32,8 +32,10 @@ The player with highest point count wins the game by the end of the time. If the
   <li>OFfice Supplies Low Poly, Sten Ulfsson https://assetstore.unity.com/packages/3d/props/office-supplies-low-poly-105519</li>
   <li>House Interior - Free, by nappin https://assetstore.unity.com/packages/3d/props/interior/house-interior-free-258782</li>
   <li>Yughues Free Fabric Materials, by Nobiax / Yughues http://assetstore.unity.com/packages/2d/textures-materials/fabric/yughues-free-fabric-materials-13002</li>
-  <li>  
-  </li>
+  <li>Ultimate Interior Furniture Pack (Low Poly) - Household & Kitchen Props, by Fries and Seagulls https://assetstore.unity.com/packages/3d/props/interior/ultimate-interior-furniture-pack-low-poly-household-kitchen-prop-316897 </li>
+  <li>PBR Electronics Pack, by Next Level 3D https://assetstore.unity.com/packages/3d/props/electronics/pbr-electronics-pack-38741</li>
+  <li>PBR CG Textures - Fabric - Blue Office Carpet Texture (Fabric 0009), by TextureCan https://www.texturecan.com/details/66/#google_vignette</li>
+  <li></li>
 </ul>
 
 ## Terms of use 
