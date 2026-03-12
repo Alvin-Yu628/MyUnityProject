@@ -5,6 +5,9 @@
 
 2. [Third Party Assets](#third-party-assests)
 
+3.  [Terms of use](#terms-of-use)
+
+
 ## Project description
 This is the GAM190 Final Project co-op game.
 Description:
@@ -30,4 +33,7 @@ The player with highest point count wins the game by the end of the time. If the
   <li>  
   </li>
 </ul>
+
+## Term of use 
+MIT LICENSE
 
