@@ -11,7 +11,7 @@ Description:
 The objective of the game is to earn more points than the opponent within the set timeframe by completing random task that appear on the top of the screen. 
 The player with highest point count wins the game by the end of the time. If the player fails the given task (performs wrong task or doesn’t complete in time) loses life, 3 lives lost and the player losses the game regardless the point count.
 
-<source media="(prefers-color-scheme: light)" srcset="https://github.falmouth.ac.uk/GA-Undergrad-Student-Work-25-26/GAM190-1-FinalProject-Group1/blob/main/Assets/Sprites/heart.png">
+<source media="(prefers-color-scheme: light)" srcset="Assets/Sprites/coffee.png">
 </picture>
 
 
