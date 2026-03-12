@@ -10,7 +10,9 @@
 
 ## Project description
 This is the GAM190 Final Project co-op game.
+
 Description:
+
 The objective of the game is to earn more points than the opponent within the set timeframe by completing random task that appear on the top of the screen. 
 The player with highest point count wins the game by the end of the time. If the player fails the given task (performs wrong task or doesn’t complete in time) loses life, 3 lives lost and the player losses the game regardless the point count.
 
