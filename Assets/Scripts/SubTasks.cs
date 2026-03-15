@@ -104,10 +104,10 @@ public class SubTasks : MonoBehaviour
         if (uiHandler == null) uiHandler = GameObject.Find("Player input manager").GetComponent<UIHandler>();
         if (coffeemachine == null) coffeemachine = GameObject.Find("Coffee Machine");
 
-        printmachine = GameObject.Find("Printer");
-        phonebox = GameObject.Find("PhoneBoxOne");
+        printmachine = GameObject.Find("room").transform.Find("Printer").gameObject;
+        phonebox = GameObject.Find("Assets (third party)").transform.Find("Phone desk").Find("Telephone").gameObject;
 
-        PaperStackInRoom = GameObject.Find("Paper");
+        PaperStackInRoom = GameObject.Find("Paper room").transform.Find("Paper").gameObject;
         GameObject blueDesk = GameObject.Find("Blue Desk");
         Computer = blueDesk.transform.Find("Computer").gameObject;
         sounds = GameObject.Find("sound");
@@ -347,7 +347,7 @@ public class SubTasks : MonoBehaviour
 
         if (coffeemachine == null)
         {
-            coffeemachine = GameObject.Find("Coffee Machine");
+            coffeemachine = GameObject.Find("kitchen").transform.Find("Coffee_Mug_Empty (1)").gameObject;
         }
         if (mug && holding == false && B_paper == false)
         {
