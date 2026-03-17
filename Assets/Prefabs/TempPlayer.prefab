@@ -767,7 +767,7 @@ MonoBehaviour:
   Computer: {fileID: 0}
   coffeemachine: {fileID: 0}
   printmachine: {fileID: 0}
-  phonebox: {fileID: 0}
+  phonebox: {fileID: 1064081034635548, guid: d0e229a7ebd926146a169855acc38afc, type: 3}
   blank_paper: {fileID: 2334894639297650243, guid: a3403d002616c75488941bd7801a4608, type: 3}
   phone: {fileID: 3494548113551059506, guid: 8d76b3a9a54ca0a4cb1649e48c057694, type: 3}
   clone: {fileID: 0}
@@ -776,12 +776,12 @@ MonoBehaviour:
   phonetaskdone: 0
   player: {fileID: 8944743194871816277}
   P_mug: {fileID: 8470182194353499752}
+  PaperStackInRoom: {fileID: 0}
   pushing: {fileID: 0}
   uiHandler: {fileID: 0}
   patternWorker: {fileID: 0}
   plrManagement: {fileID: 0}
   tasksManager: {fileID: 0}
-  papers: []
   full: {fileID: -5910405644629416702, guid: 9efce30bd10f2b04aa74510a8adff92c, type: 3}
   mid: {fileID: 3964370792483748793, guid: 0989bb0b52c54224a812df193afa238a, type: 3}
   low: {fileID: -8964534652124074586, guid: d1c38a6fc9031724192a0ac57dbd3b3d, type: 3}
