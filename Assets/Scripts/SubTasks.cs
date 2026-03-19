@@ -465,6 +465,16 @@ public class SubTasks : MonoBehaviour
 
             holding = false;
             phonebox.SetActive(true);
+
+            var playerName = gameObject.name;
+            if (checksumPlayer(playerName, TaskType.AnswerPhone) == true)
+            {
+                tasksManager.playerCompleted.Invoke(playerName);
+            }
+            else
+            {
+                tasksManager.playerFailed.Invoke(playerName);
+            }
         }
         if (other.gameObject.CompareTag("Boss") && coffeemade)
         {

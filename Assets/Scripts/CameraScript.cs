@@ -37,9 +37,6 @@ public class CameraScript : MonoBehaviour
 
     void getDesired()
     {
-        //Debug.Log(m_playerInputManager.playerCount);
-       
-
         if (tsList.Count != 0)
         {
             Vector3 totalPosition = Vector3.zero;
