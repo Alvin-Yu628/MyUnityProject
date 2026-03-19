@@ -51,6 +51,13 @@ public class TasksManager : MonoBehaviour
     private int timer = 300;
     private GameObject findTutorial;
 
+    [Header("Lighting")]
+    [SerializeField]
+    private GameObject lighting;
+    [SerializeField]
+    private ParticleSystem particles;
+    private Thread thread;
+
     List<PlayerTask> availableTask = new List<PlayerTask>();
 
 
@@ -68,7 +75,9 @@ public class TasksManager : MonoBehaviour
         if (publishTimer == null) publishTimer = new UnityEvent<int>();
 
         findTutorial = GameObject.FindWithTag("Tutorial");
-        Debug.Log(findTutorial);
+
+        if (!lighting) lighting = GameObject.Find("Lighting");
+        if (lighting) particles = lighting.GetComponent<ParticleSystem>();
 
         if (pauseMenu == null) pauseMenu = GetComponent<PauseMenu>();
         pauseMenu.AnnouncePause.AddListener((paused) =>
@@ -319,12 +328,26 @@ public class TasksManager : MonoBehaviour
     void onPlrJoin(PlayerInput plr)
     {
         currentPlayers++;
-        Debug.Log(plr.name);
+        Debug.Log(plr.name + " has joined");
         Debug.Log("PlayerCount:" + currentPlayers);
 
         if (currentPlayers >= 1 && isBusy)
         {
             StartTask2();
+        }
+    }
+
+    void EmitLighting()
+    {
+        foreach (Transform t in lighting.transform)
+        {
+            GameObject lightingObject = t.gameObject;
+            ParticleSystem particles = t.GetComponent<ParticleSystem>();
+
+            if (particles != null)
+            {
+                particles.Emit(10);
+            }
         }
     }
 
@@ -379,6 +402,8 @@ public class TasksManager : MonoBehaviour
 
         playerFailed.AddListener((playerId) =>
         {
+            EmitLighting();
+
             if (currentTask.ContainsKey(playerId))
             {
                 onTaskFailed.Invoke(playerId, currentTask[playerId]);
