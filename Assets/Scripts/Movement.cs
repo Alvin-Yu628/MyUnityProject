@@ -54,7 +54,6 @@ public class Movement : MonoBehaviour
 
     public int GetPlayerIndex()
     {
-        Debug.Log(playerIndex);
         return playerIndex;
     }
 

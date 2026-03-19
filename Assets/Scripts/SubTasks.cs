@@ -104,7 +104,7 @@ public class SubTasks : MonoBehaviour
         if (uiHandler == null) uiHandler = GameObject.Find("Player input manager").GetComponent<UIHandler>();
         if (coffeemachine == null) coffeemachine = GameObject.Find("Coffee Machine");
 
-        printmachine = GameObject.Find("room").transform.Find("Printer").gameObject;
+        printmachine = GameObject.Find("Printer");
         phonebox = GameObject.Find("Assets (third party)").transform.Find("Phone desk").Find("Telephone").gameObject;
 
         PaperStackInRoom = GameObject.Find("Paper room").transform.Find("Paper").gameObject;
@@ -123,8 +123,6 @@ public class SubTasks : MonoBehaviour
     
     void OnEnable()
     {
-        Debug.Log("Fuck");
-        Debug.Log(PaperStackInRoom.transform.childCount);
         for (int i = 0; i < PaperStackInRoom.transform.childCount; i++)
         {
             var getChild = PaperStackInRoom.transform.GetChild(i).gameObject;
@@ -165,11 +163,6 @@ public class SubTasks : MonoBehaviour
             controls.Enable();
         }
     }
-
-    //void OnEnable()
-    //{
-      
-    //}
 
     void OnDisable()
     {
@@ -365,7 +358,6 @@ public class SubTasks : MonoBehaviour
             for (int i = 0; i < papers.Count; i++)
             {
                 var obj = papers[i];
-                Debug.Log(obj.name);
                 var filter = obj.GetComponent<MeshFilter>();
 
                 if (filter.sharedMesh == full)
@@ -473,6 +465,16 @@ public class SubTasks : MonoBehaviour
 
             holding = false;
             phonebox.SetActive(true);
+
+            var playerName = gameObject.name;
+            if (checksumPlayer(playerName, TaskType.AnswerPhone) == true)
+            {
+                tasksManager.playerCompleted.Invoke(playerName);
+            }
+            else
+            {
+                tasksManager.playerFailed.Invoke(playerName);
+            }
         }
         if (other.gameObject.CompareTag("Boss") && coffeemade)
         {

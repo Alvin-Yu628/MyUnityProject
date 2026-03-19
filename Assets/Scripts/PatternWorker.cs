@@ -16,7 +16,6 @@ public class PatternWorker : MonoBehaviour
 
     public List<string> generateKeyPatterns(int size, string input)
     {
-        Debug.Log(input);
         List<string> keyPatterns = new List<string>();
         for (int i = 0; i < size; i++)
         {
