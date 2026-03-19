@@ -22,11 +22,11 @@ The player with highest point count wins the game by the end of the time. If the
   <img alt="Logo for games academy" src="https://github.falmouth.ac.uk/user-attachments/assets/03d00840-3b9c-482c-be84-8a081efaad94">
 </picture>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="[https://github.falmouth.ac.uk/user-attachments/assets/ea3bcf64-d3f9-4f2f-8d75-23b0f8c3b5e8](https://falmouthac-my.sharepoint.com/:i:/g/personal/az328257_falmouth_ac_uk/IQBJpn_GwgknR6E1QUWtbG6zATsjdjIUxD3HuDqTGV9AGDQ?e=hUQrgR)">
-  <source media="(prefers-color-scheme: light)" srcset="[https://github.falmouth.ac.uk/user-attachments/assets/03d00840-3b9c-482c-be84-8a081efaad94](https://falmouthac-my.sharepoint.com/:i:/g/personal/az328257_falmouth_ac_uk/IQBJpn_GwgknR6E1QUWtbG6zATsjdjIUxD3HuDqTGV9AGDQ?e=hUQrgR)">
-  <img alt="Logo for games academy" src="https://github.falmouth.ac.uk/user-attachments/assets/03d00840-3b9c-482c-be84-8a081efaad94">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.falmouth.ac.uk/user-attachments/assets/ea3bcf64-d3f9-4f2f-8d75-23b0f8c3b5e8">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.falmouth.ac.uk/user-attachments/assets/03d00840-3b9c-482c-be84-8a081efaad94">
+  <img alt="Logo for games academy" src="https://github.falmouth.ac.uk/user-attachments/assets/03d00840-3b9c-482c-be84-8a081efaad94](https://falmouthac-my.sharepoint.com/:i:/g/personal/az328257_falmouth_ac_uk/IQBJpn_GwgknR6E1QUWtbG6zATsjdjIUxD3HuDqTGV9AGDQ?e=hUQrgR)">
 </picture>
-https://falmouthac-my.sharepoint.com/:i:/g/personal/az328257_falmouth_ac_uk/IQBJpn_GwgknR6E1QUWtbG6zATsjdjIUxD3HuDqTGV9AGDQ?e=hUQrgR
+
 
 ## Third Party Assets
 
