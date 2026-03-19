@@ -80,7 +80,7 @@ public class PointS : MonoBehaviour
 
     public void announceWinner()
     {
-        Debug.Log("called");
+        Debug.Log("Announced Winner");
         Debug.Log(playerPoints.Count);
 
         if (playerPoints.Count > 1) // if player count is bigger than one

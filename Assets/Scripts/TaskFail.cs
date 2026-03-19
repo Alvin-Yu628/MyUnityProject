@@ -69,7 +69,7 @@ public class TaskFail : MonoBehaviour
         Vector3 newVector = new Vector3(window.transform.position.x, window.transform.position.y, window.transform.position.z);
         rb.transform.position = newVector;
         Vector3 moving = -window.transform.forward;
-        rb.AddForce(moving * 10, ForceMode.Impulse);
+        rb.AddForce(moving * 15, ForceMode.Impulse);
     }
 
     IEnumerator Timing()
