@@ -21,10 +21,6 @@ The player with highest point count wins the game by the end of the time. If the
   <source media="(prefers-color-scheme: light)" srcset="https://github.falmouth.ac.uk/user-attachments/assets/03d00840-3b9c-482c-be84-8a081efaad94">
   <img alt="Logo for games academy" src="https://github.falmouth.ac.uk/user-attachments/assets/03d00840-3b9c-482c-be84-8a081efaad94">
 </picture>
-<picture>
-  <img alt="Logo for games academy" src="https://falmouthac-my.sharepoint.com/:i:/g/personal/az328257_falmouth_ac_uk/IQBJpn_GwgknR6E1QUWtbG6zATsjdjIUxD3HuDqTGV9AGDQ?e=hUQrgR">
-</picture>
-
 
 ## Third Party Assets
 
