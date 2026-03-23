@@ -5,20 +5,20 @@ public class LevelLoader : MonoBehaviour
 {
     public void MainMenu()
     {
-        SceneManager.LoadScene("MainMenu");
+        SceneManager.LoadScene(0);
         Time.timeScale = 1.0f;
     }
 
     public void PlayGame()
     {
         Debug.Log("Letsa Go");
-        SceneManager.LoadScene("easy level");
+        SceneManager.LoadScene(1);
         Time.timeScale = 1.0f;
     }
 
     public void PlayTutorial()
     {
-        SceneManager.LoadScene("Tutorial");
+        SceneManager.LoadScene(2);
         Time.timeScale = 1.0f;
     }
 

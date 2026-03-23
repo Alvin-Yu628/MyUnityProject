@@ -5,13 +5,19 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Useful/MainMenu.unity
     guid: f65d52c4a47340144bef1d08ec64ad41
   - enabled: 0
     path: Assets/Scenes/Mini Demo.unity
     guid: 1aa62178fb4415743a96f2de1c39a847
   - enabled: 1
+    path: Assets/Scenes/MainMenuTest.unity
+    guid: ff792d1abbf2e1a4b93d92541e0c04b8
+  - enabled: 1
+    path: Assets/Scenes/Draft level 1.unity
+    guid: 630784cfed1a9f64d9ae4e6478a1dd94
+  - enabled: 0
     path: Assets/Scenes/easy level.unity
     guid: 074e8ff6223cb1f4cb27485d0b06e405
   - enabled: 1
