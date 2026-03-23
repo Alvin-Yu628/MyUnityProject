@@ -13,6 +13,7 @@ using UnityEngine.InputSystem.XInput;
 public class SubTasks : MonoBehaviour
 {
     //events
+    public UnityEvent<string, bool, string> CallObject = new UnityEvent<string, bool, string>();
     public UnityEvent<string[]> publishBTPattern;
 
     //tasks
@@ -73,6 +74,8 @@ public class SubTasks : MonoBehaviour
     private TasksManager tasksManager;
     private PlayerTask[] currentTask;
 
+    private List<GameObject> UIAnchors = new List<GameObject>();
+
     private List<GameObject> papers = new List<GameObject>();
     
     private GameObject sounds;
@@ -120,6 +123,10 @@ public class SubTasks : MonoBehaviour
         if (plrManagement == null) plrManagement = GameObject.Find("Player input manager").GetComponent<Playermangement>();
         if (patternWorker == null) patternWorker = GameObject.Find("GameManager").GetComponent<PatternWorker>();
 
+        foreach (var item in GameObject.FindGameObjectsWithTag("UIAnchor"))
+        {
+            UIAnchors.Add(item);
+        }
     }
     
     void OnEnable()
@@ -134,6 +141,23 @@ public class SubTasks : MonoBehaviour
 
     void Start()
     {
+
+        CallObject.AddListener((parentName, enable, textContent) =>
+        {
+            foreach (var item in UIAnchors)
+            {
+                if (item.transform.parent.name == parentName)
+                {
+                    var getScript = item.GetComponent<TaskInProgress>();
+
+                    if (getScript != null)
+                    {
+                        getScript.OnCall.Invoke(parentName, enable, textContent);
+                    }
+                }
+            }
+        });
+
         tasksManager.onTaskAssigned.AddListener((playerId, task) =>
         {
             currentTasks[playerId] = task;
@@ -392,10 +416,13 @@ public class SubTasks : MonoBehaviour
             Computer_On = false;
             Computer.SetActive(false);
         }
-        if (phone_task && holding == false)
+        if (phone_task && holding == false) //phone
         {
+
             clone = Instantiate(phone, P_mug.position, P_mug.rotation, player);
             holding = true;
+
+            if (holding) CallObject.Invoke("UIAnchor", true, "");
             clone.name = "phone_clone";
             phonebox.SetActive(false);
             StartCoroutine(On_Thephonne());
@@ -409,9 +436,8 @@ public class SubTasks : MonoBehaviour
             Debug.Log("value true");
             Destroy(clone);
             mug_task = false;
+            if (!mug_task) CallObject.Invoke("UIAnchorCoffee", true, "");
             StartCoroutine(On_Coffee());
-
-            
         }
         if (coffee_task && coffeemachine.activeSelf && !printingdone && coffeeTime) //Picks up made coffee when coffeeTime returns true and player interacts
         {
