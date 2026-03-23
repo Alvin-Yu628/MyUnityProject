@@ -8,7 +8,8 @@
   <li>Ultimate Interior Furniture Pack (Low Poly) - Household & Kitchen Props, by Fries and Seagulls https://assetstore.unity.com/packages/3d/props/interior/ultimate-interior-furniture-pack-low-poly-household-kitchen-prop-316897 </li>
   <li>PBR Electronics Pack, by Next Level 3D https://assetstore.unity.com/packages/3d/props/electronics/pbr-electronics-pack-38741</li>
   <li>PBR CG Textures - Fabric - Blue Office Carpet Texture (Fabric 0009), by TextureCan https://www.texturecan.com/details/66/#google_vignette</li>
-  <li></li>
+  <li>Free Quick Effects Vol. 1, by Gabriel Aguiar Prod https://assetstore.unity.com/packages/vfx/particles/free-quick-effects-vol-1-304424</li>
+  <li>Loading screen animation, by Hajiyev Elnur https://assetstore.unity.com/packages/tools/loading-screen-animation-98505</li>
 </ul>
 
 

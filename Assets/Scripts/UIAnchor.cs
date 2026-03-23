@@ -15,7 +15,7 @@ public class UIAnchor : MonoBehaviour
     void Start()
     {
         rectTransform = GetComponent<RectTransform>();
-        if (targetAnchor != null) targetAnchor = transform.parent.parent.parent;
+        if (targetAnchor == null) targetAnchor = transform.parent.parent.parent;
         if(textMesh == null) textMesh = GetComponent<TextMeshProUGUI>();
 
         setKey.AddListener((active, text) =>
