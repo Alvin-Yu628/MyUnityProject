@@ -29,6 +29,7 @@ public class SubTasks : MonoBehaviour
     private bool holding = false;
     private bool computer_task = false;
     private bool calldone = false;
+    private bool coffeeTime = false;
 
     private bool lastPatternCorrect = false;
     // gameobject for tasks
@@ -402,12 +403,19 @@ public class SubTasks : MonoBehaviour
         }
         
 
-        if (coffee_task && coffeemachine.activeSelf && !printingdone && mug_task) //coffee task
+        if (coffee_task && coffeemachine.activeSelf && !printingdone && mug_task) //Destroys mug clone and starts timer for coffee to be made
         {
             Debug.Log(clone);
             Debug.Log("value true");
-            coffeemachine.SetActive(false);
             Destroy(clone);
+            mug_task = false;
+            StartCoroutine(On_Coffee());
+
+            
+        }
+        if (coffee_task && coffeemachine.activeSelf && !printingdone && coffeeTime) //Picks up made coffee when coffeeTime returns true and player interacts
+        {
+            coffeemachine.SetActive(false);
             clone = Instantiate(coffee, P_mug.position, P_mug.rotation, player);
             clone.transform.Rotate(-90, 0, 0);
             clone.name = "coffee_clone";
@@ -540,6 +548,14 @@ public class SubTasks : MonoBehaviour
     {
         yield return new WaitForSeconds(5);
         calldone = true;
+
+    }
+    IEnumerator On_Coffee()
+    {
+        yield return new WaitForSeconds(5);
+        coffeeTime = true;
+
+
 
     }
 }
