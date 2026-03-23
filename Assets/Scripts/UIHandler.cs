@@ -1,6 +1,5 @@
 using System;
 using TMPro;
-using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
@@ -61,6 +60,18 @@ public class UIHandler : MonoBehaviour
     
     private string[] psKeys = {"Circle", "Triangle", "Square", "Cross"};
     private string[] xboxKeys = { "B", "A", "Y", "X" };
+
+    private bool ContainsAny(string text, string[] values)
+    {
+        StringComparison compare = StringComparison.OrdinalIgnoreCase;
+
+        foreach (string value in values)
+        {
+            if (!string.IsNullOrEmpty(value) && text.IndexOf(value, compare) >= 0) return true;
+        }
+
+        return false;
+    } 
 
     public void toggleActive(string parentName, string textName, bool isActive)
     {
@@ -210,10 +221,10 @@ public class UIHandler : MonoBehaviour
 
         fireEvent.AddListener((active, text) =>
         {
-            if (text.ContainsAny(xboxKeys))
+            if (ContainsAny(text, xboxKeys))
             {
                 text = "x" + text.ToLower()[0];
-            } else if (text.ContainsAny(psKeys))
+            } else if (ContainsAny(text, psKeys))
             {
 
                 if (text == "Circle")
