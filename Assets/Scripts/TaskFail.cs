@@ -76,6 +76,6 @@ public class TaskFail : MonoBehaviour
     {
         yield return new WaitForSeconds(timer);
         fly();
-        timer = 0;
+        //timer = 0;
     }
 }
