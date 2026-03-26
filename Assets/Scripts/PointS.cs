@@ -176,5 +176,16 @@ public class PointS : MonoBehaviour
                 updateHealth.Invoke(playerId, playerHealth[playerId]);
             });
         }
+
+        if (updateHealth != null)
+        {
+            updateHealth.AddListener((playerId, plrHealth) =>
+            {
+                if (plrHealth <= 0)
+                {
+                    announceWinner();
+                }
+            });
+        }
     }
 }

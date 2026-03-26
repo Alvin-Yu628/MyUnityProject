@@ -1,7 +1,12 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Materials/Materials.meta
 guid: 7c4b69f8d3f643149a44ce94b27c0935
 folderAsset: yes
 DefaultImporter:
+========
+guid: 946b4ad8727e8234da544e66908daa2a
+PrefabImporter:
+>>>>>>>> e0657e376d1d99bdcf0372a3ab57e6b909ea6e1b:Assets/Prefabs/UIAnchor.prefab.meta
   externalObjects: {}
   userData: 
   assetBundleName: 
