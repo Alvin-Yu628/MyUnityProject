@@ -12,7 +12,7 @@ public class Movement : MonoBehaviour
     public InputActionReference move;
     [SerializeField] private PlayerInput Input;
     //private PlayerInput Input;
-    private float speed = 10f;
+    private float speed = 55f;
     private Vector2 inputVector;
     [SerializeField] private int playerIndex = 0;
     private float smooth;
