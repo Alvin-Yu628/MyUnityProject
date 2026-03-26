@@ -93,7 +93,6 @@ public class PointS : MonoBehaviour
             {
                 if (plr_one.Value.Value == plr_two.Value.Value)
                 {
-                    Debug.Log("lol");
                     announceGameEnd.Invoke($"No clear winner! Tied at {plr_one.Value.Value} points!");
                 }
             }

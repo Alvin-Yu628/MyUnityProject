@@ -141,7 +141,6 @@ public class SubTasks : MonoBehaviour
 
     void Start()
     {
-
         CallObject.AddListener((parentName, enable, textContent) =>
         {
             foreach (var item in UIAnchors)
@@ -373,6 +372,7 @@ public class SubTasks : MonoBehaviour
             clone.transform.Rotate(-90,0,0);
             holding = true;
             mug_task = true;
+      
         }
         if (B_paper && print_Key && holding == false && mug == false)
         {
@@ -456,8 +456,10 @@ public class SubTasks : MonoBehaviour
             clone = Instantiate(paper, P_mug.position, P_mug.rotation, player);
             clone.name = "paper_clone";
             print_task = false;
-            printingdone=true;
+            printingdone = true;
         }
+
+        tasksManager.handleStep.Invoke(gameObject.name, currentStep);
     }
     void OnTriggerEnter(Collider other)
     {
@@ -517,7 +519,6 @@ public class SubTasks : MonoBehaviour
 
             findAndDestroy("coffee_clone");
             
-
             holding = false;
             if (coffeemachine == null) //if script can't find coffeemachine or if it is null then
             {
@@ -539,6 +540,9 @@ public class SubTasks : MonoBehaviour
             {
                 tasksManager.playerFailed.Invoke(playerName);
             }
+
+            currentStep = 0;
+            tasksManager.handleStep.Invoke(gameObject.name, currentStep);
         }
         if (other.gameObject.CompareTag("Boss") && printingdone)
         {
@@ -559,6 +563,9 @@ public class SubTasks : MonoBehaviour
             {
                 tasksManager.playerFailed.Invoke(playerName);
             }
+
+            currentStep = 0;
+            tasksManager.handleStep.Invoke(gameObject.name, currentStep);
         }
     }
     void OnTriggerExit(Collider other)

@@ -26,6 +26,9 @@ public class TasksManager : MonoBehaviour
     public UnityEvent<string, PlayerTask> onTaskCompleted;
     public UnityEvent<string, PlayerTask> onTaskFailed;
 
+    public UnityEvent<string, int> handleStep = new UnityEvent<string, int>();
+    public UnityEvent<string, PlayerTask, int> onChangeStep = new UnityEvent<string, PlayerTask, int>();
+
     public UnityEvent<int> publishTimer;
 
     public UnityEvent<string> playerCompleted;
@@ -87,6 +90,11 @@ public class TasksManager : MonoBehaviour
         readyPlayers.AddListener(() =>
         {
             gameStatus = "ready";
+        });
+
+        handleStep.AddListener((playerId, step) =>
+        {
+            onChangeStep.Invoke(playerId, (currentTask.ContainsKey(playerId) ? currentTask[playerId] : null), step);
         });
     }
 
