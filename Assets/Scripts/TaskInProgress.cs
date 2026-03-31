@@ -65,7 +65,7 @@ public class TaskInProgress : MonoBehaviour
             
             if (Exists)
             {
-                if (stepStore[playerId] != ShowWhenStep)
+                if (ShowWhenStep.Contains(stepStore[playerId]))
                 {
                     foreach (RectTransform rt in rectTransforms)
                     {
@@ -85,7 +85,7 @@ public class TaskInProgress : MonoBehaviour
                 stepStore[playerId] = step;
             }
 
-            if (ShowWhenStep == step)
+            if (ShowWhenStep.Contains(stepStore[playerId]))
             {
                 if (onlyShowWhen.Contains(task.type))
                 {
@@ -112,7 +112,7 @@ public class TaskInProgress : MonoBehaviour
             {
                 stepStore[playerId] = 1;
 
-                if (ShowWhenStep == stepStore[playerId])
+                if (ShowWhenStep.Contains(stepStore[playerId]))
                 {
                     foreach (RectTransform rt in rectTransforms)
                     {
@@ -133,6 +133,8 @@ public class TaskInProgress : MonoBehaviour
 
         tasksManager.onTaskCompleted.AddListener((playerId, task) =>
         {
+            stepStore[playerId] = 1;
+
             if (onlyShowWhen.Contains(task.type))
             {
                 foreach (RectTransform rt in rectTransforms)

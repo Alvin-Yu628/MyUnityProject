@@ -405,6 +405,8 @@ public class SubTasks : MonoBehaviour
         }
         if (Computer_On) //check print task
         {
+            CallObject.Invoke("UIAnchorComputer", true, "");
+
             if (computer_task)
             {
                 Computer_On = false;
@@ -422,7 +424,7 @@ public class SubTasks : MonoBehaviour
             clone = Instantiate(phone, P_mug.position, P_mug.rotation, player);
             holding = true;
 
-            if (holding) CallObject.Invoke("UIAnchor", true, "");
+            if (holding) CallObject.Invoke("UIAnchorPhone", true, "");
             clone.name = "phone_clone";
             phonebox.SetActive(false);
             StartCoroutine(On_Thephonne());
@@ -436,7 +438,7 @@ public class SubTasks : MonoBehaviour
             Debug.Log("value true");
             Destroy(clone);
             mug_task = false;
-            if (!mug_task) CallObject.Invoke("UIAnchorCoffee", true, "");
+            if (!mug_task) CallObject.Invoke("UIAnchorMug", true, "");
             StartCoroutine(On_Coffee());
         }
         if (coffee_task && coffeemachine.activeSelf && !printingdone && coffeeTime) //Picks up made coffee when coffeeTime returns true and player interacts
@@ -446,6 +448,9 @@ public class SubTasks : MonoBehaviour
             clone.transform.Rotate(-90, 0, 0);
             clone.name = "coffee_clone";
             coffee_task = false;
+
+            if (!coffee_task) CallObject.Invoke("UIAnchorCoffee", true, "");
+
             coffeemade = true;
         }
         if (print_task && print_Key && printmachine.activeSelf && !coffeemade && paper_task) //printer task
