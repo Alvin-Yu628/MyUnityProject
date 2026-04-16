@@ -1,5 +1,7 @@
+using NUnit.Framework;
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -63,6 +65,7 @@ public class UIHandler : MonoBehaviour
     private string[] xboxKeys = { "B", "A", "Y", "X" };
 
     private Coroutine coroutine;
+    private Dictionary<string, Coroutine> plrCoroutines = new Dictionary<string, Coroutine>();
 
     private bool ContainsAny(string text, string[] values)
     {
@@ -110,6 +113,24 @@ public class UIHandler : MonoBehaviour
         }
     }
 
+    public void updateColorText(string parentName, string textName, Color color)
+    {
+        for (int i = 0; i < texts.Length; i++)
+        {
+            if (texts[i].name == parentName)
+            {
+                Transform tmp = texts[i].transform.Find(textName);
+
+                if (tmp != null)
+                {
+                    TMP_Text tmp_t = tmp.GetComponent<TMP_Text>();
+                    tmp_t.color = color;
+                    break;
+                }
+            }
+        }
+    }
+
     public void updatePoints(string playerName, int pointAmount)
     {
         updateText(playerName, "Points", $"{pointAmount} pts");
@@ -118,7 +139,6 @@ public class UIHandler : MonoBehaviour
 
     private void setHPImage(string playerName, int health)
     {
-        Debug.Log(health);
        for (int i = 0; i < texts.Length; i++)
        {
             if (texts[i].name == playerName)
@@ -153,6 +173,9 @@ public class UIHandler : MonoBehaviour
         int playerIndex;
         string playerStr = playerName.Replace("Player", "");
         bool success = int.TryParse(playerStr, out playerIndex);
+
+        toggleActive(playerName, "PlayerStatus", true);
+        updateText(playerName, "PlayerStatus", "- " + task.description);
 
         for (int i = 0; i < images.Length; i++)
         {
@@ -190,6 +213,8 @@ public class UIHandler : MonoBehaviour
         int playerIndex;
         string playerStr = playerName.Replace("Player", "");
         bool success = int.TryParse(playerStr, out playerIndex);
+
+        toggleActive(playerName, "TaskTimer", false);
 
         for (int i = 0; i < images.Length; i++)
         {
@@ -233,7 +258,29 @@ public class UIHandler : MonoBehaviour
                 timerLabel.color = Color.white;
             }
         }
-       
+    }
+
+    void updateTaskTimer(string playerId, int timer)
+    {
+        TimeSpan timeSpan = TimeSpan.FromSeconds(timer);
+
+        toggleActive(playerId, "TaskTimer", true);
+        updateText(playerId, "TaskTimer", timeSpan.ToString(@"m\:ss"));
+
+        if (timer <= 10)
+        {
+            if (!plrCoroutines.ContainsKey(playerId)) plrCoroutines[playerId] = StartCoroutine(HighlightRed());
+        }
+        else
+        {
+            if (plrCoroutines.ContainsKey(playerId))
+            {
+                StopCoroutine(plrCoroutines[playerId]);
+                plrCoroutines[playerId] = null;
+
+                updateColorText(playerId, "TaskTimer", Color.white);
+            }
+        }
     }
 
     IEnumerator HighlightRed()
@@ -284,16 +331,26 @@ public class UIHandler : MonoBehaviour
         //if (tasksManager != null)
         //{
         tasksManager.publishTimer.AddListener(updateTimer);
+        tasksManager.publishTaskTimer.AddListener(updateTaskTimer);
         tasksManager.onTaskAssigned.AddListener(applyTaskToPlr);
         tasksManager.onTaskCompleted.AddListener(completeTask);
+        tasksManager.onTaskFailed.AddListener(disableTimer);
         //}
     }
+
+    void disableTimer(string playerId, PlayerTask task)
+    {
+        toggleActive(playerId, "TaskTimer", false);
+    }
+
     public void OnPlayerJoined(PlayerInput plr)
     {
         int playerCount = inputManager.playerCount;
 
         toggleActive("Player" + playerCount, "PlayerStatus", false);
         updateText("Player" + playerCount, "PlayerName", "Player " + playerCount);
+
+        toggleActive("Player" + playerCount, "TaskTimer", false);
 
         toggleActive("Player" + playerCount, "PlayerName", true);
         toggleActive("Player" + playerCount, "HP", true);

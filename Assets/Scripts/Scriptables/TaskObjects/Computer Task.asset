@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Computer Task
   m_EditorClassIdentifier: 
   title: Write an email
-  description: Your boss asks you to write an email to []. Do it quickly before it
-    is too late.
+  description: Your boss asks you to write an email to a client. Do it quickly before
+    it is too late.
   type: 2
   timeToComplete: 20
   isCompleted: 0

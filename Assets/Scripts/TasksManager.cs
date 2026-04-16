@@ -29,7 +29,8 @@ public class TasksManager : MonoBehaviour
     public UnityEvent<string, int> handleStep = new UnityEvent<string, int>();
     public UnityEvent<string, PlayerTask, int> onChangeStep = new UnityEvent<string, PlayerTask, int>();
 
-    public UnityEvent<int> publishTimer;
+    public UnityEvent<int> publishTimer = new UnityEvent<int>();
+    public UnityEvent<string, int> publishTaskTimer = new UnityEvent<string, int>();
 
     public UnityEvent<string> playerCompleted;
     public UnityEvent<string> playerFailed;
@@ -49,8 +50,12 @@ public class TasksManager : MonoBehaviour
     private bool isPaused = false;
     private int currentPlayers = 0;
 
-    private int gameType = 2;
-    private int timer = 300;
+    // Game Types:
+    // 1: Timer enabled for each task
+    // 2: Do every task before the timer runs out (5 minutes)
+
+    private int gameType = 1;
+    private int timer = 180;
     private GameObject findTutorial;
 
     [Header("Lighting")]
@@ -76,7 +81,7 @@ public class TasksManager : MonoBehaviour
 
         if (publishTimer == null) publishTimer = new UnityEvent<int>();
 
-        findTutorial = GameObject.FindWithTag("Tutorial");
+        findTutorial = GameObject.Find("TutorialMode");
 
         if (!lighting) lighting = GameObject.Find("Lighting");
         if (lighting) particles = lighting.GetComponent<ParticleSystem>();
@@ -125,7 +130,7 @@ public class TasksManager : MonoBehaviour
         for (int i = waitTime; i > 0; i--)
         {
             yield return new WaitUntil(() => !isPaused);
-            Debug.Log("Next task assignment in: " + i + " seconds");
+            Debug.Log("Game ends in: " + i + " seconds");
             publishTimer.Invoke(i);
 
             float elapsed = 0f;
@@ -150,6 +155,9 @@ public class TasksManager : MonoBehaviour
             if (!isPaused)
             {
                 remaining -= Time.deltaTime;
+
+                publishTaskTimer.Invoke(playerId, (int)remaining);
+                Debug.Log(playerId + " got " + (int)remaining + " until the task ends.");
             }
 
             yield return null;
@@ -289,11 +297,14 @@ public class TasksManager : MonoBehaviour
         {
             yield return new WaitUntil(() => currentPlayers > 0);
 
+            if (findTutorial != null)
+            {
+                if (gameStatus == "notready") yield return new WaitUntil(() => gameStatus == "ready");
+            }
+
             while (true)
             {
-
-                if (gameStatus == "notready") yield return new WaitUntil(() => gameStatus == "ready");
-                if (totalRounds <= 0) yield return StartCoroutine(StartTimer()); else yield return StartCoroutine(TimerLoop(waitTime));
+                if (totalRounds <= 0) yield return StartCoroutine(StartTimer()); else yield return StartCoroutine(TimerLoop(timer));
 
                 StartTask();
             }
