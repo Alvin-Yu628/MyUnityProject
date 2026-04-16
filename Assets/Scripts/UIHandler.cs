@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -60,6 +61,8 @@ public class UIHandler : MonoBehaviour
     
     private string[] psKeys = {"Circle", "Triangle", "Square", "Cross"};
     private string[] xboxKeys = { "B", "A", "Y", "X" };
+
+    private Coroutine coroutine;
 
     private bool ContainsAny(string text, string[] values)
     {
@@ -213,7 +216,39 @@ public class UIHandler : MonoBehaviour
 
     void updateTimer(int timer)
     {
-        timerLabel.text = timer.ToString();
+        TimeSpan timeSpan = TimeSpan.FromSeconds(timer);
+
+        timerLabel.text = timeSpan.ToString(@"m\:ss");
+
+        if (timer <= 10)
+        {
+            coroutine ??= StartCoroutine(HighlightRed());
+        } else
+        {
+            if (coroutine != null)
+            {
+                StopCoroutine(coroutine);
+                coroutine = null;
+
+                timerLabel.color = Color.white;
+            }
+        }
+       
+    }
+
+    IEnumerator HighlightRed()
+    {
+        if (timerLabel)
+        {
+            while (true)
+            {
+                timerLabel.color = Color.red;
+                yield return new WaitForSeconds(1);
+                timerLabel.color = Color.white;
+                yield return new WaitForSeconds(1);
+            }
+        }
+
     }
 
     void Start()
