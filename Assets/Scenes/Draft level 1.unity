@@ -9769,13 +9769,13 @@ GameObject:
   m_Component:
   - component: {fileID: 345662482}
   m_Layer: 0
+  m_Name: 
   m_TagString: Tutorial
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!4 &345662482
-  m_Name: TutorialModeOff
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -17958,6 +17958,7 @@ PrefabInstance:
     - target: {fileID: 7227773788566545494, guid: a90472021a3d40842abed7e5f217fb64, type: 3}
       propertyPath: 'texts.Array.data[1]'
       value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 7227773788566545494, guid: a90472021a3d40842abed7e5f217fb64, type: 3}
       propertyPath: 'images.Array.data[0]'
       value: 
@@ -17965,6 +17966,7 @@ PrefabInstance:
     - target: {fileID: 7227773788566545494, guid: a90472021a3d40842abed7e5f217fb64, type: 3}
       propertyPath: 'images.Array.data[1]'
       value: 
+      objectReference: {fileID: 1983645255}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -31595,8 +31597,6 @@ Transform:
   m_PrefabInstance: {fileID: 79659845}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1029907865
-      objectReference: {fileID: 0}
-      objectReference: {fileID: 1983645255}
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -44561,11 +44561,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 39fa81be3de0c9d42b75a0f089556be6, type: 3}
---- !u!1 &1390538885 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6216285334127883572, guid: 8abaf6aa4c0de284fab7fd1ad20af866, type: 3}
-  m_PrefabInstance: {fileID: 1810701339}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1393541020 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3877025530316016204, guid: 38f068d20c4cae84ea6ce0135bff6c3a, type: 3}
@@ -61462,11 +61457,6 @@ Transform:
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: bcf3a97923a2c41439c009383499aee5, type: 3}
   m_PrefabInstance: {fileID: 2096876581}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &2016575355 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5177629328497520271, guid: 8abaf6aa4c0de284fab7fd1ad20af866, type: 3}
-  m_PrefabInstance: {fileID: 1810701339}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2018345819
 PrefabInstance:
