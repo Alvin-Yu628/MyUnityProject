@@ -267,23 +267,25 @@ public class UIHandler : MonoBehaviour
         toggleActive(playerId, "TaskTimer", true);
         updateText(playerId, "TaskTimer", timeSpan.ToString(@"m\:ss"));
 
-        if (timer <= 10)
+        //if (timer <= 10)
+        //{
+        //    if (!plrCoroutines.ContainsKey(playerId)) plrCoroutines[playerId] = StartCoroutine(HighlightRed());
+        //}
+        //else
+        //{
+
+        //}
+
+        if (plrCoroutines.ContainsKey(playerId))
         {
-            if (!plrCoroutines.ContainsKey(playerId)) plrCoroutines[playerId] = StartCoroutine(HighlightRed());
-        }
-        else
-        {
-            if (plrCoroutines.ContainsKey(playerId))
+            if (plrCoroutines[playerId] != null)
             {
-                if (plrCoroutines[playerId] != null)
-                {
-                    StopCoroutine(plrCoroutines[playerId]);
-                }
-
-                plrCoroutines[playerId] = null;
-
-                updateColorText(playerId, "TaskTimer", Color.white);
+                StopCoroutine(plrCoroutines[playerId]);
             }
+
+            plrCoroutines[playerId] = null;
+
+            updateColorText(playerId, "TaskTimer", Color.white);
         }
     }
 

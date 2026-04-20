@@ -76,6 +76,7 @@ public class TaskFail : MonoBehaviour
     {
         yield return new WaitForSeconds(timer);
         fly();
+        tasksManager.finishPunishPlayer.Invoke(gameObject.name);
         //timer = 0;
     }
 }

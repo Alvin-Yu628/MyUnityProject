@@ -10,6 +10,18 @@
   <li>PBR CG Textures - Fabric - Blue Office Carpet Texture (Fabric 0009), by TextureCan https://www.texturecan.com/details/66/#google_vignette</li>
   <li>Free Quick Effects Vol. 1, by Gabriel Aguiar Prod https://assetstore.unity.com/packages/vfx/particles/free-quick-effects-vol-1-304424</li>
   <li>Loading screen animation, by Hajiyev Elnur https://assetstore.unity.com/packages/tools/loading-screen-animation-98505</li>
+  <li>Epic Combat Music - Free, by LogLog Games https://assetstore.unity.com/packages/audio/music/epic-combat-music-pack-free-209305</li>
+  <li>Level 1 music, by Zorrobvulpa https://www.youtube.com/@zorrovulpa</li>
+  <h2><u><b>Sounds taken from Soundly</b></u></h2>
+  <ul>
+    <li>Coffee machine sound</li>
+    <li>Printer sound</li>
+    <li>Walking sound</li>
+    <li>Typing sound</li>
+    <li>Lightning sound</li>
+    <li>Paper sound</li>
+    <li></li>
+  </ul>
 </ul>
 
 
