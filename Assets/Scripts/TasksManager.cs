@@ -259,6 +259,7 @@ public class TasksManager : MonoBehaviour
                 PlayerTask selectedTask = availableTask[i - 1];
                 selectedTask.isCompleted = false;
                 selectedTask.taskSetAt = Time.time;
+                availableTask.Remove(selectedTask);
 
                 if (currentTask.ContainsKey("Player" + i))
                     currentTask["Player" + i] = selectedTask;
@@ -295,6 +296,7 @@ public class TasksManager : MonoBehaviour
             PlayerTask selectedTask = availableTask[i - 1];
             selectedTask.isCompleted = false;
             selectedTask.taskSetAt = Time.time;
+            availableTask.Remove(selectedTask);
 
             if (currentTask.ContainsKey("Player" + i))
             {
@@ -386,6 +388,53 @@ public class TasksManager : MonoBehaviour
         }
     }
 
+    IEnumerator SpawnNewTask(string playerId)
+    {
+        PlayerTask task;
+        do
+        {
+            task = Instantiate(tasks.GetRandomTask());
+            if (availableTask.Contains(currentTask[playerId]))
+            {
+                Debug.Log(currentTask[playerId] + " is still available, skipping");
+            }
+            yield return null;
+        } while (availableTask.Contains(currentTask[playerId]));
+
+        availableTask.Add(task);
+
+
+        if (currentTask.ContainsKey(playerId))
+        {
+            var cTask = currentTask[playerId];
+            currentTask[playerId].isCompleted = true;
+            onTaskCompleted.Invoke(playerId, currentTask[playerId]);
+            currentTask.Remove(playerId);
+        }
+
+        PlayerTask selectedTask = availableTask[0];
+        selectedTask.isCompleted = false;
+        selectedTask.taskSetAt = Time.time;
+        availableTask.Remove(selectedTask);
+
+        currentTask[playerId] = selectedTask;
+
+        onTaskAssigned.Invoke(playerId, selectedTask);
+        Debug.Log(playerId + " is assigned to do " + selectedTask.description);
+
+
+        if (playerCRtimer.ContainsKey(playerId))
+        {
+            StopCoroutine(playerCRtimer[playerId]);
+        }
+
+        Coroutine newCoroutine = StartCoroutine(TaskTimeout(playerId, selectedTask));
+        playerCRtimer[playerId] = newCoroutine;
+
+        Debug.Log("Started timer");
+
+    }
+
     void Start()
     {
         gameStatus = "notready";
@@ -407,31 +456,8 @@ public class TasksManager : MonoBehaviour
 
         playerCompleted.AddListener((playerId) =>
         {
-            if (currentTask.ContainsKey(playerId))
-            {
-                var cTask = currentTask[playerId];
-                currentTask[playerId].isCompleted = true;
-                onTaskCompleted.Invoke(playerId, currentTask[playerId]);
-                currentTask.Remove(playerId);
-            }
+           StartCoroutine(SpawnNewTask(playerId));
 
-            PlayerTask selectedTask = Instantiate(tasks.GetRandomTask());
-            selectedTask.isCompleted = false;
-            selectedTask.taskSetAt = Time.time;
-
-            currentTask[playerId] = selectedTask;
-
-            onTaskAssigned.Invoke(playerId, selectedTask);
-            Debug.Log(playerId + " is assigned to do " + selectedTask.description);
-
-            if (playerCRtimer.ContainsKey(playerId)) {
-                StopCoroutine(playerCRtimer[playerId]);
-            }
-            
-            Coroutine newCoroutine = StartCoroutine(TaskTimeout(playerId, selectedTask));
-            playerCRtimer[playerId] = newCoroutine;
-
-            Debug.Log("Started timer");
         });
 
         playerFailed.AddListener((playerId) =>

@@ -105,6 +105,8 @@ public class TaskInProgress : MonoBehaviour
                 stepStore[playerId] = step;
             }
 
+            Debug.Log(stepStore[playerId]);
+
             if (ShowWhenStep.Contains(stepStore[playerId]))
             {
                 if (onlyShowWhen.Contains(task.type))
