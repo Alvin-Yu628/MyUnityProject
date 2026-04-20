@@ -74,6 +74,8 @@ public class SubTasks : MonoBehaviour
     private TasksManager tasksManager;
     private PlayerTask[] currentTask;
 
+    private Animator animator;
+
     private List<GameObject> UIAnchors = new List<GameObject>();
 
     private List<GameObject> papers = new List<GameObject>();
@@ -122,6 +124,8 @@ public class SubTasks : MonoBehaviour
         if (tasksManager == null) tasksManager = GameObject.Find("GameManager").GetComponent<TasksManager>();
         if (plrManagement == null) plrManagement = GameObject.Find("Player input manager").GetComponent<Playermangement>();
         if (patternWorker == null) patternWorker = GameObject.Find("GameManager").GetComponent<PatternWorker>();
+
+        animator = GetComponent<Animator>();
 
         foreach (var item in GameObject.FindGameObjectsWithTag("UIAnchor"))
         {
@@ -270,6 +274,9 @@ public class SubTasks : MonoBehaviour
             Debug.LogWarning("Wrong Input pattern");
             tasksManager.playerFailed.Invoke(gameObject.name);
         }
+
+        animator.SetBool("OnComputer", false);
+
         uiHandler.fireEvent.Invoke(false, "");
         Computer_On = true;
         computer_task = false;
@@ -372,14 +379,25 @@ public class SubTasks : MonoBehaviour
             clone.transform.Rotate(-90,0,0);
             holding = true;
             mug_task = true;
-      
+
+            currentStep = 2;
+
+            animator.SetBool("OnComputer", false);
+            animator.SetBool("HoldingPhone", false);
+            animator.SetBool("HoldingItem", true);
         }
         if (B_paper && print_Key && holding == false && mug == false)
         {
             clone = Instantiate(blank_paper, P_mug.position, P_mug.rotation, player);
             holding = true;
             paper_task = true;
-  
+
+            currentStep = 1;
+
+            animator.SetBool("OnComputer", false);
+            animator.SetBool("HoldingPhone", false);
+            animator.SetBool("HoldingItem", true);
+
             for (int i = 0; i < papers.Count; i++)
             {
                 var obj = papers[i];
@@ -411,6 +429,11 @@ public class SubTasks : MonoBehaviour
             {
                 Computer_On = false;
                 StartPatternMatch();
+
+                animator.SetBool("OnComputer", true);
+                animator.SetBool("HoldingPhone", false);
+                animator.SetBool("HoldingItem", false);
+
                 return;
             }
 
@@ -425,13 +448,17 @@ public class SubTasks : MonoBehaviour
             holding = true;
 
             if (holding) CallObject.Invoke("UIAnchorPhone", true, "");
+
+            animator.SetBool("HoldingPhone", true);
+            animator.SetBool("OnComputer", false);
+            animator.SetBool("HoldingItem", false);
+
             clone.name = "phone_clone";
             phonebox.SetActive(false);
             StartCoroutine(On_Thephonne());
             phone_task = false;
         }
         
-
         if (coffee_task && coffeemachine.activeSelf && !printingdone && mug_task) //Destroys mug clone and starts timer for coffee to be made
         {
             Debug.Log(clone);
@@ -449,9 +476,13 @@ public class SubTasks : MonoBehaviour
             clone.name = "coffee_clone";
             coffee_task = false;
 
-            if (!coffee_task) CallObject.Invoke("UIAnchorCoffee", true, "");
-
             coffeemade = true;
+
+            tasksManager.handleToggleUI.Invoke("UIAnchorCoffee", false);
+
+            animator.SetBool("OnComputer", false);
+            animator.SetBool("HoldingPhone", false);
+            animator.SetBool("HoldingItem", true);
         }
         if (print_task && print_Key && printmachine.activeSelf && !coffeemade && paper_task) //printer task
         {
@@ -462,6 +493,8 @@ public class SubTasks : MonoBehaviour
             clone.name = "paper_clone";
             print_task = false;
             printingdone = true;
+
+            animator.SetBool("HoldingItem", false);
         }
 
         tasksManager.handleStep.Invoke(gameObject.name, currentStep);
@@ -507,6 +540,8 @@ public class SubTasks : MonoBehaviour
             holding = false;
             phonebox.SetActive(true);
 
+            animator.SetBool("HoldingPhone", false);
+
             var playerName = gameObject.name;
             if (checksumPlayer(playerName, TaskType.AnswerPhone) == true)
             {
@@ -523,7 +558,9 @@ public class SubTasks : MonoBehaviour
             coffeetaskdone = true;
 
             findAndDestroy("coffee_clone");
-            
+
+            animator.SetBool("HoldingItem", false);
+
             holding = false;
             if (coffeemachine == null) //if script can't find coffeemachine or if it is null then
             {
@@ -559,6 +596,8 @@ public class SubTasks : MonoBehaviour
             holding = false;
             printmachine.SetActive(true);
             Computer.SetActive(true);
+
+            animator.SetBool("HoldingItem", false);
 
             var playerName = gameObject.name;
             if (checksumPlayer(playerName, TaskType.BringPaper) == true)

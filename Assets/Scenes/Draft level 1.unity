@@ -11673,10 +11673,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 14bcfef6856ad5143a6288bab52dd779, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 879489734}
+    m_AddedGameObjects: []
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 14bcfef6856ad5143a6288bab52dd779, type: 3}
       insertIndex: -1
@@ -27618,7 +27615,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1839892759}
+    m_TransformParent: {fileID: 940320504}
     m_Modifications:
     - target: {fileID: 2434845930603277613, guid: acd7d42e7d237764598d566a17238429, type: 3}
       propertyPath: m_IsActive
@@ -27640,6 +27637,14 @@ PrefabInstance:
       propertyPath: 'onlyShowWhen.Array.data[0]'
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4651308875404451113, guid: acd7d42e7d237764598d566a17238429, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5302899598502121068, guid: acd7d42e7d237764598d566a17238429, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5498951842261919160, guid: acd7d42e7d237764598d566a17238429, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -27650,43 +27655,43 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8176619626952969976, guid: acd7d42e7d237764598d566a17238429, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.6666662
+      value: 49.999985
       objectReference: {fileID: 0}
     - target: {fileID: 8176619626952969976, guid: acd7d42e7d237764598d566a17238429, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.6666667
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 8176619626952969976, guid: acd7d42e7d237764598d566a17238429, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.6666669
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 8176619626952969976, guid: acd7d42e7d237764598d566a17238429, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.00354
+      value: 14.896531
       objectReference: {fileID: 0}
     - target: {fileID: 8176619626952969976, guid: acd7d42e7d237764598d566a17238429, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.00321
+      value: 3.8449903
       objectReference: {fileID: 0}
     - target: {fileID: 8176619626952969976, guid: acd7d42e7d237764598d566a17238429, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.02202
+      value: 8.3938
       objectReference: {fileID: 0}
     - target: {fileID: 8176619626952969976, guid: acd7d42e7d237764598d566a17238429, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: 0.49999997
       objectReference: {fileID: 0}
     - target: {fileID: 8176619626952969976, guid: acd7d42e7d237764598d566a17238429, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0
+      value: -0.50000006
       objectReference: {fileID: 0}
     - target: {fileID: 8176619626952969976, guid: acd7d42e7d237764598d566a17238429, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.00017443298
+      value: -0.49999997
       objectReference: {fileID: 0}
     - target: {fileID: 8176619626952969976, guid: acd7d42e7d237764598d566a17238429, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -1
+      value: -0.50000006
       objectReference: {fileID: 0}
     - target: {fileID: 8176619626952969976, guid: acd7d42e7d237764598d566a17238429, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -29533,6 +29538,7 @@ Transform:
   - {fileID: 1659843694}
   - {fileID: 1201064169}
   - {fileID: 1661726709}
+  - {fileID: 879489734}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &944295901

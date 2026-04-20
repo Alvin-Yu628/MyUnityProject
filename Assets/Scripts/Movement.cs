@@ -7,6 +7,7 @@ using UnityEngine.InputSystem;
 public class Movement : MonoBehaviour
 {
     public UnityEvent onTogglePse;
+    public UnityEvent<string, bool> callAnimation = new UnityEvent<string, bool>();
 
     public Rigidbody body;
     public InputActionReference move;
@@ -37,6 +38,13 @@ public class Movement : MonoBehaviour
         pushing.beingPushed.AddListener((v) =>
         {
             StartCoroutine(pushed());
+        });
+
+        callAnimation.AddListener((animationName, enable) =>
+        {
+            if (animationName != null && enable != null) return;
+
+            controller.SetBool(animationName, enable);
         });
     }
 

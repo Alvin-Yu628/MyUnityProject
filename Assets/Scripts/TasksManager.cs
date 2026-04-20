@@ -27,7 +27,10 @@ public class TasksManager : MonoBehaviour
     public UnityEvent<string, PlayerTask> onTaskFailed;
 
     public UnityEvent<string, int> handleStep = new UnityEvent<string, int>();
+    public UnityEvent<string, bool> handleToggleUI = new UnityEvent<string, bool>();
+
     public UnityEvent<string, PlayerTask, int> onChangeStep = new UnityEvent<string, PlayerTask, int>();
+    public UnityEvent<string, bool> toggleUI = new UnityEvent<string, bool>();
 
     public UnityEvent<int> publishTimer = new UnityEvent<int>();
     public UnityEvent<string, int> publishTaskTimer = new UnityEvent<string, int>();
@@ -52,7 +55,7 @@ public class TasksManager : MonoBehaviour
 
     // Game Types:
     // 1: Timer enabled for each task
-    // 2: Do every task before the timer runs out (5 minutes)
+    // 2: Do as much tasks as possible before the timer runs out (5 minutes)
 
     private int gameType = 1;
     private int timer = 180;
@@ -66,6 +69,7 @@ public class TasksManager : MonoBehaviour
     private Thread thread;
 
     List<PlayerTask> availableTask = new List<PlayerTask>();
+    Dictionary<string, Coroutine> playerCRtimer = new Dictionary<string, Coroutine>();
 
 
     //Unity Default Event Functions
@@ -100,6 +104,11 @@ public class TasksManager : MonoBehaviour
         handleStep.AddListener((playerId, step) =>
         {
             onChangeStep.Invoke(playerId, (currentTask.ContainsKey(playerId) ? currentTask[playerId] : null), step);
+        });
+
+        handleToggleUI.AddListener((name, enable) =>
+        {
+            toggleUI.Invoke(name, enable);
         });
     }
 
@@ -144,6 +153,8 @@ public class TasksManager : MonoBehaviour
                 yield return null;
             }
         }
+
+        points.announceWinner();
     }
 
     IEnumerator TaskTimeout(string playerId, PlayerTask task)
@@ -169,11 +180,13 @@ public class TasksManager : MonoBehaviour
 
             if (!cTask.isCompleted && ReferenceEquals(cTask, task))
             {
-                onTaskFailed.Invoke(playerId, task);
+                playerFailed.Invoke(playerId);
                 currentTask.Remove(playerId);
                 Debug.Log(playerId + " has not completed the task: " + task.description);
             }
         }
+
+        playerCRtimer.Remove(playerId);
     }
 
     void StartTask()
@@ -210,7 +223,8 @@ public class TasksManager : MonoBehaviour
                 onTaskAssigned.Invoke("Player" + i, selectedTask);
                 Debug.Log("Player" + i + " is assigned to do " + selectedTask.description);
 
-                StartCoroutine(TaskTimeout("Player" + i, selectedTask));
+                Coroutine newCoroutine = StartCoroutine(TaskTimeout("Player" + i, selectedTask));
+                playerCRtimer["Player" + i] = newCoroutine;
             }
         } else
         {
@@ -251,7 +265,8 @@ public class TasksManager : MonoBehaviour
                 onTaskAssigned.Invoke("Player" + i, selectedTask);
                 Debug.Log("Player" + i + " is assigned to do " + selectedTask.description);
 
-                StartCoroutine(TaskTimeout("Player" + i, selectedTask));
+                Coroutine newCoroutine = StartCoroutine(TaskTimeout("Player"+i, selectedTask));
+                playerCRtimer["Player" + i] = newCoroutine;
             }
         }
 
@@ -337,8 +352,6 @@ public class TasksManager : MonoBehaviour
             //        }
             //    }
             //}
-
-            points.announceWinner();
         }
     }
 
@@ -398,24 +411,19 @@ public class TasksManager : MonoBehaviour
                 currentTask.Remove(playerId);
             }
 
-            if (gameType == 2)
-            {
-                PlayerTask selectedTask = Instantiate(tasks.GetRandomTask());
-                selectedTask.isCompleted = false;
-                selectedTask.taskSetAt = Time.time;
+            PlayerTask selectedTask = Instantiate(tasks.GetRandomTask());
+            selectedTask.isCompleted = false;
+            selectedTask.taskSetAt = Time.time;
 
-                if (currentTask.ContainsKey(playerId))
-                {
-                    currentTask[playerId] = selectedTask;
-                }
-                else
-                {
-                    currentTask.Add(playerId, selectedTask);
-                }
+            currentTask[playerId] = selectedTask;
 
-                onTaskAssigned.Invoke(playerId, selectedTask);
-                Debug.Log(playerId + " is assigned to do " + selectedTask.description);
-            }
+            onTaskAssigned.Invoke(playerId, selectedTask);
+            Debug.Log(playerId + " is assigned to do " + selectedTask.description);
+
+            Coroutine newCoroutine = StartCoroutine(TaskTimeout(playerId, selectedTask));
+            playerCRtimer[playerId] = newCoroutine;
+
+            Debug.Log("Started timer");
         });
 
         playerFailed.AddListener((playerId) =>

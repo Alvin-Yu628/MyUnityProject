@@ -275,7 +275,11 @@ public class UIHandler : MonoBehaviour
         {
             if (plrCoroutines.ContainsKey(playerId))
             {
-                StopCoroutine(plrCoroutines[playerId]);
+                if (plrCoroutines[playerId] != null)
+                {
+                    StopCoroutine(plrCoroutines[playerId]);
+                }
+
                 plrCoroutines[playerId] = null;
 
                 updateColorText(playerId, "TaskTimer", Color.white);

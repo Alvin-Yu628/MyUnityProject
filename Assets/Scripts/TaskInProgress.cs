@@ -54,6 +54,25 @@ public class TaskInProgress : MonoBehaviour
         if (tasksManager == null) tasksManager = bgComponents.transform.Find("GameManager").gameObject.GetComponent<TasksManager>();
         if (plrManagement == null) plrManagement = bgComponents.transform.Find("Player input manager").gameObject.GetComponent<Playermangement>();
 
+        tasksManager.toggleUI.AddListener((name, enable) =>
+        {
+            if (transform.parent.name == name)
+            {
+                foreach (RectTransform rt in transform)
+                {
+                    if (rt.name == "PlayerName")
+                    {
+                        var text = rt.GetComponent<TextMeshProUGUI>();
+                        rt.gameObject.SetActive(enable);
+                    }
+                    else if (rt.name == "Arrow")
+                    {
+                        rt.gameObject.SetActive(enable);
+                    }
+                }
+            }
+        });
+
         plrManagement.playerJoin.AddListener((player) =>
         {
             AddPlayer(player);
@@ -61,6 +80,7 @@ public class TaskInProgress : MonoBehaviour
 
         tasksManager.onChangeStep.AddListener((playerId, task, step) =>
         {
+
             var Exists = stepStore.ContainsKey(playerId);
             
             if (Exists)
@@ -133,8 +153,6 @@ public class TaskInProgress : MonoBehaviour
 
         tasksManager.onTaskCompleted.AddListener((playerId, task) =>
         {
-            stepStore[playerId] = 1;
-
             if (onlyShowWhen.Contains(task.type))
             {
                 foreach (RectTransform rt in rectTransforms)
@@ -173,7 +191,10 @@ public class TaskInProgress : MonoBehaviour
             {
                 Debug.Log(transform.parent.name);
                 transform.Find(objectName.name).gameObject.SetActive(true);
-                StartCoroutine(StartCount());
+                if (transform.Find(objectName.name).gameObject.activeSelf)
+                {
+                    StartCoroutine(StartCount());
+                }
             }
         });
     }
