@@ -21,6 +21,8 @@ public class TasksManager : MonoBehaviour
     private int startcooldown = 10;
     private int waitTime = 20;
 
+
+    public UnityEvent<string> finishPunishPlayer = new UnityEvent<string>();
     public UnityEvent readyPlayers = new UnityEvent();
     public UnityEvent<string, PlayerTask> onTaskAssigned;
     public UnityEvent<string, PlayerTask> onTaskCompleted;
@@ -110,6 +112,11 @@ public class TasksManager : MonoBehaviour
         {
             toggleUI.Invoke(name, enable);
         });
+
+        finishPunishPlayer.AddListener((playerName) =>
+        {
+            StartCoroutine(SpawnNewTask(playerName));
+        });
     }
 
     // Enumerators
@@ -185,7 +192,6 @@ public class TasksManager : MonoBehaviour
             if (!cTask.isCompleted && ReferenceEquals(cTask, task))
             {
                 playerFailed.Invoke(playerId);
-                currentTask.Remove(playerId);
                 Debug.Log(playerId + " has not completed the task: " + task.description);
             }
         }
@@ -261,12 +267,8 @@ public class TasksManager : MonoBehaviour
                 selectedTask.taskSetAt = Time.time;
                 availableTask.Remove(selectedTask);
 
-                if (currentTask.ContainsKey("Player" + i))
-                    currentTask["Player" + i] = selectedTask;
-                else
-                    currentTask.Add("Player" + i, selectedTask);
+                currentTask["Player" + i] = selectedTask;
                 
-
                 onTaskAssigned.Invoke("Player" + i, selectedTask);
                 Debug.Log("Player" + i + " is assigned to do " + selectedTask.description);
 
@@ -390,26 +392,24 @@ public class TasksManager : MonoBehaviour
 
     IEnumerator SpawnNewTask(string playerId)
     {
-        PlayerTask task;
+        PlayerTask incomingTask;
+
         do
         {
-            task = Instantiate(tasks.GetRandomTask());
-            if (availableTask.Contains(currentTask[playerId]))
-            {
-                Debug.Log(currentTask[playerId] + " is still available, skipping");
-            }
+            incomingTask = Instantiate(tasks.GetRandomTask());
             yield return null;
         } while (availableTask.Contains(currentTask[playerId]));
 
-        availableTask.Add(task);
-
+        availableTask.Add(incomingTask);
 
         if (currentTask.ContainsKey(playerId))
         {
             var cTask = currentTask[playerId];
-            currentTask[playerId].isCompleted = true;
-            onTaskCompleted.Invoke(playerId, currentTask[playerId]);
-            currentTask.Remove(playerId);
+           if (cTask.isCompleted)
+            {
+                onTaskCompleted.Invoke(playerId, currentTask[playerId]);
+                currentTask.Remove(playerId);
+            }
         }
 
         PlayerTask selectedTask = availableTask[0];
@@ -456,8 +456,12 @@ public class TasksManager : MonoBehaviour
 
         playerCompleted.AddListener((playerId) =>
         {
-           StartCoroutine(SpawnNewTask(playerId));
+            if (currentTask.ContainsKey(playerId))
+            {
+                currentTask[playerId].isCompleted = true;
+            }
 
+            StartCoroutine(SpawnNewTask(playerId));
         });
 
         playerFailed.AddListener((playerId) =>
