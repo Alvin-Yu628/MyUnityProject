@@ -113,5 +113,6 @@ AssetOrigin:
   packageName: 'Ultimate Interior Package: Funiture, Household Items, Foods - Low
     Poly Assets'
   packageVersion: 1.0
-  assetPath: Assets/Fries and Seagull/Ultimate Interior Pack/Models/Chair 6.fbx
+  assetPath: Assets/Vendoring/Fries and Seagull/Ultimate Interior Pack/Models/Chair
+    6.fbx
   uploadId: 751214
