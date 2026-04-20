@@ -476,7 +476,7 @@ public class SubTasks : MonoBehaviour
             clone.transform.Rotate(-90, 0, 0);
             clone.name = "coffee_clone";
             coffee_task = false;
-
+            coffeeTime = false;
             coffeemade = true;
 
             tasksManager.handleToggleUI.Invoke("UIAnchorCoffee", false);
