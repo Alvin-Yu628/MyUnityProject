@@ -392,7 +392,7 @@ public class SubTasks : MonoBehaviour
             holding = true;
             paper_task = true;
 
-            currentStep = 1;
+            currentStep = 3;
 
             animator.SetBool("OnComputer", false);
             animator.SetBool("HoldingPhone", false);
@@ -440,6 +440,7 @@ public class SubTasks : MonoBehaviour
             print_Key = true;
             Computer_On = false;
             Computer.SetActive(false);
+            currentStep = 2;
         }
         if (phone_task && holding == false) //phone
         {
@@ -475,7 +476,7 @@ public class SubTasks : MonoBehaviour
             clone.transform.Rotate(-90, 0, 0);
             clone.name = "coffee_clone";
             coffee_task = false;
-
+            coffeeTime = false;
             coffeemade = true;
 
             tasksManager.handleToggleUI.Invoke("UIAnchorCoffee", false);
