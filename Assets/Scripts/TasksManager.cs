@@ -159,19 +159,23 @@ public class TasksManager : MonoBehaviour
 
     IEnumerator TaskTimeout(string playerId, PlayerTask task)
     {
-        float remaining = task.timeToComplete;
+        int remaining = task.timeToComplete;
 
-        while (remaining > 0f)
+        for (int i = remaining;  i > 0; i--)
         {
-            if (!isPaused)
+            publishTaskTimer.Invoke(playerId, (int)i);
+            Debug.Log(playerId + " got " + (int)i + " until the task ends.");
+
+            float elapsed = 0f;
+            while (elapsed < 1f)
             {
-                remaining -= Time.deltaTime;
+                if (!isPaused)
+                {
+                    elapsed += Time.deltaTime;
+                }
 
-                publishTaskTimer.Invoke(playerId, (int)remaining);
-                Debug.Log(playerId + " got " + (int)remaining + " until the task ends.");
+                yield return null;
             }
-
-            yield return null;
         }
 
         if (currentTask.ContainsKey(playerId))
@@ -420,6 +424,10 @@ public class TasksManager : MonoBehaviour
             onTaskAssigned.Invoke(playerId, selectedTask);
             Debug.Log(playerId + " is assigned to do " + selectedTask.description);
 
+            if (playerCRtimer.ContainsKey(playerId)) {
+                StopCoroutine(playerCRtimer[playerId]);
+            }
+            
             Coroutine newCoroutine = StartCoroutine(TaskTimeout(playerId, selectedTask));
             playerCRtimer[playerId] = newCoroutine;
 

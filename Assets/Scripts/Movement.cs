@@ -91,7 +91,8 @@ public class Movement : MonoBehaviour
         var walkBlend = moving * Time.deltaTime * speed;
         body.AddForce(walkBlend, ForceMode.Impulse);
 
-        float target = walkBlend.magnitude != 0 ? 1f : 0f;
+        Vector3 velo = body.linearVelocity;
+        float target = velo.magnitude >= 0.1f ? 1f : 0f;
 
         smooth = Mathf.MoveTowards(smooth, target, 6f * Time.deltaTime);
         controller.SetFloat("Blend", smooth);
