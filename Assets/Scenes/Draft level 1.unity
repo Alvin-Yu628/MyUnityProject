@@ -35929,7 +35929,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1088196443}
   m_Layer: 0
-  m_Name: room
+  m_Name: Room
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
