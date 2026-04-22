@@ -11132,6 +11132,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: bcf3a97923a2c41439c009383499aee5, type: 3}
   m_PrefabInstance: {fileID: 1296248602}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &318949089 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1414390478768204804, guid: 8abaf6aa4c0de284fab7fd1ad20af866, type: 3}
+  m_PrefabInstance: {fileID: 1810701339}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &328980994 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5850258406450511349, guid: 890b2d84f8dc79242958089d53d13f9c, type: 3}
@@ -19752,7 +19757,7 @@ PrefabInstance:
     - target: {fileID: 7227773788566545494, guid: a90472021a3d40842abed7e5f217fb64, type: 3}
       propertyPath: 'texts.Array.data[1]'
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 318949089}
     - target: {fileID: 7227773788566545494, guid: a90472021a3d40842abed7e5f217fb64, type: 3}
       propertyPath: 'images.Array.data[0]'
       value: 
@@ -22063,6 +22068,10 @@ PrefabInstance:
       propertyPath: plrManagement
       value: 
       objectReference: {fileID: 55790492}
+    - target: {fileID: 3120976897892919732, guid: bcfaa1c4b5b46ac42b4ef06bd65016ac, type: 3}
+      propertyPath: playerInputManager
+      value: 
+      objectReference: {fileID: 568595118}
     - target: {fileID: 3120976897892919732, guid: bcfaa1c4b5b46ac42b4ef06bd65016ac, type: 3}
       propertyPath: onTaskFailed.m_PersistentCalls.m_Calls.Array.size
       value: 1

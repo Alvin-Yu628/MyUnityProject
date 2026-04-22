@@ -238,18 +238,8 @@ public class TasksManager : MonoBehaviour
             }
         } else
         {
-            for (int i = 1; i <= currentPlayers; i++)
-            {
-                PlayerTask task;
-                do
-                {
-                    task = Instantiate(tasks.GetRandomTask());
-                } while (availableTask.Contains(task));
-
-                availableTask.Add(task);
-            }
   
-            for (int i = 1; i <= currentPlayers; i++)
+            for (int i = 1; i <= playerInputManager.playerCount; i++)
             {
                 //if (currentTask.ContainsKey("Player" + i))
                 //{
@@ -262,7 +252,17 @@ public class TasksManager : MonoBehaviour
                 //    }
                 //}
 
-                PlayerTask selectedTask = availableTask[i - 1];
+                PlayerTask task;
+                do
+                {
+                    task = Instantiate(tasks.GetRandomTask());
+                } while (availableTask.Contains(task));
+
+                availableTask.Add(task);
+                
+                Debug.Log(availableTask.Count);
+
+                PlayerTask selectedTask = availableTask[0];
                 selectedTask.isCompleted = false;
                 selectedTask.taskSetAt = Time.time;
                 availableTask.Remove(selectedTask);
