@@ -367,7 +367,8 @@ PrefabInstance:
       propertyPath: m_Name
       value: Tpose
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5866666021909216657, guid: 28f2e4a5ee858ac4eb346ddd1e0b576a, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -399,15 +400,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 28f2e4a5ee858ac4eb346ddd1e0b576a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -7.1436954
+      value: -10.331149
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 28f2e4a5ee858ac4eb346ddd1e0b576a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.000099778175
+      value: 0.00010204315
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 28f2e4a5ee858ac4eb346ddd1e0b576a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -4.954589
+      value: 0.6232519
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 28f2e4a5ee858ac4eb346ddd1e0b576a, type: 3}
       propertyPath: m_LocalRotation.w
@@ -567,6 +568,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   onTogglePse:
+    m_PersistentCalls:
+      m_Calls: []
+  callAnimation:
     m_PersistentCalls:
       m_Calls: []
   body: {fileID: 580776895142773044}

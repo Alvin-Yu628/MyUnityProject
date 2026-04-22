@@ -23,7 +23,7 @@ public class Pushing : MonoBehaviour
     private GameObject? dropped_tool = null;
     private GameObject heldItem;
 
-    private string[] ignoreList = { "Holding Hand", "UIAnchor", "Cube.001", "Root_M" };
+    private string[] ignoreList = { "Holding Hand", "UIAnchor", "Tpose", "Root_M" };
 
     [SerializeField] private Transform HoldingHand;
     private static float pickUpRange = 10.0f;
