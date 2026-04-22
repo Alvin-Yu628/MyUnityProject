@@ -21,6 +21,8 @@ public class Movement : MonoBehaviour
     [SerializeField] private Animator controller;
     [SerializeField] private Pushing pushing;
     private bool isPushed = false;
+    private float turn_speed = 720f;
+    private Vector3 moving;
 
     //private bool isGrounded = false;
     //[SerializeField] private LayerMask groundLayer;
@@ -68,12 +70,21 @@ public class Movement : MonoBehaviour
     public void OnMove(InputAction.CallbackContext ctx)
     {
         inputVector = ctx.ReadValue<Vector2>();
-    } 
+    }
+
+    void FixedUpdate()
+    {
+        if (moving.magnitude >= 0.1f)
+        {
+            Quaternion targetRotate = Quaternion.LookRotation(moving);
+            body.MoveRotation(Quaternion.Slerp(body.rotation, targetRotate, Time.fixedDeltaTime * turn_speed));
+        }
+    }
 
     void Update()
     {
         //Vector2 moveintput = move.action.ReadValue<Vector2>();
-        Vector3 moving = new Vector3(inputVector.x , 0, inputVector.y);
+        moving = new Vector3(inputVector.x , 0, inputVector.y);
         moving.Normalize();
     
 
@@ -86,6 +97,8 @@ public class Movement : MonoBehaviour
         {
             controller.SetBool("Walk", false); //otherwise false
             controller.SetBool("Idle", true);
+
+            body.linearVelocity = new Vector3(0, body.linearVelocity.y, 0);
         }
 
         var walkBlend = moving * Time.deltaTime * speed;
@@ -96,12 +109,12 @@ public class Movement : MonoBehaviour
         smooth = Mathf.MoveTowards(smooth, target, 6f * Time.deltaTime);
         controller.SetFloat("Blend", smooth);
 
-        if (moving != Vector3.zero)
+        if (moving.magnitude >= 0.1f)
         {
             body.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ;
             //moving.z = -moving.z;
             Quaternion lookAt = Quaternion.LookRotation(moving, Vector3.up);
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, lookAt, Time.deltaTime * 400f);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, lookAt, Time.deltaTime * turn_speed);
         } else
         {
             body.constraints = RigidbodyConstraints.FreezeRotation;
