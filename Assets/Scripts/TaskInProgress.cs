@@ -172,6 +172,26 @@ public class TaskInProgress : MonoBehaviour
                 }
             }
         });
+
+        tasksManager.onTaskFailed.AddListener((playerId, task) =>
+        {
+            if (onlyShowWhen.Contains(task.type))
+            {
+                foreach (RectTransform rt in rectTransforms)
+                {
+                    if (rt.name == "PlayerName")
+                    {
+                        var text = rt.GetComponent<TextMeshProUGUI>();
+                        text.text = "";
+                        rt.gameObject.SetActive(false);
+                    }
+                    else if (rt.name == "Arrow")
+                    {
+                        rt.gameObject.SetActive(false);
+                    }
+                }
+            }
+        });
     }
 
     void Start()

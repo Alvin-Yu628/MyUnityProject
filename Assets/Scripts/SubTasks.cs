@@ -179,20 +179,55 @@ public class SubTasks : MonoBehaviour
             }
         });
 
+        pushing.beingPushed.AddListener((position) =>
+        {
+            if (clone) clone = null;
+            holding = false;
+
+            animator.SetBool("OnComputer", false);
+            animator.SetBool("HoldingPhone", false);
+            animator.SetBool("HoldingItem", false);
+        });
+
         pushing.onPickUp.AddListener((playerName, tool) =>
         {
+            Debug.Log(playerName);
+            Debug.Log(tool);
+
             if (playerName == gameObject.name)
             {
                 Transform find = transform.Find(tool);
+
+                Debug.LogWarning(find);
 
                 if (find != null)
                 {
                     if (find.CompareTag("Coffee"))
                     {
                         coffeemade = true;
+                        holding = true;
+                        clone = find.gameObject;
+
+                        animator.SetBool("HoldingItem", true);
                     } else if (find.CompareTag("Paper"))
                     {
                         printingdone = true;
+                        holding = true;
+                        clone = find.gameObject;
+
+                        animator.SetBool("HoldingItem", true);
+                    } else if (find.CompareTag("Coffee Empty"))
+                    {
+                        holding = true;
+                        clone = find.gameObject;
+
+                        animator.SetBool("HoldingItem", true);
+                    } else if (find.name == "Printed_Paper_Stack")
+                    {
+                        holding = true;
+                        clone = find.gameObject;
+
+                        animator.SetBool("HoldingItem", true);
                     }
                 }
             }
@@ -473,7 +508,7 @@ public class SubTasks : MonoBehaviour
             phone_task = false;
         }
         
-        if (coffee_task && coffeemachine.activeSelf && !printingdone && mug_task) //Destroys mug clone and starts timer for coffee to be made
+        if (coffee_task && coffeemachine.activeSelf && !printingdone && mug_task && holding) //Destroys mug clone and starts timer for coffee to be made
         {
             Debug.Log(clone);
             Debug.Log("value true");
@@ -482,7 +517,7 @@ public class SubTasks : MonoBehaviour
             if (!mug_task) CallObject.Invoke("UIAnchorMug", true, "");
             StartCoroutine(On_Coffee());
         }
-        if (coffee_task && coffeemachine.activeSelf && !printingdone && coffeeTime) //Picks up made coffee when coffeeTime returns true and player interacts
+        if (coffee_task && coffeemachine.activeSelf && !printingdone && coffeeTime && holding) //Picks up made coffee when coffeeTime returns true and player interacts
         {
             //coffeemachine.SetActive(false);
             clone = Instantiate(coffee, P_mug.position, P_mug.rotation, player);
@@ -498,7 +533,7 @@ public class SubTasks : MonoBehaviour
             animator.SetBool("HoldingPhone", false);
             animator.SetBool("HoldingItem", true);
         }
-        if (print_task && print_Key && printmachine.activeSelf && !coffeemade && paper_task) //printer task
+        if (print_task && print_Key && printmachine.activeSelf && !coffeemade && paper_task && holding) //printer task
         {
             Debug.Log("value true");
             //printmachine.SetActive(false);
