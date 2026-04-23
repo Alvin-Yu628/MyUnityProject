@@ -69,11 +69,9 @@ public class UIHandler : MonoBehaviour
 
     private bool ContainsAny(string text, string[] values)
     {
-        StringComparison compare = StringComparison.OrdinalIgnoreCase;
-
         foreach (string value in values)
         {
-            if (!string.IsNullOrEmpty(value) && text.IndexOf(value, compare) >= 0) return true;
+            if (value == text) return true;
         }
 
         return false;
@@ -327,7 +325,7 @@ public class UIHandler : MonoBehaviour
                 }
             }
 
-                uiAnchor.setKey.Invoke(active, text);
+             uiAnchor.setKey.Invoke(active, text);
         });
 
         points.updateHealth.AddListener(setHPImage);
