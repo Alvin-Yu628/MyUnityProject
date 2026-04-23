@@ -9,6 +9,9 @@ public class Movement : MonoBehaviour
     public UnityEvent onTogglePse;
     public UnityEvent<string, bool> callAnimation = new UnityEvent<string, bool>();
 
+    public UnityEvent startsWalking = new UnityEvent();
+    public UnityEvent stopsWalking = new UnityEvent();
+
     public Rigidbody body;
     public InputActionReference move;
     [SerializeField] private PlayerInput Input;
@@ -92,6 +95,8 @@ public class Movement : MonoBehaviour
         {
             controller.SetBool("Walk", true); // set animator state walking to true
             controller.SetBool("Idle", false);
+
+            startsWalking.Invoke();
         }
         else
         {
@@ -99,6 +104,8 @@ public class Movement : MonoBehaviour
             controller.SetBool("Idle", true);
 
             body.linearVelocity = new Vector3(0, body.linearVelocity.y, 0);
+
+            stopsWalking.Invoke();
         }
 
         var walkBlend = moving * Time.deltaTime * speed;
