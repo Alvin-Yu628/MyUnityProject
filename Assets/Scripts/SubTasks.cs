@@ -488,6 +488,9 @@ public class SubTasks : MonoBehaviour
             print_Key = true;
             Computer_On = false;
             Computer.SetActive(false);
+
+            animator.SetBool("OnComputer", false);
+
             currentStep = 2;
         }
         if (phone_task && holding == false) //phone
