@@ -24,8 +24,8 @@ public class CameraScript : MonoBehaviour
     public float verticalOffset = 20f;
 
     [Header("FOV Settings")]
-    public float minFOV = 30f;
-    public float maxFOV = 45f;
+    public float minFOV = 25f;
+    public float maxFOV = 30f;
     public float maxSpread = 10f;
 
     private List<Transform> tsList = new List<Transform>();
