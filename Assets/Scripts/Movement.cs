@@ -103,7 +103,10 @@ public class Movement : MonoBehaviour
             controller.SetBool("Walk", false); //otherwise false
             controller.SetBool("Idle", true);
 
-            body.linearVelocity = new Vector3(0, body.linearVelocity.y, 0);
+            if (!isPushed)
+            {
+                body.linearVelocity = new Vector3(0, body.linearVelocity.y, 0);
+            }
 
             stopsWalking.Invoke();
         }
