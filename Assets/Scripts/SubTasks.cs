@@ -166,6 +166,19 @@ public class SubTasks : MonoBehaviour
             currentTasks[playerId] = task;
         });
 
+        tasksManager.playerFailed.AddListener((task) =>
+        {
+            animator.SetBool("OnComputer", false);
+            animator.SetBool("HoldingPhone", false);
+            animator.SetBool("HoldingItem", false);
+
+            if (clone)
+            {
+                Destroy(clone);
+                clone = null;
+            }
+        });
+
         pushing.onPickUp.AddListener((playerName, tool) =>
         {
             if (playerName == gameObject.name)
@@ -632,8 +645,5 @@ public class SubTasks : MonoBehaviour
     {
         yield return new WaitForSeconds(5);
         coffeeTime = true;
-
-
-
     }
 }

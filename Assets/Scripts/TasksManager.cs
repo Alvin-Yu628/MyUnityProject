@@ -105,7 +105,10 @@ public class TasksManager : MonoBehaviour
 
         handleStep.AddListener((playerId, step) =>
         {
-            onChangeStep.Invoke(playerId, (currentTask.ContainsKey(playerId) ? currentTask[playerId] : null), step);
+            if (currentTask.ContainsKey(playerId))
+            {
+                onChangeStep.Invoke(playerId, (currentTask.ContainsKey(playerId) ? currentTask[playerId] : null), step);
+            }
         });
 
         handleToggleUI.AddListener((name, enable) =>
