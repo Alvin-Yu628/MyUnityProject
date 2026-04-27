@@ -26,6 +26,7 @@ public class Movement : MonoBehaviour
     private bool isPushed = false;
     private float turn_speed = 720f;
     private Vector3 moving;
+    private bool isWalking = false;
 
     //private bool isGrounded = false;
     //[SerializeField] private LayerMask groundLayer;
@@ -96,7 +97,11 @@ public class Movement : MonoBehaviour
             controller.SetBool("Walk", true); // set animator state walking to true
             controller.SetBool("Idle", false);
 
-            startsWalking.Invoke();
+            if (!isWalking)
+            {
+                isWalking = true;
+                startsWalking.Invoke();
+            }
         }
         else
         {
@@ -108,7 +113,11 @@ public class Movement : MonoBehaviour
                 body.linearVelocity = new Vector3(0, body.linearVelocity.y, 0);
             }
 
-            stopsWalking.Invoke();
+            if (isWalking)
+            {
+                isWalking = false;
+                stopsWalking.Invoke();
+            }
         }
 
         var walkBlend = moving * Time.deltaTime * speed;
