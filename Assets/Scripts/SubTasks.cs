@@ -44,6 +44,9 @@ public class SubTasks : MonoBehaviour
     public GameObject blank_paper;
     public GameObject phone;
     public GameObject clone;
+    public GameObject printerShake;
+    public GameObject printer;
+
     // When task is achieved
     private bool coffeemade = false;
     private bool printingdone = false;
@@ -109,6 +112,8 @@ public class SubTasks : MonoBehaviour
         if (publishBTPattern == null) publishBTPattern = new UnityEvent<string[]>();
         if (uiHandler == null) uiHandler = GameObject.Find("Player input manager").GetComponent<UIHandler>();
         if (coffeemachine == null) coffeemachine = GameObject.Find("Coffee Machine");
+        if (printerShake == null) printerShake = GameObject.Find("PrinterShake");
+        if(printer == null) printer = GameObject.Find("Printer");
 
         printmachine = GameObject.Find("Printer");
         phonebox = GameObject.Find("Assets (third party)").transform.Find("Phone desk").Find("Telephone").gameObject;
@@ -131,6 +136,8 @@ public class SubTasks : MonoBehaviour
         {
             UIAnchors.Add(item);
         }
+
+
     }
     
     void OnEnable()
@@ -161,9 +168,47 @@ public class SubTasks : MonoBehaviour
             }
         });
 
+        tasksManager.onTaskCompleted.AddListener((playerId, task) =>
+        {
+            if (playerId == gameObject.name)
+            {
+                if (task.type == TaskType.BringPaper)
+                {
+                    SkinnedMeshRenderer printerRen = printer.transform.Find("Printer.001").GetComponent<SkinnedMeshRenderer>();
+                    if (printerRen != null) printerRen.enabled = true;
+
+                    SkinnedMeshRenderer printerRenderer = printerShake.transform.Find("Printer.001").GetComponent<SkinnedMeshRenderer>();
+
+                    if (printerRenderer != null)
+                    {
+                        printerRenderer.enabled = false;
+                    }
+
+                }
+            }
+        });
+
         tasksManager.onTaskAssigned.AddListener((playerId, task) =>
         {
             currentTasks[playerId] = task;
+
+            if (playerId == gameObject.name)
+            {
+                if (task.type == TaskType.BringPaper)
+                {
+
+                    SkinnedMeshRenderer printerRen = printer.transform.Find("Printer.001").GetComponent<SkinnedMeshRenderer>();
+                    if (printerRen != null) printerRen.enabled = false;
+
+                    SkinnedMeshRenderer printerRenderer = printerShake.transform.Find("Printer.001").GetComponent<SkinnedMeshRenderer>();
+
+                    if (printerRenderer != null)
+                    {
+                        printerRenderer.enabled = true;
+                    }
+
+                }
+            }
         });
 
         tasksManager.playerFailed.AddListener((task) =>
@@ -519,6 +564,8 @@ public class SubTasks : MonoBehaviour
             mug_task = false;
             if (!mug_task) CallObject.Invoke("UIAnchorMug", true, "");
             StartCoroutine(On_Coffee());
+
+            animator.SetBool("HoldingItem", false);
         }
         if (coffee_task && coffeemachine.activeSelf && !printingdone && coffeeTime && holding) //Picks up made coffee when coffeeTime returns true and player interacts
         {
