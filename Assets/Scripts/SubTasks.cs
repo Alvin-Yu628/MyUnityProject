@@ -132,7 +132,6 @@ public class SubTasks : MonoBehaviour
             PaperStackInRoom = GameObject.Find("Paper room").transform.Find("Paper").gameObject;
         }
 
-         
         GameObject blueDesk = GameObject.Find("Blue Desk");
         Computer = blueDesk.transform.Find("Computer").gameObject;
         sounds = GameObject.Find("sound");
@@ -244,6 +243,15 @@ public class SubTasks : MonoBehaviour
             animator.SetBool("OnComputer", false);
             animator.SetBool("HoldingPhone", false);
             animator.SetBool("HoldingItem", false);
+
+            if (computer_task)
+            {
+                uiHandler.fireEvent.Invoke(false, "");
+                Computer_On = true;
+                isWaitingForPattern = false;
+                expectedInput.Clear();
+                plrEnteredPT.Clear();
+            }
         });
 
         pushing.onPickUp.AddListener((playerName, tool) =>
@@ -316,17 +324,18 @@ public class SubTasks : MonoBehaviour
         return null;
     }
     
-    private bool? logicEnable()
+    private void logicEnable()
     {
         foreach (var task in currentTasks.Values)
         {
             if (task.type == TaskType.WriteEmail)
             {
                 computer_task = true;
+            } else if (task.type == TaskType.BringPaper)
+            {
+                paper_task = true;
             }
         }
-
-        return computer_task;
     }
     
     private string GetControllerKeyName(string key)

@@ -70,7 +70,7 @@ public class TasksManager : MonoBehaviour
     private ParticleSystem particles;
     private Thread thread;
 
-    List<PlayerTask> availableTask = new List<PlayerTask>();
+    public List<PlayerTask> taskBeingCompleted = new List<PlayerTask>();
     Dictionary<string, Coroutine> playerCRtimer = new Dictionary<string, Coroutine>();
 
 
@@ -121,7 +121,7 @@ public class TasksManager : MonoBehaviour
 
         finishPunishPlayer.AddListener((playerName) =>
         {
-            StartCoroutine(SpawnNewTask(playerName));
+            SpawnNewTask(playerName);
         });
     }
 
@@ -223,7 +223,7 @@ public class TasksManager : MonoBehaviour
                 //    }
                 //}
 
-                PlayerTask selectedTask = Instantiate(tasks.GetSpecificTask(TaskType.WriteEmail));
+                PlayerTask selectedTask = tasks.GetSpecificTask(TaskType.WriteEmail);
                 selectedTask.isCompleted = false;
                 selectedTask.taskSetAt = Time.time;
 
@@ -258,20 +258,15 @@ public class TasksManager : MonoBehaviour
                 //    }
                 //}
 
-                PlayerTask task;
+                PlayerTask selectedTask;
                 do
                 {
-                    task = Instantiate(tasks.GetRandomTask());
-                } while (availableTask.Contains(task));
+                    selectedTask = tasks.GetRandomTask();
+                } while (taskBeingCompleted.Contains(selectedTask)); // find a random task while the task is not shown available
 
-                availableTask.Add(task);
-                
-                Debug.Log(availableTask.Count);
-
-                PlayerTask selectedTask = availableTask[0];
                 selectedTask.isCompleted = false;
                 selectedTask.taskSetAt = Time.time;
-                availableTask.Remove(selectedTask);
+                taskBeingCompleted.Add(selectedTask);
 
                 currentTask["Player" + i] = selectedTask;
                 
@@ -290,21 +285,15 @@ public class TasksManager : MonoBehaviour
     {
         for (int i = 1; i <= currentPlayers; i++)
         {
-            PlayerTask task;
+            PlayerTask selectedTask;
             do
             {
-                task = Instantiate(tasks.GetRandomTask());
-            } while (availableTask.Contains(task));
+                selectedTask = tasks.GetRandomTask();
+            } while (taskBeingCompleted.Contains(selectedTask));
 
-            availableTask.Add(task);
-        }
-
-        for (int i = 1; i <= currentPlayers; i++)
-        {
-            PlayerTask selectedTask = availableTask[i - 1];
             selectedTask.isCompleted = false;
             selectedTask.taskSetAt = Time.time;
-            availableTask.Remove(selectedTask);
+            taskBeingCompleted.Add(selectedTask);
 
             if (currentTask.ContainsKey("Player" + i))
             {
@@ -322,7 +311,7 @@ public class TasksManager : MonoBehaviour
 
     IEnumerator MainLoop()
     {
-        if (gameType == 1)
+        if (gameType == 1) // current game type
         {
             yield return new WaitUntil(() => currentPlayers > 0);
 
@@ -336,6 +325,7 @@ public class TasksManager : MonoBehaviour
                 if (totalRounds <= 0) yield return StartCoroutine(StartTimer()); else yield return StartCoroutine(TimerLoop(timer));
 
                 StartTask();
+                yield return null;
             }
         }
         else if (gameType == 2)
@@ -396,17 +386,16 @@ public class TasksManager : MonoBehaviour
         }
     }
 
-    IEnumerator SpawnNewTask(string playerId)
+    void SpawnNewTask(string playerId)
     {
-        PlayerTask incomingTask;
+        PlayerTask selectedTask;
 
         do
         {
-            incomingTask = Instantiate(tasks.GetRandomTask());
-            yield return null;
-        } while (availableTask.Contains(currentTask[playerId]));
+            selectedTask = tasks.GetRandomTask();
+        } while (taskBeingCompleted.Contains(selectedTask));
 
-        availableTask.Add(incomingTask);
+        taskBeingCompleted.Add(selectedTask);
 
         if (currentTask.ContainsKey(playerId))
         {
@@ -418,10 +407,9 @@ public class TasksManager : MonoBehaviour
             }
         }
 
-        PlayerTask selectedTask = availableTask[0];
         selectedTask.isCompleted = false;
         selectedTask.taskSetAt = Time.time;
-        availableTask.Remove(selectedTask);
+        taskBeingCompleted.Add(selectedTask);
 
         currentTask[playerId] = selectedTask;
 
@@ -465,9 +453,10 @@ public class TasksManager : MonoBehaviour
             if (currentTask.ContainsKey(playerId))
             {
                 currentTask[playerId].isCompleted = true;
+                taskBeingCompleted.Remove(currentTask[playerId]);
             }
 
-            StartCoroutine(SpawnNewTask(playerId));
+            SpawnNewTask(playerId);
         });
 
         playerFailed.AddListener((playerId) =>
@@ -476,6 +465,7 @@ public class TasksManager : MonoBehaviour
 
             if (currentTask.ContainsKey(playerId))
             {
+                taskBeingCompleted.Remove(currentTask[playerId]);
                 onTaskFailed.Invoke(playerId, currentTask[playerId]);
             }
         });

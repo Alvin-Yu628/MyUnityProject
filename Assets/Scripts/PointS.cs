@@ -109,11 +109,8 @@ public class PointS : MonoBehaviour
                             }
                         }
 
-                        if (temp.Count == 1)
-                        {
-                            var first = temp.First();
-                            announceGameEnd.Invoke(first.Key + " has won with " + first.Value + " points!");
-                        }
+                        var first = temp.First();
+                        announceGameEnd.Invoke(first.Key + " has won with " + first.Value + " points!");
                     }
                 }
             }
