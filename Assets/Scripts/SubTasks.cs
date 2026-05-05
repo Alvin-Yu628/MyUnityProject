@@ -174,7 +174,7 @@ public class SubTasks : MonoBehaviour
             {
                 if (task.type == TaskType.BringPaper)
                 {
-                    SkinnedMeshRenderer printerRen = printer.transform.Find("Printer.001").GetComponent<SkinnedMeshRenderer>();
+                    MeshRenderer printerRen = printer.GetComponent<MeshRenderer>();
                     if (printerRen != null) printerRen.enabled = true;
 
                     SkinnedMeshRenderer printerRenderer = printerShake.transform.Find("Printer.001").GetComponent<SkinnedMeshRenderer>();
@@ -197,7 +197,7 @@ public class SubTasks : MonoBehaviour
                 if (task.type == TaskType.BringPaper)
                 {
 
-                    SkinnedMeshRenderer printerRen = printer.transform.Find("Printer.001").GetComponent<SkinnedMeshRenderer>();
+                    MeshRenderer printerRen = printer.GetComponent<MeshRenderer>();
                     if (printerRen != null) printerRen.enabled = false;
 
                     SkinnedMeshRenderer printerRenderer = printerShake.transform.Find("Printer.001").GetComponent<SkinnedMeshRenderer>();
