@@ -77,6 +77,9 @@ public class SubTasks : MonoBehaviour
     private TasksManager tasksManager;
     private PlayerTask[] currentTask;
 
+    [SerializeField]
+    private GameObject findtutorial;
+
     private Animator animator;
 
     private List<GameObject> UIAnchors = new List<GameObject>();
@@ -115,10 +118,21 @@ public class SubTasks : MonoBehaviour
         if (printerShake == null) printerShake = GameObject.Find("PrinterShake");
         if(printer == null) printer = GameObject.Find("Printer");
 
-        printmachine = GameObject.Find("Printer");
-        phonebox = GameObject.Find("Assets (third party)").transform.Find("Phone desk").Find("Telephone").gameObject;
+        findtutorial = GameObject.Find("TutorialMode");
 
-        PaperStackInRoom = GameObject.Find("Paper room").transform.Find("Paper").gameObject;
+        printmachine = GameObject.Find("Printer");
+       
+        if (findtutorial)
+        {
+            phonebox = GameObject.Find("Task 1").transform.Find("Phone").gameObject;
+            PaperStackInRoom = GameObject.Find("Task 2").transform.Find("Paper_Stack1").gameObject;
+        } else
+        {
+            phonebox = GameObject.Find("Assets (third party)").transform.Find("Phone desk").Find("Telephone").gameObject;
+            PaperStackInRoom = GameObject.Find("Paper room").transform.Find("Paper").gameObject;
+        }
+
+         
         GameObject blueDesk = GameObject.Find("Blue Desk");
         Computer = blueDesk.transform.Find("Computer").gameObject;
         sounds = GameObject.Find("sound");

@@ -89,8 +89,11 @@ public class TasksManager : MonoBehaviour
 
         findTutorial = GameObject.Find("TutorialMode");
 
-        if (!lighting) lighting = GameObject.Find("Lighting");
-        if (lighting) particles = lighting.GetComponent<ParticleSystem>();
+      if (!findTutorial)
+        {
+            if (!lighting) lighting = GameObject.Find("Lighting");
+            if (lighting) particles = lighting.GetComponent<ParticleSystem>();
+        }
 
         if (pauseMenu == null) pauseMenu = GetComponent<PauseMenu>();
         pauseMenu.AnnouncePause.AddListener((paused) =>
