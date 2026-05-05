@@ -49,8 +49,14 @@ public class Pushing : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            playerclose = true;
-            player2 = other.rigidbody;
+            Vector3 theirPosition = other.transform.position;
+            Vector3 myPosition = transform.position;
+            float distance = (theirPosition - myPosition).magnitude;
+            if (distance < 50)
+            {
+                playerclose = true;
+                player2 = other.rigidbody;
+            }
         }
 
         if (other.gameObject.CompareTag("Coffee"))
@@ -66,7 +72,6 @@ public class Pushing : MonoBehaviour
     public void OnPush()
     {
         Debug.Log("Push");
-
 
         // Requires two conditions, one player being close and second being cooldown being over
         if (playerclose && pushtrue)
