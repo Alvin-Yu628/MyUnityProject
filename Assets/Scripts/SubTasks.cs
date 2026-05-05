@@ -150,8 +150,6 @@ public class SubTasks : MonoBehaviour
         {
             UIAnchors.Add(item);
         }
-
-
     }
     
     void OnEnable()
@@ -542,15 +540,16 @@ public class SubTasks : MonoBehaviour
                 animator.SetBool("HoldingItem", false);
 
                 return;
+            } else if (paper_task)
+            {
+                print_Key = true;
+                Computer_On = false;
+                Computer.SetActive(false);
+
+                animator.SetBool("OnComputer", false);
+
+                currentStep = 2;
             }
-
-            print_Key = true;
-            Computer_On = false;
-            Computer.SetActive(false);
-
-            animator.SetBool("OnComputer", false);
-
-            currentStep = 2;
         }
         if (phone_task && holding == false) //phone
         {

@@ -101,7 +101,13 @@ public class PointS : MonoBehaviour
                         var playerId = "Player" + i;
                         Debug.Log(playerId);
                         var temp = playerPoints;
-                        temp.Remove(playerId); //concluding the game by announcing winner
+                        if (temp.ContainsKey(playerId))
+                        {
+                            if (temp[playerId] <= 0)
+                            {
+                                temp.Remove(playerId); //concluding the game by announcing winner
+                            }
+                        }
 
                         if (temp.Count == 1)
                         {
