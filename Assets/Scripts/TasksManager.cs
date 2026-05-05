@@ -70,7 +70,7 @@ public class TasksManager : MonoBehaviour
     private ParticleSystem particles;
     private Thread thread;
 
-    public List<PlayerTask> taskBeingCompleted = new List<PlayerTask>();
+    public HashSet<PlayerTask> taskBeingCompleted = new HashSet<PlayerTask>();
     Dictionary<string, Coroutine> playerCRtimer = new Dictionary<string, Coroutine>();
 
 
@@ -386,31 +386,46 @@ public class TasksManager : MonoBehaviour
         }
     }
 
+    private PlayerTask GetRandomTask()
+    {
+        const int maxAttempts = 100; // code can't seem to find an unique task, so this is just a failsafe to prevent infinite loops
+        for (int i = 0; i < maxAttempts; i++)
+        {
+            PlayerTask selectedTask = tasks.GetRandomTask();
+            if (!taskBeingCompleted.Contains(selectedTask))
+            {
+                return selectedTask;
+            }
+        }
+
+        return null; // function can't find a task after 100 tries so it returns null instead
+    }
+
     void SpawnNewTask(string playerId)
     {
-        PlayerTask selectedTask;
 
-        do
+        if (currentTask.TryGetValue(playerId, out PlayerTask oldTask))
         {
-            selectedTask = tasks.GetRandomTask();
-        } while (taskBeingCompleted.Contains(selectedTask));
-
-        taskBeingCompleted.Add(selectedTask);
-
-        if (currentTask.ContainsKey(playerId))
-        {
-            var cTask = currentTask[playerId];
-           if (cTask.isCompleted)
+            if (oldTask.isCompleted)
             {
-                onTaskCompleted.Invoke(playerId, currentTask[playerId]);
-                currentTask.Remove(playerId);
+                onTaskCompleted.Invoke(playerId, oldTask);
             }
+
+            taskBeingCompleted.Remove(oldTask);
+            currentTask.Remove(playerId);
+        }
+
+        PlayerTask selectedTask = GetRandomTask();
+
+        if (selectedTask == null)
+        {
+            Debug.LogWarning("No available tasks to assign to " + playerId);
+            return;
         }
 
         selectedTask.isCompleted = false;
         selectedTask.taskSetAt = Time.time;
         taskBeingCompleted.Add(selectedTask);
-
         currentTask[playerId] = selectedTask;
 
         onTaskAssigned.Invoke(playerId, selectedTask);
