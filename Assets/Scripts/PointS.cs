@@ -94,32 +94,35 @@ public class PointS : MonoBehaviour
                 if (plr_one.Value.Value == plr_two.Value.Value)
                 {
                     announceGameEnd.Invoke($"No clear winner! Tied at {plr_one.Value.Value} points!");
-                }
-            }
-            return;
-        }
-
-        for (int i = 1; i <= playerPoints.Count; i++)
-        {
-            var playerId = "Player" + i;
-            Debug.Log(playerId);
-            if (playerPoints.Count > 1)
-            {
-                var temp = playerPoints;
-                temp.Remove(playerId); //concluding the game by announcing winner
-
-                if (temp.Count == 1)
+                } else
                 {
-                    var first = temp.First();
-                    announceGameEnd.Invoke(first.Key + " has won with " + first.Value + " points!");
+                    for (int i = 1; i <= playerPoints.Count; i++)
+                    {
+                        var playerId = "Player" + i;
+                        Debug.Log(playerId);
+                        var temp = playerPoints;
+                        temp.Remove(playerId); //concluding the game by announcing winner
+
+                        if (temp.Count == 1)
+                        {
+                            var first = temp.First();
+                            announceGameEnd.Invoke(first.Key + " has won with " + first.Value + " points!");
+                        }
+                    }
                 }
             }
-            else
+        } else
+        {
+            var first = playerPoints.First();
+            if (first.Value <= 0)
             {
-                var first = playerPoints[playerId];
-                announceGameEnd.Invoke(playerId + " has won with " + first + " points!");
+                announceGameEnd.Invoke("No one won.");
+            } else
+            {
+                announceGameEnd.Invoke(first.Key + " has won with " + first.Value + " points!");
             }
         }
+
     }
 
     void Start()
