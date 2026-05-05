@@ -117,6 +117,7 @@ public class SubTasks : MonoBehaviour
         if (coffeemachine == null) coffeemachine = GameObject.Find("Coffee Machine");
         if (printerShake == null) printerShake = GameObject.Find("PrinterShake");
         if(printer == null) printer = GameObject.Find("Printer");
+        if (phone == null) phone = GameObject.Find("Phone");
 
         findtutorial = GameObject.Find("TutorialMode");
 
@@ -128,7 +129,7 @@ public class SubTasks : MonoBehaviour
             PaperStackInRoom = GameObject.Find("Task 2").transform.Find("Paper_Stack1").gameObject;
         } else
         {
-            phonebox = GameObject.Find("Assets (third party)").transform.Find("Phone desk").Find("Telephone").gameObject;
+            phonebox = GameObject.Find("Assets (third party)").transform.Find("Phone desk").Find("Telephone").Find("Phone").gameObject;
             PaperStackInRoom = GameObject.Find("Paper room").transform.Find("Paper").gameObject;
         }
 
