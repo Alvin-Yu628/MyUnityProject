@@ -12,6 +12,8 @@
   <li>Loading screen animation, by Hajiyev Elnur https://assetstore.unity.com/packages/tools/loading-screen-animation-98505</li>
   <li>Epic Combat Music - Free, by LogLog Games https://assetstore.unity.com/packages/audio/music/epic-combat-music-pack-free-209305</li>
   <li>Level 1 music, by Zorrovulpa https://www.youtube.com/@zorrovulpa</li>
+  <li>Clock Free, by Webcadabra https://assetstore.unity.com/packages/3d/props/interior/clock-free-44164</li>
+  <li>Trailer made with Microsoft Clipchamp</li>
   <h2><u><b>Sounds taken from Soundly</b></u></h2>
   <ul>
     <li>Coffee machine sound</li>
