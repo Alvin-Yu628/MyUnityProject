@@ -70,6 +70,8 @@ public class TasksManager : MonoBehaviour
     private ParticleSystem particles;
     private Thread thread;
 
+    public GameObject sounds;
+
     public HashSet<PlayerTask> taskBeingCompleted = new HashSet<PlayerTask>();
     Dictionary<string, Coroutine> playerCRtimer = new Dictionary<string, Coroutine>();
 
@@ -80,6 +82,7 @@ public class TasksManager : MonoBehaviour
     {
         if (tasks == null) tasks = GetComponent<Tasks>();
         if (points == null) points = GetComponent<PointS>();
+        if (sounds == null) sounds = GameObject.Find("sounds");
 
         if (onTaskAssigned == null) onTaskAssigned = new UnityEvent<string, PlayerTask>();
         if (onTaskCompleted == null) onTaskCompleted = new UnityEvent<string, PlayerTask>();
@@ -372,8 +375,10 @@ public class TasksManager : MonoBehaviour
         }
     }
 
-    void EmitLighting()
+    IEnumerator EmitLighting()
     {
+        sounds.transform.Find("lightning").GetComponent<AudioSource>().Play();
+        yield return new WaitForSeconds(2.0f);
         foreach (Transform t in lighting.transform)
         {
             GameObject lightingObject = t.gameObject;
@@ -476,7 +481,7 @@ public class TasksManager : MonoBehaviour
 
         playerFailed.AddListener((playerId) =>
         {
-            EmitLighting();
+            StartCoroutine(EmitLighting());
 
             if (currentTask.ContainsKey(playerId))
             {

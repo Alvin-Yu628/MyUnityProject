@@ -14,6 +14,7 @@ public class SubTasks : MonoBehaviour
 {
     //events
     public UnityEvent<string, bool, string> CallObject = new UnityEvent<string, bool, string>();
+    public UnityEvent<PlayerTask> playTaskSound = new UnityEvent<PlayerTask>();
     public UnityEvent<string[]> publishBTPattern;
 
     //tasks
@@ -184,6 +185,7 @@ public class SubTasks : MonoBehaviour
         {
             if (playerId == gameObject.name)
             {
+                StopAllSounds();
                 if (task.type == TaskType.BringPaper)
                 {
                     MeshRenderer printerRen = printer.GetComponent<MeshRenderer>();
@@ -206,19 +208,29 @@ public class SubTasks : MonoBehaviour
 
             if (playerId == gameObject.name)
             {
-                if (task.type == TaskType.BringPaper)
+                StopAllSounds();
+                
+                switch(task.type)
                 {
-
-                    MeshRenderer printerRen = printer.GetComponent<MeshRenderer>();
-                    if (printerRen != null) printerRen.enabled = false;
-
-                    SkinnedMeshRenderer printerRenderer = printerShake.transform.Find("Printer.001").GetComponent<SkinnedMeshRenderer>();
-
-                    if (printerRenderer != null)
+                    case TaskType.BringPaper:
                     {
-                        printerRenderer.enabled = true;
-                    }
+                        MeshRenderer printerRen = printer.GetComponent<MeshRenderer>();
+                        if (printerRen != null) printerRen.enabled = false;
 
+                        SkinnedMeshRenderer printerRenderer = printerShake.transform.Find("Printer.001").GetComponent<SkinnedMeshRenderer>();
+
+                        if (printerRenderer != null)
+                        {
+                            printerRenderer.enabled = true;
+                        }
+                       
+                    }
+                    break;
+                    case TaskType.AnswerPhone:
+                    {
+                            sounds.transform.Find("phoneringing").GetComponent<AudioSource>().Play();
+                    }
+                    break;
                 }
             }
         });
@@ -228,6 +240,8 @@ public class SubTasks : MonoBehaviour
             animator.SetBool("OnComputer", false);
             animator.SetBool("HoldingPhone", false);
             animator.SetBool("HoldingItem", false);
+
+            sounds.transform.Find("coffeemaking").GetComponent<AudioSource>().Stop();
 
             if (clone)
             {
@@ -304,6 +318,16 @@ public class SubTasks : MonoBehaviour
             controls = new Controls();
             controls.Enable();
         }
+    }
+
+    void StopAllSounds()
+    {
+        sounds.transform.Find("typing").GetComponent<AudioSource>().Stop();
+        sounds.transform.Find("coffeemaking").GetComponent<AudioSource>().Stop();
+        sounds.transform.Find("boiling").GetComponent<AudioSource>().Stop();
+        sounds.transform.Find("phoneringing").GetComponent<AudioSource>().Stop();
+        sounds.transform.Find("pouring").GetComponent<AudioSource>().Stop();
+        sounds.transform.Find("printing").GetComponent<AudioSource>().Stop();
     }
 
     void OnDisable()
@@ -391,6 +415,8 @@ public class SubTasks : MonoBehaviour
         }
 
         animator.SetBool("OnComputer", false);
+
+        sounds.transform.Find("typing").GetComponent<AudioSource>().Stop();
 
         uiHandler.fireEvent.Invoke(false, "");
         Computer_On = true;
@@ -549,6 +575,8 @@ public class SubTasks : MonoBehaviour
                 animator.SetBool("HoldingPhone", false);
                 animator.SetBool("HoldingItem", false);
 
+                sounds.transform.Find("typing").GetComponent<AudioSource>().Play();
+
                 return;
             } else if (paper_task)
             {
@@ -557,6 +585,8 @@ public class SubTasks : MonoBehaviour
                 Computer.SetActive(false);
 
                 animator.SetBool("OnComputer", false);
+
+                StartCoroutine(DoubleClicks());
 
                 currentStep = 2;
             }
@@ -573,7 +603,14 @@ public class SubTasks : MonoBehaviour
             animator.SetBool("OnComputer", false);
             animator.SetBool("HoldingItem", false);
 
+            sounds.transform.Find("phoneringing").GetComponent<AudioSource>().Stop();
+
+            Transform hand = GameObject.Find("Holding Hand").transform;
+
             clone.name = "phone_clone";
+            clone.transform.localScale = new Vector3(4,4,4);
+            clone.transform.Rotate(48, 180, 0);
+            clone.transform.position = new Vector3(hand.position.x + 0.6f, hand.position.y + 0.1f, hand.position.z + 0.005f);
             phonebox.SetActive(false);
             StartCoroutine(On_Thephonne());
             phone_task = false;
@@ -602,6 +639,8 @@ public class SubTasks : MonoBehaviour
 
             tasksManager.handleToggleUI.Invoke("UIAnchorCoffee", false);
 
+            sounds.transform.Find("pouring").GetComponent<AudioSource>().Play();
+
             animator.SetBool("OnComputer", false);
             animator.SetBool("HoldingPhone", false);
             animator.SetBool("HoldingItem", true);
@@ -615,6 +654,8 @@ public class SubTasks : MonoBehaviour
             clone.name = "paper_clone";
             print_task = false;
             printingdone = true;
+
+            sounds.transform.Find("printing").GetComponent<AudioSource>().Play();
 
             animator.SetBool("HoldingItem", false);
         }
@@ -751,7 +792,22 @@ public class SubTasks : MonoBehaviour
     }
     IEnumerator On_Coffee()
     {
-        yield return new WaitForSeconds(5);
+        sounds.transform.Find("coffeemaking").GetComponent<AudioSource>().Play();
+        yield return new WaitForSeconds(2);
+        sounds.transform.Find("coffeemaking").GetComponent<AudioSource>().Stop();
+        sounds.transform.Find("boiling").GetComponent<AudioSource>().Play();
+        yield return new WaitForSeconds(3);
+        sounds.transform.Find("boiling").GetComponent<AudioSource>().Stop();
         coffeeTime = true;
+    }
+
+    IEnumerator DoubleClicks()
+    {
+        for (int i = 0; i < 2; i++) //double clicks
+        {
+            sounds.transform.Find("clicks").GetComponent<AudioSource>().Play();
+            yield return new WaitForSeconds(0.2f);
+
+        }
     }
 }

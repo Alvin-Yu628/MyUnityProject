@@ -1009,6 +1009,9 @@ MonoBehaviour:
   CallObject:
     m_PersistentCalls:
       m_Calls: []
+  playTaskSound:
+    m_PersistentCalls:
+      m_Calls: []
   publishBTPattern:
     m_PersistentCalls:
       m_Calls: []
