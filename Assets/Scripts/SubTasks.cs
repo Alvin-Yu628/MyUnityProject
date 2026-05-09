@@ -228,7 +228,7 @@ public class SubTasks : MonoBehaviour
                     break;
                     case TaskType.AnswerPhone:
                     {
-                            sounds.transform.Find("phoneringing").GetComponent<AudioSource>().Play();
+                        sounds.transform.Find("phoneringing").GetComponent<AudioSource>().Play();
                     }
                     break;
                 }
@@ -308,6 +308,12 @@ public class SubTasks : MonoBehaviour
                         clone = find.gameObject;
 
                         animator.SetBool("HoldingItem", true);
+                    } else if (find.CompareTag("PhoneBox"))
+                    {
+                        holding = true;
+                        clone = find.gameObject;
+
+                        animator.SetBool("HoldingPhone", true);
                     }
                 }
             }
@@ -610,7 +616,8 @@ public class SubTasks : MonoBehaviour
             clone.name = "phone_clone";
             clone.transform.localScale = new Vector3(4,4,4);
             clone.transform.Rotate(48, 180, 0);
-            clone.transform.position = new Vector3(hand.position.x + 0.6f, hand.position.y + 0.1f, hand.position.z + 0.005f);
+            clone.transform.localPosition = new Vector3(hand.localPosition.x + 1.3f, hand.localPosition.y + 0.3f, hand.localPosition.z - 0.2f);
+            //clone.transform.position = new Vector3(hand.position.x + 0.6f, hand.position.y + 0.1f, hand.position.z + 0.005f);
             phonebox.SetActive(false);
             StartCoroutine(On_Thephonne());
             phone_task = false;

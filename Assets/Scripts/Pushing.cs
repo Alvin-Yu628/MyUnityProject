@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -124,13 +123,18 @@ public class Pushing : MonoBehaviour
                             heldItem = null;
 
                             GameObject clone = Instantiate(itemActive, child.position, child.rotation, null);
-                            clone.SetActive(true);
-                            clone.layer = LayerMask.NameToLayer("PickUp");
-                            
+
                             Rigidbody itemRB = clone.AddComponent(typeof(Rigidbody)) as Rigidbody;
                             itemRB.isKinematic = false;
                             itemRB.useGravity = true;
-                            itemRB.mass = 0;        
+                            itemRB.mass = 1;
+
+                            BoxCollider collide = clone.AddComponent(typeof(BoxCollider)) as BoxCollider;
+
+                            clone.SetActive(true);
+                            clone.transform.position = HoldingHand.transform.position;
+                            clone.transform.localScale = new Vector3(2,2,2);
+                            clone.layer = LayerMask.NameToLayer("PickUp");
                         }
                     }
                 }
@@ -169,20 +173,20 @@ public class Pushing : MonoBehaviour
     {
        Debug.Log(obj.name);
        heldItem = obj;
-       var heldRB = heldItem.GetComponent<Rigidbody>();
 
-        Destroy(heldRB);
+        foreach (Transform t in transform)
+        {
+            if (heldItem.name.Contains(t.name))
+            {
+                t.gameObject.SetActive(true);
 
-        heldItem.transform.SetParent(gameObject.transform);
-        heldItem.transform.position = HoldingHand.transform.position;
-        
-        if (heldRB.CompareTag("Coffee")) {
-            heldItem.transform.localRotation = Quaternion.identity;
-            heldItem.transform.Rotate(-90, 0, 0);
+                onPickUp.Invoke(gameObject.name, t.name);
+
+                break;
+            }
         }
- 
-        heldItem.layer = LayerMask.NameToLayer("HeldItems");
-        onPickUp.Invoke(gameObject.name, obj.name);
+
+        Destroy(heldItem);
     }
 
     //Push cooldown
