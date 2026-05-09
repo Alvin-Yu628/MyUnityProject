@@ -570,10 +570,10 @@ public class SubTasks : MonoBehaviour
         }
         if (Computer_On) //check print task
         {
-            CallObject.Invoke("UIAnchorComputer", true, "");
 
             if (computer_task)
             {
+                CallObject.Invoke("UIAnchorComputer", true, "");
                 Computer_On = false;
                 StartPatternMatch();
 
@@ -586,6 +586,7 @@ public class SubTasks : MonoBehaviour
                 return;
             } else if (paper_task)
             {
+                CallObject.Invoke("UIAnchorComputer", true, "");
                 print_Key = true;
                 Computer_On = false;
                 Computer.SetActive(false);
