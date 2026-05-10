@@ -23,8 +23,8 @@ public class TaskInProgress : MonoBehaviour
     private List<RectTransform> rectTransforms = new List<RectTransform>();
     Dictionary<string, Vector3> offsets = new Dictionary<string, Vector3>
     {
-        { "Arrow", new Vector3(0, 5, 0) },
-        { "PlayerName", new Vector3(0, 20, 0) },
+        //{ "Arrow", new Vector3(0, 5, 0) },
+        { "PlayerName", new Vector3(0, 50, 0) },
     };
 
     Dictionary<string, int> stepStore = new Dictionary<string, int>();
@@ -38,7 +38,11 @@ public class TaskInProgress : MonoBehaviour
     [SerializeField]
     private Transform targetAnchor;
 
-    private float offset = 1.5f;
+    [SerializeField]
+    private Canvas canvas;
+
+    [SerializeField]
+    private float offset = 1f;
 
     public float speed = 200f;
     public Text text;
@@ -49,6 +53,8 @@ public class TaskInProgress : MonoBehaviour
         {
             rectTransforms.Add(rt);
         }
+
+        if (canvas == null) canvas = GetComponent<Canvas>();
 
         var bgComponents = GameObject.Find("Background game components");
         if (tasksManager == null) tasksManager = bgComponents.transform.Find("GameManager").gameObject.GetComponent<TasksManager>();
@@ -87,17 +93,23 @@ public class TaskInProgress : MonoBehaviour
             {
                 if (ShowWhenStep.Contains(stepStore[playerId]))
                 {
+                    string newText = "";
                     foreach (RectTransform rt in rectTransforms)
                     {
                         if (rt.name == "PlayerName")
                         {
                             var text = rt.GetComponent<TextMeshProUGUI>();
-                            text.text = "";
-                            rt.gameObject.SetActive(false);
+                            newText = text.text.Replace(playerId + ",", "").Replace("," + playerId, "").Replace(playerId, "").Trim();
+                            text.text = newText;
+                            
+                            if (newText.Length <= 0)
+                            {
+                                rt.gameObject.SetActive(false);
+                            }
                         }
                         else if (rt.name == "Arrow")
                         {
-                            rt.gameObject.SetActive(false);
+                            if (newText.Length <= 0) rt.gameObject.SetActive(false);
                         }
                     }
                 }
@@ -116,7 +128,17 @@ public class TaskInProgress : MonoBehaviour
                         if (rt.name == "PlayerName")
                         {
                             var text = rt.GetComponent<TextMeshProUGUI>();
-                            text.text = playerId;
+                            string current = text.text.Trim();
+
+                            if (string.IsNullOrWhiteSpace(current))
+                            {
+                                text.text = playerId;
+                            }
+                            else if (!current.Split(",").Contains(playerId))
+                            {
+                                text.text = current + "," + playerId;
+                            }
+
                             rt.gameObject.SetActive(true);
                         }
                         else if (rt.name == "Arrow")
@@ -141,7 +163,17 @@ public class TaskInProgress : MonoBehaviour
                         if (rt.name == "PlayerName")
                         {
                             var text = rt.GetComponent<TextMeshProUGUI>();
-                            text.text = playerId;
+
+                            string current = text.text.Trim();
+
+                            if (string.IsNullOrWhiteSpace(current))
+                            {
+                                text.text = playerId;
+                            } else if (!current.Split(",").Contains(playerId))
+                            {
+                                text.text = current + "," + playerId;
+                            }
+
                             rt.gameObject.SetActive(true);
                         }
                         else if (rt.name == "Arrow")
@@ -162,7 +194,10 @@ public class TaskInProgress : MonoBehaviour
                     if (rt.name == "PlayerName")
                     {
                         var text = rt.GetComponent<TextMeshProUGUI>();
-                        text.text = "";
+
+                        string newText = text.text.Replace(playerId + ",", "").Replace("," + playerId, "").Replace(playerId, "").Trim();
+                        text.text = newText;
+
                         rt.gameObject.SetActive(false);
                     }
                     else if (rt.name == "Arrow")
@@ -182,7 +217,10 @@ public class TaskInProgress : MonoBehaviour
                     if (rt.name == "PlayerName")
                     {
                         var text = rt.GetComponent<TextMeshProUGUI>();
-                        text.text = "";
+
+                        string newText = text.text.Replace(playerId + ",", "").Replace("," + playerId, "").Replace(playerId, "").Trim();
+                        text.text = newText;
+
                         rt.gameObject.SetActive(false);
                     }
                     else if (rt.name == "Arrow")
@@ -259,24 +297,35 @@ public class TaskInProgress : MonoBehaviour
 
     void LateUpdate()
     {
-        Vector3 screenPos = Camera.main.WorldToScreenPoint(targetAnchor.position + Vector3.left * offset);
+        RectTransform canvaRect = canvas.GetComponent<RectTransform>();
+        Vector3 screenPos = Camera.main.WorldToScreenPoint(targetAnchor.position + (Vector3.left * offset));
 
         if (screenPos.z < 0)
         {
-            transform.Find(objectName.name).gameObject.SetActive(false);
+            foreach (RectTransform rect in rectTransforms)
+            {
+                if (rect.name == "PlayerName" || rect.name == "Arrow")
+                {
+                    rect.gameObject.SetActive(false);
+                }
+            }
+
             return;
         }
 
-        foreach (Transform t in rectTransforms)
-        {
-            var obj = offsets.ContainsKey(t.name);
+        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(canvaRect, screenPos, canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : Camera.main, out Vector2 localPoint)) { 
 
-            if (obj)
+
+            foreach (RectTransform rt in rectTransforms)
             {
-                t.position = screenPos + offsets[t.name];
-            } else
-            {
-                t.position = screenPos;
+                if (offsets.TryGetValue(rt.name, out Vector3 offsetVec))
+                {
+                    rt.anchoredPosition = localPoint + new Vector2(offsetVec.x, offsetVec.y);
+                }
+                else
+                {
+                    rt.anchoredPosition = localPoint;
+                }
             }
         }
     }

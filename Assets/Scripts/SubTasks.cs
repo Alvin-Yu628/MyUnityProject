@@ -235,6 +235,27 @@ public class SubTasks : MonoBehaviour
             }
         });
 
+        tasksManager.onTaskFailed.AddListener((playerId, task) =>
+        {
+            if (playerId == gameObject.name)
+            {
+                StopAllSounds();
+                if (task.type == TaskType.BringPaper)
+                {
+                    MeshRenderer printerRen = printer.GetComponent<MeshRenderer>();
+                    if (printerRen != null) printerRen.enabled = true;
+
+                    SkinnedMeshRenderer printerRenderer = printerShake.transform.Find("Printer.001").GetComponent<SkinnedMeshRenderer>();
+
+                    if (printerRenderer != null)
+                    {
+                        printerRenderer.enabled = false;
+                    }
+
+                }
+            }
+        });
+
         tasksManager.playerFailed.AddListener((task) =>
         {
             animator.SetBool("OnComputer", false);
@@ -357,12 +378,15 @@ public class SubTasks : MonoBehaviour
     
     private void logicEnable()
     {
-        foreach (var task in currentTasks.Values)
+        if (currentTasks.ContainsKey(gameObject.name))
         {
+            var task = currentTasks[gameObject.name];
+
             if (task.type == TaskType.WriteEmail)
             {
                 computer_task = true;
-            } else if (task.type == TaskType.BringPaper)
+            }
+            else if (task.type == TaskType.BringPaper)
             {
                 paper_task = true;
             }
@@ -570,7 +594,6 @@ public class SubTasks : MonoBehaviour
         }
         if (Computer_On) //check print task
         {
-
             if (computer_task)
             {
                 CallObject.Invoke("UIAnchorComputer", true, "");

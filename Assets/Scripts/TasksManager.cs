@@ -415,8 +415,6 @@ public class TasksManager : MonoBehaviour
             {
                 onTaskCompleted.Invoke(playerId, oldTask);
             }
-
-            taskBeingCompleted.Remove(oldTask);
             currentTask.Remove(playerId);
         }
 
@@ -427,6 +425,8 @@ public class TasksManager : MonoBehaviour
             Debug.LogWarning("No available tasks to assign to " + playerId);
             return;
         }
+
+        taskBeingCompleted.Remove(oldTask);
 
         selectedTask.isCompleted = false;
         selectedTask.taskSetAt = Time.time;
