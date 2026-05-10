@@ -668,7 +668,7 @@ public class SubTasks : MonoBehaviour
             coffeeTime = false;
             coffeemade = true;
 
-            tasksManager.handleToggleUI.Invoke("UIAnchorCoffee", false);
+            //tasksManager.handleToggleUI.Invoke("UIAnchorCoffee", false);
 
             sounds.transform.Find("pouring").GetComponent<AudioSource>().Play();
 

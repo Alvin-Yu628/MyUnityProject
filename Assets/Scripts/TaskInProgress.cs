@@ -20,7 +20,7 @@ public class TaskInProgress : MonoBehaviour
     private RectTransform rectComponent;
     private RectTransform mainRT;
     private Image imageComp;
-    private List<RectTransform> rectTransforms = new List<RectTransform>();
+    public List<RectTransform> rectTransforms = new List<RectTransform>();
     Dictionary<string, Vector3> offsets = new Dictionary<string, Vector3>
     {
         //{ "Arrow", new Vector3(0, 5, 0) },
@@ -47,12 +47,18 @@ public class TaskInProgress : MonoBehaviour
     public float speed = 200f;
     public Text text;
 
+    public TextMeshProUGUI playerNameText;
+    public GameObject arrowObject;
+
     void Awake()
     {
         foreach (RectTransform rt in transform)
         {
             rectTransforms.Add(rt);
         }
+
+        playerNameText = rectTransforms.FirstOrDefault(r => r.name == "PlayerName")?.GetComponent<TextMeshProUGUI>();
+        arrowObject = rectTransforms.FirstOrDefault(r => r.name == "Arrow")?.gameObject;
 
         if (canvas == null) canvas = GetComponent<Canvas>();
 
@@ -104,12 +110,12 @@ public class TaskInProgress : MonoBehaviour
                             
                             if (newText.Length <= 0)
                             {
-                                rt.gameObject.SetActive(false);
+                                rt.gameObject.SetActive(!string.IsNullOrWhiteSpace(newText));
                             }
                         }
                         else if (rt.name == "Arrow")
                         {
-                            if (newText.Length <= 0) rt.gameObject.SetActive(false);
+                            if (newText.Length <= 0) rt.gameObject.SetActive(!string.IsNullOrWhiteSpace(newText));
                         }
                     }
                 }
@@ -152,10 +158,10 @@ public class TaskInProgress : MonoBehaviour
 
         tasksManager.onTaskAssigned.AddListener((playerId, task) =>
         {
+            stepStore[playerId] = 1;
+
             if (onlyShowWhen.Contains(task.type))
             {
-                stepStore[playerId] = 1;
-
                 if (ShowWhenStep.Contains(stepStore[playerId]))
                 {
                     foreach (RectTransform rt in rectTransforms)
